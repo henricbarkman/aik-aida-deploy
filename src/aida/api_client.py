@@ -559,7 +559,117 @@ def call_model(
         merged_extra = {**merged_extra, "output_config": merged_oc}
     if merged_extra:
         req["extra_body"] = merged_extra
-    return create_message(client, req)
+    return create_message(client, with_cache_breakpoints(req))
+
+
+# --- Prompt caching -------------------------------------------------------------
+#
+# The cache is a prefix match over tools, then system, then messages, and a
+# breakpoint caches everything before it. Anthropic mailed the Swinga
+# organisation (whose key is the first in AIDA_ANTHROPIC_KEYS) on 2026-11-10
+# that its hit rate was low: until then only attachments carried a breakpoint.
+# Placed here so every call gets it, on both routes (OpenRouter passes
+# cache_control through to Anthropic). Under the model's minimum (512 tokens on
+# the 5.5 models) a breakpoint silently does nothing, so a short prompt costs
+# nothing extra.
+
+EPHEMERAL = {"type": "ephemeral"}
+MAX_BREAKPOINTS = 4  # Anthropic's limit per request
+
+
+def _count_breakpoints(value) -> int:
+    if isinstance(value, dict):
+        return ("cache_control" in value) + sum(_count_breakpoints(v) for v in value.values())
+    if isinstance(value, list):
+        return sum(_count_breakpoints(v) for v in value)
+    return 0
+
+
+def _marked(block) -> dict:
+    """A copy of one content block (or a bare string as a text block) with a
+    breakpoint. Copies: the caller's lists are reused between calls of a tool
+    loop, and a breakpoint left behind would pile up past the limit."""
+    if isinstance(block, str):
+        return {"type": "text", "text": block, "cache_control": EPHEMERAL}
+    return {**block, "cache_control": EPHEMERAL}
+
+
+def _markable(block) -> bool:
+    """False for a block the API refuses a breakpoint on: empty text, or a
+    tool_result with nothing in it."""
+    if isinstance(block, str):
+        return bool(block)
+    if not isinstance(block, dict):
+        return False
+    if block.get("type") == "text":
+        return bool(block.get("text"))
+    if block.get("type") == "tool_result":
+        return bool(block.get("content"))
+    return True
+
+
+def with_cache_breakpoints(req: dict) -> dict:
+    """The request with up to three cache breakpoints added, never past four in all:
+
+    1. the system prompt: a string becomes one text block with a breakpoint; a
+       block list without one gets it on its last block, and a list that
+       already has one (a caller that split a stable head from a changing
+       tail) is left as it is;
+    2. the last tool, so the tool list caches even where the system prompt
+       changes from call to call (the chat's state block);
+    3. the last message, but only inside a tool loop (the last turn carries a
+       tool_result): the next round resends all of it. A one-shot call's
+       message is new every time, and writing it would cost 25 % for nothing.
+
+    Returns a new dict; the caller's request, system, tools and messages are
+    never changed."""
+    out = dict(req)
+    used = _count_breakpoints([req.get("system"), req.get("tools"), req.get("messages")])
+
+    system = out.get("system")
+    if used < MAX_BREAKPOINTS and system:
+        if isinstance(system, str):
+            out["system"] = [_marked(system)]
+            used += 1
+        elif isinstance(system, list) and not _count_breakpoints(system) and _markable(system[-1]):
+            out["system"] = [*system[:-1], _marked(system[-1])]
+            used += 1
+
+    tools = out.get("tools")
+    if used < MAX_BREAKPOINTS and tools and not _count_breakpoints(tools):
+        out["tools"] = [*tools[:-1], _marked(tools[-1])]
+        used += 1
+
+    messages = out.get("messages")
+    if used < MAX_BREAKPOINTS and messages and _in_tool_loop(messages[-1]):
+        last = messages[-1]
+        content = last["content"]
+        out["messages"] = [*messages[:-1], {**last, "content": [*content[:-1], _marked(content[-1])]}]
+    return out
+
+
+def _in_tool_loop(message) -> bool:
+    if not isinstance(message, dict) or message.get("role") != "user":
+        return False
+    content = message.get("content")
+    return (isinstance(content, list) and bool(content)
+            and _markable(content[-1])
+            and not _count_breakpoints(content)
+            and any(isinstance(b, dict) and b.get("type") == "tool_result" for b in content))
+
+
+def system_text(system) -> str:
+    """The system prompt as one string, whether it is a string or text blocks
+    (call_model sends blocks since prompt caching). For tests and logs."""
+    if isinstance(system, list):
+        return "".join(b.get("text", "") for b in system if isinstance(b, dict))
+    return system or ""
+
+
+def with_system_text(req: dict) -> dict:
+    """The request with its system prompt as one string (system_text), for a
+    test's fake client that reads the prompt as text."""
+    return {**req, "system": system_text(req["system"])} if "system" in req else req
 
 
 def extract_text(response) -> str:

@@ -39,6 +39,7 @@ from aida.agents.chat_agent import (
 from aida.api_client import (
     DEFAULT_MODEL,
     EFFORT_HIGH,
+    EPHEMERAL,
     call_model,
     extract_text,
     get_client,
@@ -277,20 +278,26 @@ def answer_advisory(
     client = get_client()
     clean = _sanitize_history(history or [])
 
-    system_prompt = with_rule(_ADVISORY_SYSTEM, blocks)
+    # The prompt is the stable head with the cache breakpoint, the sheet and the
+    # state a tail that changes (same text as one string, as in run_chat_agent).
+    tail = ""
     tools, max_turns, max_tokens = _ADVISORY_TOOLS, _MAX_ADVISORY_TURNS, REPLY_MAX_TOKENS
     touched = False
     if sheet is not None:
         # Normalizing also copies, so a rejected write never reaches the caller.
         sheet = sheet_mod.normalize_sheet(sheet)
-        system_prompt += "\n\n" + sheet_mod.prompt(sheet)
+        tail += "\n\n" + sheet_mod.prompt(sheet)
         # A comparison table is several times the tokens of a chat answer, and
         # every block is a write of its own.
         tools = _ADVISORY_TOOLS + sheet_mod.SHEET_TOOLS
         max_turns, max_tokens = _MAX_ADVISORY_TURNS + sheet_mod.EXTRA_TURNS, 8000
     if project:
         state_block = _format_state(project, baseline, alternatives, selections or {})
-        system_prompt += "\n\nNUVARANDE PROJEKT-STATE:\n" + state_block
+        tail += "\n\nNUVARANDE PROJEKT-STATE:\n" + state_block
+    system_prompt = [{"type": "text", "text": with_rule(_ADVISORY_SYSTEM, blocks),
+                      "cache_control": EPHEMERAL}]
+    if tail:
+        system_prompt.append({"type": "text", "text": tail})
 
     # Same edge handling as classify_intent and run_chat_agent. With files the
     # first turn has to be the user's, because that is where they go.

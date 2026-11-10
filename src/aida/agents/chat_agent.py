@@ -22,6 +22,7 @@ from aida.agents.aggregate import _number, article_price
 from aida.api_client import (
     DEFAULT_MODEL,
     EFFORT_HIGH,
+    EPHEMERAL,
     call_model,
     extract_text,
     get_client,
@@ -651,9 +652,16 @@ def run_chat_agent(
     pending_actions: list[dict] = []
 
     state_block = _format_state(project, baseline, alternatives, selections)
-    system_prompt = with_rule(SYSTEM_PROMPT, blocks) + "\n\nNUVARANDE STATE:\n" + state_block
+    # Two blocks, the same text as one string: the prompt is the stable head and
+    # carries the cache breakpoint, so it is read from cache on every turn of a
+    # conversation; the state changes with every edit and comes after it.
+    tail = "\n\nNUVARANDE STATE:\n" + state_block
     if sheet is not None:
-        system_prompt += "\n\n" + sheet_mod.prompt(sheet)
+        tail += "\n\n" + sheet_mod.prompt(sheet)
+    system_prompt = [
+        {"type": "text", "text": with_rule(SYSTEM_PROMPT, blocks), "cache_control": EPHEMERAL},
+        {"type": "text", "text": tail},
+    ]
 
     # Anthropic requires the first message to be 'user' and forbids two same-role
     # turns in a row. _sanitize_history guarantees internal alternation but not

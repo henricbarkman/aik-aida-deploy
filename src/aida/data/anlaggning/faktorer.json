@@ -1,0 +1,3744 @@
+{
+ "meta": {
+  "källa": "Beräkningsverktyget Version 1.0, mark- och infrastrukturprojekt (MIP), Karlstads kommun",
+  "källans_lathund_uppdaterad": "2026-05-06",
+  "källans_drive_id": "1x9C0zPiGeQqISMsEgIJrRkcjllxw4xI1",
+  "metod": "Mängd gånger värde per enhet. A1-A3 tillverkning, A4 transport till bygget med diesellastbil, A5 arbetsmaskiner. Värdena per enhet är de som Excel-filen själv räknar fram; AIda multiplicerar dem med mängder.",
+  "not": "Faktorerna ska flyttas till den gemensamma metodboken. Tills dess är den här filen den enda platsen AIda läser dem från.",
+  "extraherad": "2026-11-14",
+  "överhoppade_rader": []
+ },
+ "transport": {
+  "lastbil_diesel_kg_per_kgkm": 0.000130725,
+  "härledning": "Diesel MK1 0,0747 kg CO2e/MJ gånger 1,75 MJ per tonkilometer (medel av närdistribution och regiontransport), per kg",
+  "källa": "Energimyndigheten (drivmedel), Trafikverket (energiåtgång per tonkilometer)",
+  "år": "2020"
+ },
+ "drivmedel": {
+  "diesel_kg_per_liter": 2.64,
+  "hvo_kg_per_liter": 0.59,
+  "el_kg_per_kwh": 0.047,
+  "källa": "Energimyndigheten 2020 (diesel, HVO), Trafikverket Klimatkalkyl 2020 (svensk elmix)"
+ },
+ "jämförelse": {
+  "svensk_per_capita_ton_per_år": 7.6,
+  "källa": "Naturvårdsverket"
+ },
+ "faktorer": [
+  {
+   "id": "abb_11_70_100",
+   "namn": "ABb 11 70/100",
+   "värde": 0.017,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 8
+  },
+  {
+   "id": "abb_16_70_100_ra30",
+   "namn": "ABb 16 70/100 RA30",
+   "värde": 0.017,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 9
+  },
+  {
+   "id": "abs_11_70_100_an7_ra20",
+   "namn": "ABS 11 70/100 AN7 RA20",
+   "värde": 0.025,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "Varmblandad asfalt",
+   "kravnivå": false,
+   "excel_rad": 10
+  },
+  {
+   "id": "abt_11_100_150_lta_ra30",
+   "namn": "ABT 11 100/150 LTA RA30",
+   "värde": 0.018,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "WMA",
+   "kravnivå": false,
+   "excel_rad": 11
+  },
+  {
+   "id": "abt_11_100_150_multi",
+   "namn": "ABT 11 100/150 Multi",
+   "värde": 0.02,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 12
+  },
+  {
+   "id": "abt_11_100_150_ra20",
+   "namn": "ABT 11 100/150 RA20",
+   "värde": 0.019,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 13
+  },
+  {
+   "id": "abt_16_70_100_an10_ra30",
+   "namn": "ABT 16 70/100 AN10 RA30",
+   "värde": 0.019,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 14
+  },
+  {
+   "id": "abt_16_70_100_an7_ra30",
+   "namn": "ABT 16 70/100 AN7 RA30",
+   "värde": 0.02,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 15
+  },
+  {
+   "id": "abt_8_100_150",
+   "namn": "ABT 8 100/150",
+   "värde": 0.021,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "HMA",
+   "kravnivå": false,
+   "excel_rad": 16
+  },
+  {
+   "id": "abt_zero",
+   "namn": "ABT zero",
+   "värde": 0.0147,
+   "enhet": "kg CO2e/kg",
+   "källa": "NEPD-11463-11400: ABT Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 17
+  },
+  {
+   "id": "accoya",
+   "namn": "Accoya",
+   "värde": 555.0373,
+   "enhet": "kg CO2e/m3",
+   "källa": "EPD report Agrodome B.V.",
+   "år": "2021",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 18
+  },
+  {
+   "id": "ag_16_100_150_lta_ra30",
+   "namn": "AG 16 100/150 LTA RA30",
+   "värde": 0.015,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+   "år": "2023",
+   "kommentar": "Varmblandad asfalt",
+   "kravnivå": false,
+   "excel_rad": 19
+  },
+  {
+   "id": "ag_zero",
+   "namn": "AG zero",
+   "värde": 0.0113,
+   "enhet": "kg CO2e/kg",
+   "källa": "NEPD-11464-11401: AG Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 20
+  },
+  {
+   "id": "anlaggningssten_granit",
+   "namn": "Anläggningssten, granit",
+   "värde": 0.05,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 21
+  },
+  {
+   "id": "armering_stal_slakarmering_stang",
+   "namn": "Armering, stål slakarmering (stång)",
+   "värde": 0.519,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 22
+  },
+  {
+   "id": "asfalt_abb",
+   "namn": "Asfalt ABb",
+   "värde": 0.03,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 23
+  },
+  {
+   "id": "asfalt_abs",
+   "namn": "Asfalt ABS",
+   "värde": 0.04,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 24
+  },
+  {
+   "id": "asfalt_abt",
+   "namn": "Asfalt ABT",
+   "värde": 0.034,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 25
+  },
+  {
+   "id": "asfalt_ag",
+   "namn": "Asfalt AG",
+   "värde": 0.028,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 26
+  },
+  {
+   "id": "azobe",
+   "namn": "Azobé",
+   "värde": 17.8832,
+   "enhet": "kg CO2e/m2",
+   "källa": "1.1.00760.2025 MRPI EPD Azobe damwand.pdf",
+   "år": "2025",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 27
+  },
+  {
+   "id": "betong_c35_45_samt_xd3_xs3_och_xf4",
+   "namn": "Betong (C35/45 samt XD3, XS3 och XF4)",
+   "värde": 0.164,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2024",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 28
+  },
+  {
+   "id": "biokol",
+   "namn": "Biokol",
+   "värde": -2.7529,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0012414:006 (S-P-12414) Biokol/Biochar | EPD International",
+   "år": "2024",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 29
+  },
+  {
+   "id": "cellplast",
+   "namn": "Cellplast",
+   "värde": 3.24,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 30
+  },
+  {
+   "id": "cement_anlaggningscement_cem_i",
+   "namn": "Cement, anläggningscement, CEM I",
+   "värde": 0.807,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 31
+  },
+  {
+   "id": "cortenstal",
+   "namn": "Cortenstål",
+   "värde": 2.22,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0022733: EPD document EPD-IES-0015310_001 en (1).pdf",
+   "år": "2021/2022/2023",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 32
+  },
+  {
+   "id": "epdm",
+   "namn": "EPDM",
+   "värde": 3.65,
+   "enhet": "kg CO2e/kg",
+   "källa": "Boverkets klimatdatabas - detaljer",
+   "år": "2025",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 33
+  },
+  {
+   "id": "epoxy",
+   "namn": "Epoxy",
+   "värde": 2.5149999999999997,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0016841:002 & EPD-IES-0016840:002: Medelvärdet av två EPD:er, https://www.environdec.com/library/epd16841 & https://www.environdec.com/library/epd16840",
+   "år": "2023",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 34
+  },
+  {
+   "id": "freeliner",
+   "namn": "Freeliner",
+   "värde": 3.73,
+   "enhet": "kg CO2e/kg",
+   "källa": "S-P-11275: EPD-report-1043-Inpipe-Freeliner.pdf",
+   "år": "2022",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 35
+  },
+  {
+   "id": "grasarmering_i_plast",
+   "namn": "Gräsarmering i plast",
+   "värde": 0.544,
+   "enhet": "kg CO2e/m2",
+   "källa": "EPD-ACO-20220221-IBA2-EN: EPD_0000527.pdf",
+   "år": "2022",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 36
+  },
+  {
+   "id": "hdpe",
+   "namn": "HDPE",
+   "värde": 1.8,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 37
+  },
+  {
+   "id": "kebony",
+   "namn": "Kebony",
+   "värde": 595.4,
+   "enhet": "kg CO2e/m3",
+   "källa": "NEPD-3659-2604-EN: NEPD-3659-2604_Kebony-Clear-Radiata-Decking-2.pdf",
+   "år": "2022",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 38
+  },
+  {
+   "id": "konstgras",
+   "namn": "Konstgräs",
+   "värde": 13.8,
+   "enhet": "kg CO2e/m2",
+   "källa": "EPD-IES-0007494:004 (S-P-07494) Synthetic turf - ALL STAR ECOGREEN GC / 62 DOUBLE X PLUS ECOGREEN GC | EPD International",
+   "år": "2019",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 39
+  },
+  {
+   "id": "kork",
+   "namn": "Kork",
+   "värde": 18.0,
+   "enhet": "kg CO2e/m2",
+   "källa": "LCA: Amorim",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 40
+  },
+  {
+   "id": "krossmaterial",
+   "namn": "Krossmaterial",
+   "värde": 0.003,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 41
+  },
+  {
+   "id": "karnvirke_furu",
+   "namn": "Kärnvirke furu",
+   "värde": 29.6,
+   "enhet": "kg CO2e/m3",
+   "källa": "EPD-IES-0002657:001 (S-P-02657) Swedish sawn and planed wood product | EPD International",
+   "år": "2021",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 42
+  },
+  {
+   "id": "ldpe",
+   "namn": "LDPE",
+   "värde": 1.9,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 43
+  },
+  {
+   "id": "liner",
+   "namn": "Liner",
+   "värde": 3.37,
+   "enhet": "kg CO2e/kg",
+   "källa": "S-P-11276: EPD-report-1043-Inpipe-Liner.pdf",
+   "år": "2022",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 44
+  },
+  {
+   "id": "locstone",
+   "namn": "Locstone",
+   "värde": 1.347121990506329,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD, S-P-11914: EPD-IES-0011914:002 (S-P-11914) XCarb® recycled and renewably produced Hot Dip Galvanized steel coils with Magnelis® coating | EPD International",
+   "år": "2021",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 45
+  },
+  {
+   "id": "lattklinker",
+   "namn": "Lättklinker",
+   "värde": 0.298,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 46
+  },
+  {
+   "id": "marktegel",
+   "namn": "Marktegel",
+   "värde": 0.267,
+   "enhet": "kg CO2e/kg",
+   "källa": "NEPD-12064-12063: EPD-Matzen-Gul.pdf",
+   "år": "2023",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 47
+  },
+  {
+   "id": "pa",
+   "namn": "PA",
+   "värde": 6.64,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 48
+  },
+  {
+   "id": "pes",
+   "namn": "PES",
+   "värde": 5.94,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0024302:002 TECNODREN PES/RC | EPD International",
+   "år": "2024",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 49
+  },
+  {
+   "id": "pimpsten",
+   "namn": "Pimpsten",
+   "värde": 0.0278,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD: https://www.environdec.com/library/epd4773",
+   "år": "2021",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 50
+  },
+  {
+   "id": "pir_pur",
+   "namn": "PIR (PUR)",
+   "värde": 4.4,
+   "enhet": "kg CO2e/kg",
+   "källa": "Boverket: Polyisocyanurat (PIR) värmeisolering",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 51
+  },
+  {
+   "id": "pp",
+   "namn": "PP",
+   "värde": 1.44,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 52
+  },
+  {
+   "id": "pvc",
+   "namn": "PVC",
+   "värde": 2.56,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 53
+  },
+  {
+   "id": "reko_grovbetong",
+   "namn": "REKO grovbetong",
+   "värde": 0.142,
+   "enhet": "kg CO2e/kg",
+   "källa": "NEPD-5802-5091-EN: weber REKO grovbetong",
+   "år": "2022",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 54
+  },
+  {
+   "id": "sand",
+   "namn": "Sand",
+   "värde": 0.025,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD-IES-0007801:001 (S-P-07801) Aggregates from DrySand - Køge | EPD International",
+   "år": "2023",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 55
+  },
+  {
+   "id": "segjarn",
+   "namn": "Segjärn",
+   "värde": 2.47,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD document EPD-IES-0015310_001 en (1).pdf",
+   "år": "2022",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 56
+  },
+  {
+   "id": "skumglas",
+   "namn": "Skumglas",
+   "värde": 0.043,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 57
+  },
+  {
+   "id": "stal_konstruktionsstal_generellt_varde_ej_varmforzinkat",
+   "namn": "Stål, konstruktionsstål, generellt värde, ej varmförzinkat",
+   "värde": 2.27,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 58
+  },
+  {
+   "id": "stal_konstruktionsstal_generellt_varde_varmforzinkat",
+   "namn": "Stål, konstruktionsstål, generellt värde, varmförzinkat",
+   "värde": 2.39,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 59
+  },
+  {
+   "id": "stal_rostfritt",
+   "namn": "Stål, rostfritt",
+   "värde": 3.457,
+   "enhet": "kg CO2e/kg",
+   "källa": "TRV: Modell - Klimatkalkyl",
+   "år": "2020",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 60
+  },
+  {
+   "id": "tryckimpregnerat",
+   "namn": "Tryckimpregnerat",
+   "värde": 0.152,
+   "enhet": "kg CO2e/kg",
+   "källa": "Boverket: https://www.boverket.se/contentassets/5c704bbb2b2f4bd1a31beecf355efaa4/referensvarden-for-klimatpaverkan-vid-uppforande-av-byggnader_kth-2021.pdf",
+   "år": "2021",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 61
+  },
+  {
+   "id": "trad",
+   "namn": "Träd",
+   "värde": 14.04,
+   "enhet": "kg CO2e/st",
+   "källa": "LCA-verktyg: i-Tree",
+   "år": "2020",
+   "kommentar": "Medelvärde av vanligaste träden som planteras i stadsmiljö i Sverige. Inhämtat från i-Tree. Medelvärde av upptag -1230 kg CO2-ekv.",
+   "kravnivå": false,
+   "excel_rad": 62
+  },
+  {
+   "id": "traflis",
+   "namn": "Träflis",
+   "värde": 0.027,
+   "enhet": "kg CO2e/kg",
+   "källa": "LCA: https://www.iieta.org/download/file/fid/103791",
+   "år": "2023",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 63
+  },
+  {
+   "id": "vaxtjord_a_och_b",
+   "namn": "Växtjord A och B",
+   "värde": 0.0248,
+   "enhet": "kg CO2e/kg",
+   "källa": "LCA: Hasselfors",
+   "år": "2025",
+   "kommentar": "Värde baserat på LCA från Hasselfors där extraktion, produktion samt utsläpp av CO2 från mull (torv, kompost, bark, etc.) är inräknat.",
+   "kravnivå": false,
+   "excel_rad": 64
+  },
+  {
+   "id": "xcarb_belysningsstolpe",
+   "namn": "XCarb® - belysningsstolpe",
+   "värde": 1.746341463414634,
+   "enhet": "kg CO2e/kg",
+   "källa": "S-P-13107: Northcone conical steel pole with XCarb®",
+   "år": "2023",
+   "kommentar": "",
+   "kravnivå": false,
+   "excel_rad": 65
+  },
+  {
+   "id": "geotextil",
+   "namn": "Geotextil",
+   "värde": 2.8899999999999997,
+   "enhet": "kg CO2e/kg",
+   "källa": "EPD, S-P-11038 & S-P 10187: Geotextiles, a-collection, https://www.environdec.com/library/epd11038 & Votec Fiberduk Geotextile, https://dahlprdcdnassets.s3.eu-north-1.amazonaws.com/documents/D1000012746117",
+   "år": "2022 & 2021",
+   "kommentar": "Medelvärde av två geotextiler från två vanliga återförsäljare i Sverige",
+   "kravnivå": false,
+   "excel_rad": 66
+  },
+  {
+   "id": "krav_fabriksblandad_betong_till_fastgjutna_konstruktioner_xc",
+   "namn": "Krav- Fabriksblandad betong till fastgjutna konstruktioner XC1-XC4, XF3",
+   "värde": 0.11063829787,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 74
+  },
+  {
+   "id": "krav_fabriksblandad_betong_till_fastgjutna_konstruktioner_xd",
+   "namn": "Krav- Fabriksblandad betong till fastgjutna konstruktioner XD1, XD2, XS2, XF2",
+   "värde": 0.12127659574,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 75
+  },
+  {
+   "id": "krav_fabriksblandad_betong_till_fastgjutna_konstruktioner_xd_2",
+   "namn": "Krav- Fabriksblandad betong till fastgjutna konstruktioner XD3, XS3, XF4",
+   "värde": 0.13191489362,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 76
+  },
+  {
+   "id": "krav_abb",
+   "namn": "Krav- Abb",
+   "värde": 0.024,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 77
+  },
+  {
+   "id": "krav_abs",
+   "namn": "Krav- ABS",
+   "värde": 0.027,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 78
+  },
+  {
+   "id": "krav_abt",
+   "namn": "Krav- ABT",
+   "värde": 0.024,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 79
+  },
+  {
+   "id": "krav_ag",
+   "namn": "Krav- AG",
+   "värde": 0.022,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligt storkommunerna",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 80
+  },
+  {
+   "id": "krav_armering_slakarmering",
+   "namn": "Krav- Armering, slakarmering",
+   "värde": 0.5,
+   "enhet": "kg CO2e/kg",
+   "källa": "Krav enligtfastighetsavdelningen, Karlstad kommun",
+   "år": "anges inte",
+   "kommentar": "",
+   "kravnivå": true,
+   "excel_rad": 81
+  }
+ ],
+ "poster": [
+  {
+   "id": "grasarmeringsplatta_av_betong",
+   "kategori": "Armering",
+   "namn": "Gräsarmeringsplatta av betong",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 23.288,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 142.0,
+   "excel_a4_kg_per_enhet": 8.167698,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt per kvadratmeter är hämtat från säljare hos S:t Eriks, Gräsarmering Hansa 400x600x100, Naturgrå (art.nr: 9650-100000).",
+   "i_referens": true,
+   "excel_rad": 8,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "grasarmeringsplatta_av_plast_pp",
+   "kategori": "Armering",
+   "namn": "Gräsarmeringsplatta av plast, PP",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 0.544,
+   "transport_km": 925.0,
+   "transportvikt_kg_per_enhet": 1.44,
+   "excel_a4_kg_per_enhet": 0.17412569999999997,
+   "källor": [
+    {
+     "faktor": "grasarmering_i_plast",
+     "källa": "EPD-ACO-20220221-IBA2-EN: EPD_0000527.pdf",
+     "år": "2022"
+    }
+   ],
+   "kommentar": "Vikt per kvadrat är hämtad från EPD: EPD-ACO-20220221-IBA2-EN",
+   "i_referens": true,
+   "excel_rad": 9,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "armering_slakarmering",
+   "kategori": "Armering",
+   "namn": "Armering, slakarmering",
+   "enhet": "ton",
+   "a1a3_kg_per_enhet": 519.0,
+   "transport_km": 840.0,
+   "transportvikt_kg_per_enhet": 999.9999999999999,
+   "excel_a4_kg_per_enhet": 109.80899999999998,
+   "källor": [
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Omvandling från kg till ton",
+   "i_referens": true,
+   "excel_rad": 10,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "armering_slakarmering_begransningsvarde",
+   "kategori": "Armering",
+   "namn": "Armering, slakarmering- begränsningsvärde",
+   "enhet": "ton",
+   "a1a3_kg_per_enhet": 500.0,
+   "transport_km": 840.0,
+   "transportvikt_kg_per_enhet": 999.9999999999999,
+   "excel_a4_kg_per_enhet": 109.80899999999998,
+   "källor": [
+    {
+     "faktor": "krav_armering_slakarmering",
+     "källa": "Krav enligtfastighetsavdelningen, Karlstad kommun",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Omvandling från kg till ton",
+   "i_referens": false,
+   "excel_rad": 11,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "skylt_och_belysningsfundament_av_betong",
+   "kategori": "Belysning",
+   "namn": "Skylt-och Belysningsfundament av betong",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 22.275,
+   "transport_km": 456.0,
+   "transportvikt_kg_per_enhet": 125.0,
+   "excel_a4_kg_per_enhet": 7.451325,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    },
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt Trafikverket klimatkalkylmodell version 8.0 byggdel \"Belysningspunkter GC-väg (fundament, stolpe)Belysningspunkter GC-väg (fundament, stolpe)\"",
+   "i_referens": true,
+   "excel_rad": 12,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "skylt_och_belysningsfundament_av_reko",
+   "kategori": "Belysning",
+   "namn": "Skylt-och Belysningsfundament av REKO",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 19.634999999999998,
+   "transport_km": 456.0,
+   "transportvikt_kg_per_enhet": 125.0,
+   "excel_a4_kg_per_enhet": 7.451325,
+   "källor": [
+    {
+     "faktor": "reko_grovbetong",
+     "källa": "NEPD-5802-5091-EN: weber REKO grovbetong",
+     "år": "2022"
+    },
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt Trafikverket klimatkalkylmodell version 8.0 byggdel \"Belysningspunkter GC-väg (fundament, stolpe)Belysningspunkter GC-väg (fundament, stolpe)\"",
+   "i_referens": true,
+   "excel_rad": 13,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "belysningstolpe_mmsh35_k_3_5m",
+   "kategori": "Belysning",
+   "namn": "Belysningstolpe - MMSH35 K (3,5m)",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 56.165000000000006,
+   "transport_km": 1340.0,
+   "transportvikt_kg_per_enhet": 23.5,
+   "excel_a4_kg_per_enhet": 4.116530249999999,
+   "källor": [
+    {
+     "faktor": "stal_konstruktionsstal_generellt_varde_varmforzinkat",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt produktdata från Moramast (art.nr. 7780703)",
+   "i_referens": true,
+   "excel_rad": 14,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "belysningstolpe_mmsl80_d0_rl_8m",
+   "kategori": "Belysning",
+   "namn": "Belysningstolpe - MMSL80 D0 RL (8m)",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 160.13,
+   "transport_km": 1340.0,
+   "transportvikt_kg_per_enhet": 67.0,
+   "excel_a4_kg_per_enhet": 11.736490499999999,
+   "källor": [
+    {
+     "faktor": "stal_konstruktionsstal_generellt_varde_varmforzinkat",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt produktdata från Moramast (art.nr. 7780773)",
+   "i_referens": true,
+   "excel_rad": 15,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "belysningsstolpe_nc_green_s100_e0_he_8m",
+   "kategori": "Belysning",
+   "namn": "Belysningsstolpe - NC GREEN S100 E0 HE (8m)",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 71.6,
+   "transport_km": 220.0,
+   "transportvikt_kg_per_enhet": 41.0,
+   "excel_a4_kg_per_enhet": 1.1791394999999998,
+   "källor": [
+    {
+     "faktor": "xcarb_belysningsstolpe",
+     "källa": "S-P-13107: Northcone conical steel pole with XCarb®",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Vikt enligt EPD S-P-13107",
+   "i_referens": true,
+   "excel_rad": 16,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abb_70mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt Abb 70mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 4.7103,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.6157539675000001,
+   "källor": [
+    {
+     "faktor": "asfalt_abb",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 17,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abb_40mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt Abb 40mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.6915999999999998,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 89.72000000000001,
+   "excel_a4_kg_per_enhet": 0.35185941000000004,
+   "källor": [
+    {
+     "faktor": "asfalt_abb",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 18,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abb_25mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt Abb 25mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.68225,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 56.07500000000001,
+   "excel_a4_kg_per_enhet": 0.21991213125000003,
+   "källor": [
+    {
+     "faktor": "asfalt_abb",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 19,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abs_70mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABS 70mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 6.280400000000001,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.6157539675000001,
+   "källor": [
+    {
+     "faktor": "asfalt_abs",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 20,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abs_40mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABS 40mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.5888,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 89.72000000000001,
+   "excel_a4_kg_per_enhet": 0.35185941000000004,
+   "källor": [
+    {
+     "faktor": "asfalt_abs",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 21,
+   "excel_skillnad": [
+    "Klimatförbättrad kalkyl pekar på raden för ABb 16 RA30 (J21 = J35) i stället för ABS 40 mm."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abs_25mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABS 25mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.2430000000000003,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 56.07500000000001,
+   "excel_a4_kg_per_enhet": 0.21991213125000003,
+   "källor": [
+    {
+     "faktor": "asfalt_abs",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 22,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_70mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT 70mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 5.338340000000001,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.6157539675000001,
+   "källor": [
+    {
+     "faktor": "asfalt_abt",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 23,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_40mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT 40mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.0504800000000003,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 89.72000000000001,
+   "excel_a4_kg_per_enhet": 0.35185941000000004,
+   "källor": [
+    {
+     "faktor": "asfalt_abt",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 24,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_25mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT 25mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.9065500000000002,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 56.07500000000001,
+   "excel_a4_kg_per_enhet": 0.21991213125000003,
+   "källor": [
+    {
+     "faktor": "asfalt_abt",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 25,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_ag_45mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt AG 45mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.82618,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 100.935,
+   "excel_a4_kg_per_enhet": 0.39584183625,
+   "källor": [
+    {
+     "faktor": "asfalt_ag",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 26,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_ag_60mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt AG 60mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.7682399999999996,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 134.58,
+   "excel_a4_kg_per_enhet": 0.527789115,
+   "källor": [
+    {
+     "faktor": "asfalt_ag",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 27,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfaltsbetong_typ_confalt",
+   "kategori": "Beläggning",
+   "namn": "Asfaltsbetong typ confalt",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 52.35162000000001,
+   "transport_km": 50.0,
+   "transportvikt_kg_per_enhet": 448.6000000000001,
+   "excel_a4_kg_per_enhet": 2.93216175,
+   "källor": [
+    {
+     "faktor": "cement_anlaggningscement_cem_i",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    },
+    {
+     "faktor": "asfalt_abs",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": true,
+   "excel_rad": 28,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_zero_70mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT zero 70mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.308047,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.410502645,
+   "källor": [
+    {
+     "faktor": "abt_zero",
+     "källa": "NEPD-11463-11400: ABT Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 29,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_zero_40mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT zero 40mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.318884,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 89.72,
+   "excel_a4_kg_per_enhet": 0.23457293999999998,
+   "källor": [
+    {
+     "faktor": "abt_zero",
+     "källa": "NEPD-11463-11400: ABT Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 30,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_zero_25mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT zero 25mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 0.8243025,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 56.075,
+   "excel_a4_kg_per_enhet": 0.14660808749999998,
+   "källor": [
+    {
+     "faktor": "abt_zero",
+     "källa": "NEPD-11463-11400: ABT Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 31,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_ag_zero_45mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt AG zero 45mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.1405655,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 100.935,
+   "excel_a4_kg_per_enhet": 0.26389455749999996,
+   "källor": [
+    {
+     "faktor": "ag_zero",
+     "källa": "NEPD-11464-11401: AG Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 32,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_ag_zero_60mm",
+   "kategori": "Beläggning",
+   "namn": "Asfalt AG zero 60mm",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.5207539999999997,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 134.58,
+   "excel_a4_kg_per_enhet": 0.35185941,
+   "källor": [
+    {
+     "faktor": "ag_zero",
+     "källa": "NEPD-11464-11401: AG Zero, Skanska Industrial Solutions, Terås Asfaltverk - EPD-Global - Powered by EPD-Norway",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 33,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abb_11_70_100",
+   "kategori": "Beläggning",
+   "namn": "ABb 11 70/100",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.6691700000000007,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abb_11_70_100",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 34,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abb_16_70_100_ra30",
+   "kategori": "Beläggning",
+   "namn": "ABb 16 70/100 RA30",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.6691700000000007,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abb_16_70_100_ra30",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 35,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abs_11_70_100_an7_ra20",
+   "kategori": "Beläggning",
+   "namn": "ABS 11 70/100 AN7 RA20",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.9252500000000006,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abs_11_70_100_an7_ra20",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 36,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abt_11_100_150_lta_ra30",
+   "kategori": "Beläggning",
+   "namn": "ABT 11 100/150 LTA RA30",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.82618,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abt_11_100_150_lta_ra30",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 37,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abt_11_100_150_multi",
+   "kategori": "Beläggning",
+   "namn": "ABT 11 100/150 Multi",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.1402000000000005,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abt_11_100_150_multi",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 38,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abt_11_100_150_ra20",
+   "kategori": "Beläggning",
+   "namn": "ABT 11 100/150 RA20",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.9831900000000005,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abt_11_100_150_ra20",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 39,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abt_16_70_100_an10_ra30",
+   "kategori": "Beläggning",
+   "namn": "ABT 16 70/100 AN10 RA30",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.9831900000000005,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abt_16_70_100_an10_ra30",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 40,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abt_16_70_100_an7_ra30",
+   "kategori": "Beläggning",
+   "namn": "ABT 16 70/100 AN7 RA30",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.1402000000000005,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abt_16_70_100_an7_ra30",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 41,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "abt_8_100_150",
+   "kategori": "Beläggning",
+   "namn": "ABT 8 100/150",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.2972100000000006,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.2052513225,
+   "källor": [
+    {
+     "faktor": "abt_8_100_150",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 42,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "ag_16_100_150_lta_ra30",
+   "kategori": "Beläggning",
+   "namn": "AG 16 100/150 LTA RA30",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.0186999999999995,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 134.58,
+   "excel_a4_kg_per_enhet": 0.175929705,
+   "källor": [
+    {
+     "faktor": "ag_16_100_150_lta_ra30",
+     "källa": "EPD-IES-0011124:003 (S-P-11124) Asphalt mixtures from Karlstad asphalt plant - Alster | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 43,
+   "excel_skillnad": [
+    "Referenskalkylens transport räknar tjockleken i millimeter som om den vore kilo; densiteten 2243 kg/m3 används här, som på övriga asfaltrader."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abb_70mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt Abb 70mm- begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.7682400000000005,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.6157539675000001,
+   "källor": [
+    {
+     "faktor": "krav_abb",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 44,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abb_25mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt Abb 25mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.3458,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 56.07500000000001,
+   "excel_a4_kg_per_enhet": 0.21991213125000003,
+   "källor": [
+    {
+     "faktor": "krav_abb",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 45,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abs_70mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABS 70mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 4.23927,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.6157539675000001,
+   "källor": [
+    {
+     "faktor": "krav_abs",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 46,
+   "excel_skillnad": [
+    "Referenskalkylen använder kravnivån för ABT i stället för ABS."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abs_40mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABS 40mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.42244,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 89.72000000000001,
+   "excel_a4_kg_per_enhet": 0.35185941000000004,
+   "källor": [
+    {
+     "faktor": "krav_abs",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 47,
+   "excel_skillnad": [
+    "Referenskalkylen använder kravnivån för ABT i stället för ABS."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abs_25mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABS 25mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.514025,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 56.07500000000001,
+   "excel_a4_kg_per_enhet": 0.21991213125000003,
+   "källor": [
+    {
+     "faktor": "krav_abs",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 48,
+   "excel_skillnad": [
+    "Referenskalkylen använder kravnivån för ABT i stället för ABS."
+   ],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_40mm_begransingsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT 40mm-begränsingsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.15328,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 89.72000000000001,
+   "excel_a4_kg_per_enhet": 0.35185941000000004,
+   "källor": [
+    {
+     "faktor": "krav_abt",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 49,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_25mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT 25mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 1.3458,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 56.07500000000001,
+   "excel_a4_kg_per_enhet": 0.21991213125000003,
+   "källor": [
+    {
+     "faktor": "krav_abt",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 50,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abb_40mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt Abb 40mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.15328,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 89.72000000000001,
+   "excel_a4_kg_per_enhet": 0.35185941000000004,
+   "källor": [
+    {
+     "faktor": "krav_abb",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 51,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_abt_70mm_begransingsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt ABT 70mm -begränsingsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.7682400000000005,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 157.01000000000002,
+   "excel_a4_kg_per_enhet": 0.6157539675000001,
+   "källor": [
+    {
+     "faktor": "krav_abt",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 52,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_ag_45mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt AG 45mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.22057,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 100.935,
+   "excel_a4_kg_per_enhet": 0.39584183625,
+   "källor": [
+    {
+     "faktor": "krav_ag",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 53,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "asfalt_ag_60mm_begransningsvarde",
+   "kategori": "Beläggning",
+   "namn": "Asfalt AG 60mm-begränsningsvärde",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.9607599999999996,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 134.58,
+   "excel_a4_kg_per_enhet": 0.527789115,
+   "källor": [
+    {
+     "faktor": "krav_ag",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "För att räkna ut för andra tjocklekar ändra enbart värdet i kolumn D.",
+   "i_referens": false,
+   "excel_rad": 54,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betong_generellt_varde_c35_45_samt_xd3_xs3_och_xf4",
+   "kategori": "Betong",
+   "namn": "Betong generellt värde C35/45 samt XD3, XS3 och XF4",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 385.40000000000003,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 2350.0,
+   "excel_a4_kg_per_enhet": 3.0720374999999995,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Omvandling från kg till m3",
+   "i_referens": true,
+   "excel_rad": 55,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "fabriksblandad_betong_till_fastgjutna_konstruktioner_xc1_xc4",
+   "kategori": "Betong",
+   "namn": "Fabriksblandad betong till fastgjutna konstruktioner XC1-XC4, XF3- begränsningsvärde",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 259.9999999945,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 2350.0,
+   "excel_a4_kg_per_enhet": 3.0720374999999995,
+   "källor": [
+    {
+     "faktor": "krav_fabriksblandad_betong_till_fastgjutna_konstruktioner_xc",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Omvandling från kg till m3",
+   "i_referens": false,
+   "excel_rad": 56,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "fabriksblandad_betong_till_fastgjutna_konstruktioner_xd1_xd2",
+   "kategori": "Betong",
+   "namn": "Fabriksblandad betong till fastgjutna konstruktioner XD1, XD2, XS2, XF2-begränsningsvärde",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 284.999999989,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 2350.0,
+   "excel_a4_kg_per_enhet": 3.0720374999999995,
+   "källor": [
+    {
+     "faktor": "krav_fabriksblandad_betong_till_fastgjutna_konstruktioner_xd",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Omvandling från kg till m3",
+   "i_referens": false,
+   "excel_rad": 57,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "fabriksblandad_betong_till_fastgjutna_konstruktioner_xd3_xs3",
+   "kategori": "Betong",
+   "namn": "Fabriksblandad betong till fastgjutna konstruktioner XD3, XS3, XF4-begränsningsvärde",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 310.000000007,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 2350.0,
+   "excel_a4_kg_per_enhet": 3.0720374999999995,
+   "källor": [
+    {
+     "faktor": "krav_fabriksblandad_betong_till_fastgjutna_konstruktioner_xd_2",
+     "källa": "Krav enligt storkommunerna",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Omvandling från kg till m3",
+   "i_referens": false,
+   "excel_rad": 58,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "dagvattenbrunnar_av_plast_dimension_600_pp",
+   "kategori": "VA-material Brunnar",
+   "namn": "Dagvattenbrunnar av plast dimension 600, PP",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 93.6,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 65.0,
+   "excel_a4_kg_per_enhet": 4.5884475,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt hämtat från säljare hos Infrapipe, dagvattenbrunn 600 (art.nr: 2818000201).",
+   "i_referens": true,
+   "excel_rad": 59,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "dagvattenbrunnar_av_plast_dimension_1000_pp",
+   "kategori": "VA-material Brunnar",
+   "namn": "Dagvattenbrunnar av plast dimension 1000, PP",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 158.4,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 110.0,
+   "excel_a4_kg_per_enhet": 7.765065,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt hämtat från säljare hos Ahlsell, 1000 Dagvattenbrunn (art.nr: 2361908).",
+   "i_referens": true,
+   "excel_rad": 60,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kabelbrunnar_av_plast_fiber_dimension_600_pp",
+   "kategori": "VA-material Brunnar",
+   "namn": "Kabelbrunnar av plast (fiber) dimension 600, PP",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 27.072,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 18.8,
+   "excel_a4_kg_per_enhet": 1.3271202,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från säljare hos Ahlsell, Kabelbrunn ID 600mm (art.nr: 0661973).",
+   "i_referens": true,
+   "excel_rad": 61,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongbrunnar_600",
+   "kategori": "VA-material Brunnar",
+   "namn": "Betongbrunnar 600",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 49.7325,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 300.0,
+   "excel_a4_kg_per_enhet": 0.7843499999999999,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    },
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från avloppscenter \"Brunnsring betong 600×600\" (art.nr: traA02014), Vikten är sedan anpassad för att representera en höjd på 1m",
+   "i_referens": true,
+   "excel_rad": 62,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongbrunnar_1000",
+   "kategori": "VA-material Brunnar",
+   "namn": "Betongbrunnar 1000",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 157.48625,
+   "transport_km": 20.0,
+   "transportvikt_kg_per_enhet": 950.0,
+   "excel_a4_kg_per_enhet": 2.4837749999999996,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    },
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, universalbrunn dim1000 (art.nr: 860-10100).",
+   "i_referens": true,
+   "excel_rad": 63,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kantstod_av_granit_rv_1_sverige",
+   "kategori": "Kantstöd",
+   "namn": "Kantstöd av granit RV 1 - Sverige",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 6.25,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 125.0,
+   "excel_a4_kg_per_enhet": 7.189874999999999,
+   "källor": [
+    {
+     "faktor": "anlaggningssten_granit",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Granitkansten RV1 (art.nr: 3611-150000).",
+   "i_referens": true,
+   "excel_rad": 64,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kantstod_av_granit_rv_1_portugal",
+   "kategori": "Kantstöd",
+   "namn": "Kantstöd av granit RV 1 - Portugal",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 6.25,
+   "transport_km": 3400.0,
+   "transportvikt_kg_per_enhet": 125.0,
+   "excel_a4_kg_per_enhet": 55.558125,
+   "källor": [
+    {
+     "faktor": "anlaggningssten_granit",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Granitkansten RV1 (art.nr: 3611-150000).",
+   "i_referens": true,
+   "excel_rad": 65,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kantstod_av_granit_rv_2_sverige",
+   "kategori": "Kantstöd",
+   "namn": "Kantstöd av granit RV 2 - Sverige",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 5.0,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 100.0,
+   "excel_a4_kg_per_enhet": 5.751899999999999,
+   "källor": [
+    {
+     "faktor": "anlaggningssten_granit",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Granitkansten RV2 (art.nr: 3612-120000).",
+   "i_referens": true,
+   "excel_rad": 66,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kantstod_av_granit_rv_2_portugal",
+   "kategori": "Kantstöd",
+   "namn": "Kantstöd av granit RV 2 - Portugal",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 5.0,
+   "transport_km": 3400.0,
+   "transportvikt_kg_per_enhet": 100.0,
+   "excel_a4_kg_per_enhet": 44.4465,
+   "källor": [
+    {
+     "faktor": "anlaggningssten_granit",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Granitkansten RV2 (art.nr: 3612-120000).",
+   "i_referens": true,
+   "excel_rad": 67,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ateranvandbar_kantstod_av_granit_rv_1",
+   "kategori": "Kantstöd",
+   "namn": "Återanvändbar kantstöd av granit RV 1",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 0.0,
+   "transport_km": 8.0,
+   "transportvikt_kg_per_enhet": 124.99999999999999,
+   "excel_a4_kg_per_enhet": 0.13072499999999998,
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Värdet är inskrivet direkt på raden i Excel-filen",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Granitkansten RV1 (art.nr: 3611-150000).",
+   "i_referens": false,
+   "excel_rad": 68,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kantstod_av_cortenstal",
+   "kategori": "Kantstöd",
+   "namn": "Kantstöd av cortenstål",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 4.662000000000001,
+   "transport_km": 1340.0,
+   "transportvikt_kg_per_enhet": 2.1,
+   "excel_a4_kg_per_enhet": 0.36786015,
+   "källor": [
+    {
+     "faktor": "cortenstal",
+     "källa": "EPD-IES-0022733: EPD document EPD-IES-0015310_001 en (1).pdf",
+     "år": "2021/2022/2023"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Kantstöd corten (art.nr: 9416-150000).",
+   "i_referens": true,
+   "excel_rad": 69,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "kantstod_av_betong",
+   "kategori": "Kantstöd",
+   "namn": "Kantstöd av betong",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 13.120000000000001,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 80.0,
+   "excel_a4_kg_per_enhet": 4.60152,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Gatukantstöd (art.nr: 9412-101000).",
+   "i_referens": true,
+   "excel_rad": 70,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "locstone_kantstod_som_medfor_mindre_betong",
+   "kategori": "Kantstöd",
+   "namn": "Locstone (kantstöd som medför mindre betong)",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 4.849639165822785,
+   "transport_km": 72.0,
+   "transportvikt_kg_per_enhet": 3.6,
+   "excel_a4_kg_per_enhet": 0.03388392,
+   "källor": [
+    {
+     "faktor": "locstone",
+     "källa": "EPD, S-P-11914: EPD-IES-0011914:002 (S-P-11914) XCarb® recycled and renewably produced Hot Dip Galvanized steel coils with Magnelis® coating | EPD International",
+     "år": "2021"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Säljare på Locstone",
+   "i_referens": true,
+   "excel_rad": 71,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "sarg_av_tra_t_ex_trastock_tryckimpregnerat",
+   "kategori": "Kantstöd",
+   "namn": "Sarg av trä t.ex. trästock, tryckimpregnerat",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 0.76608,
+   "transport_km": 190.0,
+   "transportvikt_kg_per_enhet": 5.04,
+   "excel_a4_kg_per_enhet": 0.12518226,
+   "källor": [
+    {
+     "faktor": "tryckimpregnerat",
+     "källa": "Boverket: https://www.boverket.se/contentassets/5c704bbb2b2f4bd1a31beecf355efaa4/referensvarden-for-klimatpaverkan-vid-uppforande-av-byggnader_kth-2021.pdf",
+     "år": "2021"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Byggmax, Byggtimmer impregnerad (art.nr: 08799140).",
+   "i_referens": true,
+   "excel_rad": 72,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "armerat_betongror_dimension_500",
+   "kategori": "VA-material",
+   "namn": "Armerat betongrör dimension 500",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 68.44,
+   "transport_km": 448.0,
+   "transportvikt_kg_per_enhet": 399.99999999999994,
+   "excel_a4_kg_per_enhet": 23.425919999999998,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    },
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, armerat kortrör (art.nr: 822-502216).",
+   "i_referens": true,
+   "excel_rad": 73,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "armerat_betongror_dimension_1000",
+   "kategori": "VA-material",
+   "namn": "Armerat betongrör dimension 1000",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 188.21,
+   "transport_km": 448.0,
+   "transportvikt_kg_per_enhet": 1100.0,
+   "excel_a4_kg_per_enhet": 64.42128,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    },
+    {
+     "faktor": "armering_stal_slakarmering_stang",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Rakt rör armerat (art.nr: 820-102216).",
+   "i_referens": true,
+   "excel_rad": 74,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongror_dimension_500",
+   "kategori": "VA-material",
+   "namn": "Betongrör dimension 500",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 67.0909090909091,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 409.09090909090907,
+   "excel_a4_kg_per_enhet": 23.530499999999996,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Rakt rör armerat (art.nr: 800-502213).",
+   "i_referens": true,
+   "excel_rad": 75,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongror_dimension_1000",
+   "kategori": "VA-material",
+   "namn": "Betongrör dimension 1000",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 212.45454545454544,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 1295.4545454545453,
+   "excel_a4_kg_per_enhet": 74.51324999999999,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från St Eriks, Rakt rör armerat (art.nr: 800-102290).",
+   "i_referens": true,
+   "excel_rad": 76,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsror_av_plast_dimension_110_pvc",
+   "kategori": "VA-material",
+   "namn": "Ledningsrör av plast dimension 110 - PVC",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 4.416,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 1.725,
+   "excel_a4_kg_per_enhet": 0.1217703375,
+   "källor": [
+    {
+     "faktor": "pvc",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, markrör PVC (art.nr: 70005105)",
+   "i_referens": true,
+   "excel_rad": 77,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsror_av_plast_dimension_160_pvc",
+   "kategori": "VA-material",
+   "namn": "Ledningsrör av plast dimension 160 - PVC",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 9.6,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 3.7500000000000004,
+   "excel_a4_kg_per_enhet": 0.264718125,
+   "källor": [
+    {
+     "faktor": "pvc",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, markrör PVC (art.nr: 70005107)",
+   "i_referens": true,
+   "excel_rad": 78,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsror_av_plast_dimension_400_pvc",
+   "kategori": "VA-material",
+   "namn": "Ledningsrör av plast dimension 400 - PVC",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 56.820053333333334,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 22.195333333333334,
+   "excel_a4_kg_per_enhet": 1.5668018730000002,
+   "källor": [
+    {
+     "faktor": "pvc",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, markrör PVC (art.nr: 70005111)",
+   "i_referens": true,
+   "excel_rad": 79,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsor_av_plast_dimension_500_pvc",
+   "kategori": "VA-material",
+   "namn": "Ledningsör av plast dimension 500 - PVC",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 61.866666666666674,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 24.166666666666668,
+   "excel_a4_kg_per_enhet": 1.70596125,
+   "källor": [
+    {
+     "faktor": "pvc",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från säljare hos Ahlsell, markavloppsrör PVC (art.nr: 19025360).",
+   "i_referens": true,
+   "excel_rad": 80,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsror_av_plast_dimension_110_pp",
+   "kategori": "VA-material",
+   "namn": "Ledningsrör av plast dimension 110 - PP",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 1.86624,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 1.296,
+   "excel_a4_kg_per_enhet": 0.09148658400000001,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, markrör PP (art.nr: 70005127)",
+   "i_referens": true,
+   "excel_rad": 81,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsror_av_plast_dimension_160_pp",
+   "kategori": "VA-material",
+   "namn": "Ledningsrör av plast dimension 160 - PP",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 4.33152,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 3.008,
+   "excel_a4_kg_per_enhet": 0.21233923200000002,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, markrör PP (art.nr: 70005130)",
+   "i_referens": true,
+   "excel_rad": 82,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsror_av_plast_dimension_400_pp",
+   "kategori": "VA-material",
+   "namn": "Ledningsrör av plast dimension 400 - PP",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 25.2,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 17.5,
+   "excel_a4_kg_per_enhet": 1.2353512500000001,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, markrör PP (art.nr: 70000921)",
+   "i_referens": true,
+   "excel_rad": 83,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsor_av_plast_dimension_500_pp",
+   "kategori": "VA-material",
+   "namn": "Ledningsör av plast dimension 500 - PP",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 38.083200000000005,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 26.44666666666667,
+   "excel_a4_kg_per_enhet": 1.8669098700000002,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från säljare hos Ahlsell, markavloppsrör PP (art.nr: 2365048).",
+   "i_referens": true,
+   "excel_rad": 84,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "ledningsor_av_plast_dimension_1400_pp",
+   "kategori": "VA-material",
+   "namn": "Ledningsör av plast dimension 1400 - PP",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 25.272,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 17.55,
+   "excel_a4_kg_per_enhet": 1.238880825,
+   "källor": [
+    {
+     "faktor": "pp",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från säljare hos Ahlsell (art.nr: 2593012)",
+   "i_referens": true,
+   "excel_rad": 85,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "vattenledning_segjarn_110",
+   "kategori": "VA-material",
+   "namn": "Vattenledning segjärn 110",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 54.93280000000001,
+   "transport_km": 220.0,
+   "transportvikt_kg_per_enhet": 22.240000000000002,
+   "excel_a4_kg_per_enhet": 0.63961128,
+   "källor": [
+    {
+     "faktor": "segjarn",
+     "källa": "EPD document EPD-IES-0015310_001 en (1).pdf",
+     "år": "2022"
+    }
+   ],
+   "kommentar": "Omräknad genom att ta förhållandet mellan dim100 och dim125. Vikt och längd hämtat från produktblad, VRS-T Segjärnsrör, på DAHL hemsida   https://www.rskdatabasen.se/infodocs/PROD/PROD_61_1024661.pdf.",
+   "i_referens": true,
+   "excel_rad": 86,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "vattenledning_segjarn_200",
+   "kategori": "VA-material",
+   "namn": "Vattenledning segjärn 200",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 101.27000000000001,
+   "transport_km": 220.0,
+   "transportvikt_kg_per_enhet": 41.0,
+   "excel_a4_kg_per_enhet": 1.1791394999999998,
+   "källor": [
+    {
+     "faktor": "segjarn",
+     "källa": "EPD document EPD-IES-0015310_001 en (1).pdf",
+     "år": "2022"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från produktblad, VRS-T Segjärnsrör, på DAHL hemsida   https://www.rskdatabasen.se/infodocs/PROD/PROD_61_1024661.pdf.",
+   "i_referens": true,
+   "excel_rad": 87,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "vattenledning_segjarn_560",
+   "kategori": "VA-material",
+   "namn": "Vattenledning segjärn 560",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 410.2274800000001,
+   "transport_km": 220.0,
+   "transportvikt_kg_per_enhet": 166.08400000000003,
+   "excel_a4_kg_per_enhet": 4.7764927980000005,
+   "källor": [
+    {
+     "faktor": "segjarn",
+     "källa": "EPD document EPD-IES-0015310_001 en (1).pdf",
+     "år": "2022"
+    }
+   ],
+   "kommentar": "Omräknad genom att ta förhållandet mellan dim500 och dim600. Vikt och längd hämtat från produktblad, VRS-T Segjärnsrör, på DAHL hemsida   https://www.rskdatabasen.se/infodocs/PROD/PROD_61_1024661.pdf.",
+   "i_referens": true,
+   "excel_rad": 88,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "pe_vattenledning_dimension_32",
+   "kategori": "VA-material",
+   "namn": "PE-vattenledning dimension 32",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 0.4842,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 0.269,
+   "excel_a4_kg_per_enhet": 0.0189891135,
+   "källor": [
+    {
+     "faktor": "hdpe",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, PE100 RC Tryckrör (art.nr: 70021035).",
+   "i_referens": true,
+   "excel_rad": 89,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "pe_vattenledning_dimension_63",
+   "kategori": "VA-material",
+   "namn": "PE-vattenledning dimension 63",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 1.9385999999999999,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 1.077,
+   "excel_a4_kg_per_enhet": 0.0760270455,
+   "källor": [
+    {
+     "faktor": "hdpe",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, PE100 RC Tryckrör (art.nr: 70021015).",
+   "i_referens": true,
+   "excel_rad": 90,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "pe_vattenledning_dimension_110",
+   "kategori": "VA-material",
+   "namn": "PE-vattenledning dimension 110",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 5.784,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 3.2133333333333334,
+   "excel_a4_kg_per_enhet": 0.22683402,
+   "källor": [
+    {
+     "faktor": "hdpe",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, PE100 RC Tryckrör (art.nr: 70006405).",
+   "i_referens": true,
+   "excel_rad": 91,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "pe_vattenledning_dimension_315",
+   "kategori": "VA-material",
+   "namn": "PE-vattenledning dimension 315",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 45.8604,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 25.477999999999998,
+   "excel_a4_kg_per_enhet": 1.7985302369999998,
+   "källor": [
+    {
+     "faktor": "hdpe",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt och längd hämtat från Pipelife, PE100 RC Tryckrör (art.nr: 70006423).",
+   "i_referens": true,
+   "excel_rad": 92,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "fjarrvarmeror_dimension_400",
+   "kategori": "Fjärrvärme",
+   "namn": "Fjärrvärmerör dimension 400",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 195.46104,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 82.4,
+   "excel_a4_kg_per_enhet": 5.816739600000001,
+   "källor": [
+    {
+     "faktor": "stal_konstruktionsstal_generellt_varde_ej_varmforzinkat",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    },
+    {
+     "faktor": "hdpe",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    },
+    {
+     "faktor": "pir_pur",
+     "källa": "Boverket: Polyisocyanurat (PIR) värmeisolering",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt produktblad från Pipex, enkelrör https://static1.squarespace.com/static/5cf0d9c88ae3230001173269/t/65212f713a93b01a978299f8/1696673664408/Pipex+-+Katalog.pdf",
+   "i_referens": true,
+   "excel_rad": 93,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "fjarrkylaror_dimension_400",
+   "kategori": "Fjärrvärme",
+   "namn": "Fjärrkylarör dimension 400",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 195.46104,
+   "transport_km": 540.0,
+   "transportvikt_kg_per_enhet": 82.4,
+   "excel_a4_kg_per_enhet": 5.816739600000001,
+   "källor": [
+    {
+     "faktor": "stal_konstruktionsstal_generellt_varde_ej_varmforzinkat",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    },
+    {
+     "faktor": "hdpe",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    },
+    {
+     "faktor": "pir_pur",
+     "källa": "Boverket: Polyisocyanurat (PIR) värmeisolering",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt produktblad från Pipex, enkelrör https://static1.squarespace.com/static/5cf0d9c88ae3230001173269/t/65212f713a93b01a978299f8/1696673664408/Pipex+-+Katalog.pdf",
+   "i_referens": true,
+   "excel_rad": 94,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "slitlagergrus_0_18",
+   "kategori": "Massor",
+   "namn": "Slitlagergrus 0-18",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 0.432,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 144.0,
+   "excel_a4_kg_per_enhet": 0.564732,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Antar 80mm tjocklek. Enheten är 1800 kg per m2 med 1 meter tjocklek",
+   "i_referens": true,
+   "excel_rad": 95,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "barlagergrus_0_32",
+   "kategori": "Massor",
+   "namn": "Bärlagergrus 0-32",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 0.432,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 144.0,
+   "excel_a4_kg_per_enhet": 0.564732,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Antar 80mm tjocklek. Enheten är 1800 kg per m2 med 1 meter tjocklek",
+   "i_referens": true,
+   "excel_rad": 96,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "forstarkningslagergrus_0_90",
+   "kategori": "Massor",
+   "namn": "Förstärkningslagergrus 0-90",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.0",
+   "i_referens": true,
+   "excel_rad": 97,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "forstarkningslagergrus_0_125",
+   "kategori": "Massor",
+   "namn": "Förstärkningslagergrus 0-125",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.1",
+   "i_referens": true,
+   "excel_rad": 98,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "makadamgrus_16_32",
+   "kategori": "Massor",
+   "namn": "Makadamgrus 16-32",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.2",
+   "i_referens": true,
+   "excel_rad": 99,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "makadamgrus_32_64",
+   "kategori": "Massor",
+   "namn": "Makadamgrus 32-64",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.3",
+   "i_referens": true,
+   "excel_rad": 100,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "flis_2_4_bergkross",
+   "kategori": "Massor",
+   "namn": "Flis 2-4 (bergkross)",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.4",
+   "i_referens": true,
+   "excel_rad": 101,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "flis_4_8_bergkross",
+   "kategori": "Massor",
+   "namn": "Flis 4-8 (bergkross)",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.5",
+   "i_referens": true,
+   "excel_rad": 102,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "atervunnen_betong",
+   "kategori": "Massor",
+   "namn": "Återvunnen Betong",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 5.64,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 2350.0,
+   "excel_a4_kg_per_enhet": 3.0720374999999995,
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Värdet är inskrivet direkt på raden i Excel-filen",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Densitet hämtat från Trafikverkets klimatkalkyl version 8.2",
+   "i_referens": true,
+   "excel_rad": 103,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "stenmjol_ton",
+   "kategori": "Massor",
+   "namn": "Stenmjöl (ton)",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 2.16,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 720.0,
+   "excel_a4_kg_per_enhet": 2.82366,
+   "källor": [
+    {
+     "faktor": "krossmaterial",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek.",
+   "i_referens": true,
+   "excel_rad": 104,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "lattfyll_skumglas_hasopor",
+   "kategori": "Massor",
+   "namn": "Lättfyll skumglas (hasopor)",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 7.739999999999999,
+   "transport_km": 340.0,
+   "transportvikt_kg_per_enhet": 180.0,
+   "excel_a4_kg_per_enhet": 8.00037,
+   "källor": [
+    {
+     "faktor": "skumglas",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet är hämtad från Trafikverket klimatkalkylmodell version 8.0",
+   "i_referens": true,
+   "excel_rad": 105,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "lattfyll_cellplast",
+   "kategori": "Massor",
+   "namn": "Lättfyll cellplast",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 97.2,
+   "transport_km": 840.0,
+   "transportvikt_kg_per_enhet": 30.0,
+   "excel_a4_kg_per_enhet": 3.2942699999999996,
+   "källor": [
+    {
+     "faktor": "cellplast",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet är hämtad från Trafikverket klimatkalkylmodell version 8.0",
+   "i_referens": true,
+   "excel_rad": 106,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "lattfyll_lattklinker_leca",
+   "kategori": "Massor",
+   "namn": "Lättfyll lättklinker (leca)",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 79.86399999999999,
+   "transport_km": 840.0,
+   "transportvikt_kg_per_enhet": 268.0,
+   "excel_a4_kg_per_enhet": 29.428811999999997,
+   "källor": [
+    {
+     "faktor": "lattklinker",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Densitet är hämtad från Trafikverket klimatkalkylmodell version 8.0",
+   "i_referens": true,
+   "excel_rad": 107,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "barkflis_planteringar_typ_tackbark",
+   "kategori": "Massor",
+   "namn": "Barkflis-planteringar, typ täckbark",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 16.2,
+   "transport_km": 190.0,
+   "transportvikt_kg_per_enhet": 600.0,
+   "excel_a4_kg_per_enhet": 14.90265,
+   "källor": [
+    {
+     "faktor": "traflis",
+     "källa": "LCA: https://www.iieta.org/download/file/fid/103791",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Densitet är hämtad från NCC",
+   "i_referens": true,
+   "excel_rad": 108,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "traflis",
+   "kategori": "Massor",
+   "namn": "Träflis",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 6.75,
+   "transport_km": 190.0,
+   "transportvikt_kg_per_enhet": 250.0,
+   "excel_a4_kg_per_enhet": 6.2094375,
+   "källor": [
+    {
+     "faktor": "traflis",
+     "källa": "LCA: https://www.iieta.org/download/file/fid/103791",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Densitet är hämtad från: https://www.tradbransle.se/fakta-om-tradbransle/fakta-om-grot/",
+   "i_referens": true,
+   "excel_rad": 109,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "traflis_tillverkar_vi_sjalva",
+   "kategori": "Massor",
+   "namn": "Träflis- Tillverkar vi själva",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 6.75,
+   "transport_km": 10.0,
+   "transportvikt_kg_per_enhet": 250.0,
+   "excel_a4_kg_per_enhet": 0.32681249999999995,
+   "källor": [
+    {
+     "faktor": "traflis",
+     "källa": "LCA: https://www.iieta.org/download/file/fid/103791",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Densitet är hämtad från: https://www.tradbransle.se/fakta-om-tradbransle/fakta-om-grot/",
+   "i_referens": true,
+   "excel_rad": 110,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "pimpsten",
+   "kategori": "Massor",
+   "namn": "Pimpsten",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 18.07,
+   "transport_km": 400.0,
+   "transportvikt_kg_per_enhet": 650.0,
+   "excel_a4_kg_per_enhet": 33.988499999999995,
+   "källor": [
+    {
+     "faktor": "pimpsten",
+     "källa": "EPD: https://www.environdec.com/library/epd4773",
+     "år": "2021"
+    }
+   ],
+   "kommentar": "Antar 1 m tjocklek",
+   "i_referens": true,
+   "excel_rad": 111,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "skelettjord",
+   "kategori": "Massor",
+   "namn": "Skelettjord",
+   "enhet": "m3",
+   "a1a3_kg_per_enhet": 3.1087980000000006,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 1800.0,
+   "excel_a4_kg_per_enhet": 7.05915,
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Värdet är inskrivet direkt på raden i Excel-filen",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Antar 20 % 16-32 och 80 % 0-90 enligt Stockholms tekniska handbok.",
+   "i_referens": true,
+   "excel_rad": 112,
+   "excel_skillnad": [],
+   "osäker": "Excel blandar två asfaltrader (troligen förskjutna formler). Värdet är osäkert: fråga mark och infra vad skelettjorden ska bestå av."
+  },
+  {
+   "id": "vaxtjord_a_anlaggningsjord",
+   "kategori": "Massor",
+   "namn": "Växtjord  A (anläggningsjord)",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 12.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 500.0,
+   "excel_a4_kg_per_enhet": 1.960875,
+   "källor": [
+    {
+     "faktor": "vaxtjord_a_och_b",
+     "källa": "LCA: Hasselfors",
+     "år": "2025"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek.",
+   "i_referens": true,
+   "excel_rad": 113,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "vaxtjord_b_planteringsjord",
+   "kategori": "Massor",
+   "namn": "Växtjord B (planteringsjord)",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 12.4,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 500.0,
+   "excel_a4_kg_per_enhet": 1.960875,
+   "källor": [
+    {
+     "faktor": "vaxtjord_a_och_b",
+     "källa": "LCA: Hasselfors",
+     "år": "2025"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek.",
+   "i_referens": true,
+   "excel_rad": 114,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "vagracken_w_profil",
+   "kategori": "Räcken",
+   "namn": "Vägräcken - W-profil",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 48.714200000000005,
+   "transport_km": 1340.0,
+   "transportvikt_kg_per_enhet": 21.46,
+   "excel_a4_kg_per_enhet": 3.7591803899999996,
+   "källor": [
+    {
+     "faktor": "stal_konstruktionsstal_generellt_varde_ej_varmforzinkat",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt säljare på Saferoad",
+   "i_referens": true,
+   "excel_rad": 115,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "vagracken_safeline_r_n2_w4_cc6_n2",
+   "kategori": "Räcken",
+   "namn": "Vägräcken - SafeLine-R N2-W4-CC6, N2",
+   "enhet": "m",
+   "a1a3_kg_per_enhet": 37.772800000000004,
+   "transport_km": 1340.0,
+   "transportvikt_kg_per_enhet": 16.64,
+   "excel_a4_kg_per_enhet": 2.9148537599999997,
+   "källor": [
+    {
+     "faktor": "stal_konstruktionsstal_generellt_varde_ej_varmforzinkat",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt enligt säljare på Saferoad",
+   "i_referens": true,
+   "excel_rad": 116,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "formbar_leksand",
+   "kategori": "Sand",
+   "namn": "Formbar leksand",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 18.0,
+   "transport_km": 400.0,
+   "transportvikt_kg_per_enhet": 719.9999999999999,
+   "excel_a4_kg_per_enhet": 37.648799999999994,
+   "källor": [
+    {
+     "faktor": "sand",
+     "källa": "EPD-IES-0007801:001 (S-P-07801) Aggregates from DrySand - Køge | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek.",
+   "i_referens": true,
+   "excel_rad": 117,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "strand_muddringssand_fran_egna_muddringsarbeten",
+   "kategori": "Sand",
+   "namn": "Strand/muddringssand -från egna muddringsarbeten",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 3.3779170906329106,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 720.0,
+   "excel_a4_kg_per_enhet": 2.82366,
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Värdet är inskrivet direkt på raden i Excel-filen",
+     "år": "anges inte"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek.",
+   "i_referens": true,
+   "excel_rad": 118,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "eu_sand",
+   "kategori": "Sand",
+   "namn": "EU-sand",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 18.0,
+   "transport_km": 400.0,
+   "transportvikt_kg_per_enhet": 719.9999999999999,
+   "excel_a4_kg_per_enhet": 37.648799999999994,
+   "källor": [
+    {
+     "faktor": "sand",
+     "källa": "EPD-IES-0007801:001 (S-P-07801) Aggregates from DrySand - Køge | EPD International",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek.",
+   "i_referens": true,
+   "excel_rad": 119,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "geotextil_n3",
+   "kategori": "Skydd",
+   "namn": "Geotextil N3",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 0.5490999999999999,
+   "transport_km": 1000.0,
+   "transportvikt_kg_per_enhet": 0.19,
+   "excel_a4_kg_per_enhet": 0.024837749999999995,
+   "källor": [
+    {
+     "faktor": "geotextil",
+     "källa": "EPD, S-P-11038 & S-P 10187: Geotextiles, a-collection, https://www.environdec.com/library/epd11038 & Votec Fiberduk Geotextile, https://dahlprdcdnassets.s3.eu-north-1.amazonaws.com/documents/D1000012746117",
+     "år": "2022 & 2021"
+    }
+   ],
+   "kommentar": "Vikt enligt produktdata från ahlsell (art.nr. 2418909)",
+   "i_referens": true,
+   "excel_rad": 120,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "parktrad",
+   "kategori": "Träd",
+   "namn": "Parkträd",
+   "enhet": "st",
+   "a1a3_kg_per_enhet": 14.04,
+   "transport_km": 400.0,
+   "transportvikt_kg_per_enhet": 22.0,
+   "excel_a4_kg_per_enhet": 1.15038,
+   "källor": [
+    {
+     "faktor": "trad",
+     "källa": "LCA-verktyg: i-Tree",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Medelvärde av vanliga planteringsstorlekar.",
+   "i_referens": true,
+   "excel_rad": 121,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "karnvirke_furu",
+   "kategori": "Virke",
+   "namn": "Kärnvirke furu",
+   "enhet": "kg",
+   "a1a3_kg_per_enhet": 0.06311300639658848,
+   "transport_km": 190.0,
+   "transportvikt_kg_per_enhet": 469.0,
+   "excel_a4_kg_per_enhet": 11.64890475,
+   "källor": [
+    {
+     "faktor": "karnvirke_furu",
+     "källa": "EPD-IES-0002657:001 (S-P-02657) Swedish sawn and planed wood product | EPD International",
+     "år": "2021"
+    }
+   ],
+   "kommentar": "Densitet hämtat från EPD: S-P-02657",
+   "i_referens": true,
+   "excel_rad": 122,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "tryckimpregnerat_furu",
+   "kategori": "Virke",
+   "namn": "Tryckimpregnerat furu",
+   "enhet": "kg",
+   "a1a3_kg_per_enhet": 0.152,
+   "transport_km": 190.0,
+   "transportvikt_kg_per_enhet": 440.0,
+   "excel_a4_kg_per_enhet": 10.928609999999999,
+   "källor": [
+    {
+     "faktor": "tryckimpregnerat",
+     "källa": "Boverket: https://www.boverket.se/contentassets/5c704bbb2b2f4bd1a31beecf355efaa4/referensvarden-for-klimatpaverkan-vid-uppforande-av-byggnader_kth-2021.pdf",
+     "år": "2021"
+    }
+   ],
+   "kommentar": "Densitet hämtat från https://www.boverket.se/contentassets/5c704bbb2b2f4bd1a31beecf355efaa4/referensvarden-for-klimatpaverkan-vid-uppforande-av-byggnader_kth-2021.pdf",
+   "i_referens": true,
+   "excel_rad": 123,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "marktegel",
+   "kategori": "Ytskikt",
+   "namn": "Marktegel",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 49.261500000000005,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 184.5,
+   "excel_a4_kg_per_enhet": 10.612255499999998,
+   "källor": [
+    {
+     "faktor": "marktegel",
+     "källa": "NEPD-12064-12063: EPD-Matzen-Gul.pdf",
+     "år": "2023"
+    }
+   ],
+   "kommentar": "Densitet och omäkningsfaktor till m2 är hämtad från EPD NEPD-12064-12063",
+   "i_referens": true,
+   "excel_rad": 124,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongmarksten_21x21x8",
+   "kategori": "Ytskikt",
+   "namn": "Betongmarksten 21x21x8",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 29.52,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 180.0,
+   "excel_a4_kg_per_enhet": 10.353419999999998,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt per area hämtat från Benders, \"marksten bas fasad\" (art.nr: 7340018181968).",
+   "i_referens": true,
+   "excel_rad": 125,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongplattor_35x35x4",
+   "kategori": "Ytskikt",
+   "namn": "Betongplattor 35x35x4",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 14.76,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 90.0,
+   "excel_a4_kg_per_enhet": 5.176709999999999,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt per m2 hämtat från St Eriks, \"klassiskplattan\" (art.nr: 9610-040600).",
+   "i_referens": true,
+   "excel_rad": 126,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongplattor_35x35x7",
+   "kategori": "Ytskikt",
+   "namn": "Betongplattor 35x35x7",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 26.240000000000002,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 160.0,
+   "excel_a4_kg_per_enhet": 9.20304,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt per m2 hämtat från St Eriks, \"klassiskplattan\" (art.nr: 9610-070600).",
+   "i_referens": true,
+   "excel_rad": 127,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongplattor_35x35x8",
+   "kategori": "Ytskikt",
+   "namn": "Betongplattor 35x35x8",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 29.684,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 181.0,
+   "excel_a4_kg_per_enhet": 10.410938999999999,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt per m2 hämtat från St Eriks, \"klassiskplattan\" (art.nr: 9610-080600).",
+   "i_referens": true,
+   "excel_rad": 128,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "betongplattor_35x70x12",
+   "kategori": "Ytskikt",
+   "namn": "Betongplattor 35x70x12",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 45.1,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 275.0,
+   "excel_a4_kg_per_enhet": 15.817724999999998,
+   "källor": [
+    {
+     "faktor": "betong_c35_45_samt_xd3_xs3_och_xf4",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2024"
+    }
+   ],
+   "kommentar": "Vikt per m2 hämtat från St Eriks, \"klassiskplattan\" (art.nr: 9610-120600).",
+   "i_referens": true,
+   "excel_rad": 129,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "corkeen",
+   "kategori": "Ytskikt",
+   "namn": "Corkeen",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 119.16000000000003,
+   "transport_km": 400.0,
+   "transportvikt_kg_per_enhet": 6.620000000000001,
+   "excel_a4_kg_per_enhet": 0.3461598,
+   "källor": [
+    {
+     "faktor": "kork",
+     "källa": "LCA: Amorim",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Antar 400 mm tjocklek. Vikt och tjocklek enligt LCA",
+   "i_referens": true,
+   "excel_rad": 130,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "gummiasfalt_fallskyddsgummi",
+   "kategori": "Ytskikt",
+   "namn": "Gummiasfalt/fallskyddsgummi",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 43.8,
+   "transport_km": 640.0,
+   "transportvikt_kg_per_enhet": 12.000000000000002,
+   "excel_a4_kg_per_enhet": 1.003968,
+   "källor": [
+    {
+     "faktor": "epdm",
+     "källa": "Boverkets klimatdatabas - detaljer",
+     "år": "2025"
+    }
+   ],
+   "kommentar": "Enligt säljare på Trygg lek",
+   "i_referens": true,
+   "excel_rad": 131,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "konstgras",
+   "kategori": "Ytskikt",
+   "namn": "Konstgräs",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 13.8,
+   "transport_km": 400.0,
+   "transportvikt_kg_per_enhet": 2.24,
+   "excel_a4_kg_per_enhet": 0.1171296,
+   "källor": [
+    {
+     "faktor": "konstgras",
+     "källa": "EPD-IES-0007494:004 (S-P-07494) Synthetic turf - ALL STAR ECOGREEN GC / 62 DOUBLE X PLUS ECOGREEN GC | EPD International",
+     "år": "2019"
+    }
+   ],
+   "kommentar": "Exkl. överbyggnad",
+   "i_referens": true,
+   "excel_rad": 132,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "smagatsten_90_90_90",
+   "kategori": "Ytskikt",
+   "namn": "Smågatsten 90*90*90",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 10.0,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 200.0,
+   "excel_a4_kg_per_enhet": 11.503799999999998,
+   "källor": [
+    {
+     "faktor": "anlaggningssten_granit",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt per area enligt produktblad för smågatsten från Naturstenskompaniet.",
+   "i_referens": true,
+   "excel_rad": 133,
+   "excel_skillnad": [],
+   "osäker": ""
+  },
+  {
+   "id": "storgatsten_200_140_140",
+   "kategori": "Ytskikt",
+   "namn": "Storgatsten 200*140*140",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": 15.0,
+   "transport_km": 440.0,
+   "transportvikt_kg_per_enhet": 300.0,
+   "excel_a4_kg_per_enhet": 17.255699999999997,
+   "källor": [
+    {
+     "faktor": "anlaggningssten_granit",
+     "källa": "TRV: Modell - Klimatkalkyl",
+     "år": "2020"
+    }
+   ],
+   "kommentar": "Vikt per area enligt produktblad för storgatsten från S:t Eriks.",
+   "i_referens": true,
+   "excel_rad": 134,
+   "excel_skillnad": [],
+   "osäker": ""
+  }
+ ],
+ "maskiner": [
+  {
+   "id": "gravmaskin",
+   "namn": "Grävmaskin",
+   "enhet": "timmar",
+   "drivmedel": {
+    "diesel": 36.94,
+    "hvo": 8.26,
+    "el": 2.303
+   },
+   "härledning": "14 l diesel per timme; el 48,02 kWh per timme",
+   "excel_rader": {
+    "referens": 135,
+    "förbättrad": 135,
+    "el": 136
+   },
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Excel-filens transportflik: förbrukning gånger 2,64 kg CO2e per liter diesel, 0,59 per liter HVO och 0,047 per kWh svensk elmix (Energimyndigheten, Trafikverket)",
+     "år": "2020"
+    }
+   ]
+  },
+  {
+   "id": "dumper_lastbil",
+   "namn": "Dumper/lastbil",
+   "enhet": "timmar",
+   "drivmedel": {
+    "diesel": 34.7688,
+    "hvo": 7.7703,
+    "el": 2.475
+   },
+   "härledning": "13,17 l diesel per timme; el 51,6264 kWh per timme",
+   "excel_rader": {
+    "referens": 138,
+    "förbättrad": 138,
+    "el": 139
+   },
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Excel-filens transportflik: förbrukning gånger 2,64 kg CO2e per liter diesel, 0,59 per liter HVO och 0,047 per kWh svensk elmix (Energimyndigheten, Trafikverket)",
+     "år": "2020"
+    }
+   ]
+  },
+  {
+   "id": "asfaltsutlaggare",
+   "namn": "Asfaltsutläggare",
+   "enhet": "m2",
+   "drivmedel": {
+    "diesel": 0.254496,
+    "hvo": 0.056876
+   },
+   "härledning": "0,0964 l diesel per kvadratmeter",
+   "excel_rader": {
+    "referens": 137,
+    "förbättrad": 137
+   },
+   "källor": [
+    {
+     "faktor": null,
+     "källa": "Excel-filens transportflik: förbrukning gånger 2,64 kg CO2e per liter diesel, 0,59 per liter HVO och 0,047 per kWh svensk elmix (Energimyndigheten, Trafikverket)",
+     "år": "2020"
+    }
+   ]
+  }
+ ],
+ "kolsänkor": [
+  {
+   "id": "biokol_till_plantering",
+   "kategori": "Massor",
+   "namn": "Biokol till plantering",
+   "enhet": "m2",
+   "a1a3_kg_per_enhet": -68.82249999999999,
+   "transport_km": 30.0,
+   "transportvikt_kg_per_enhet": 25.0,
+   "excel_a4_kg_per_enhet": 0.09804375,
+   "källor": [
+    {
+     "faktor": "biokol",
+     "källa": "EPD-IES-0012414:006 (S-P-12414) Biokol/Biochar | EPD International",
+     "år": "2024"
+    }
+   ],
+   "excel_rad": 144
+  }
+ ]
+}

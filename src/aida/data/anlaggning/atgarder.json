@@ -1,0 +1,221 @@
+{
+ "om": "Åtgärder AIda får föreslå i anläggningsläget. Skrivna för hand 2026-11-14 ur Beräkningsverktyget 1.0 från mark och infra: bytena följer raderna som finns i Excel-filens katalog, fallstudierna kommer ur filens dolda flikar (Självfall - LTA, Schaktfrimetod, Tjältining, Relining, Kantstöd). Ett byte och ett drivmedelsval räknas av koden; en fallstudie är underlag och räknas inte in automatiskt.",
+ "åtgärder": [
+  {
+   "id": "asfalt_zero",
+   "typ": "byt_post",
+   "titel": "Asfalt med lägre klimatpåverkan (ABT zero, AG zero)",
+   "beskrivning": "Byt vanlig ABT och AG mot zero-varianterna med samma tjocklek. Faktorn kommer ur tillverkarens miljödeklaration.",
+   "byten": [
+    {"från": "asfalt_abt_70mm", "till": "asfalt_abt_zero_70mm"},
+    {"från": "asfalt_abt_40mm", "till": "asfalt_abt_zero_40mm"},
+    {"från": "asfalt_abt_25mm", "till": "asfalt_abt_zero_25mm"},
+    {"från": "asfalt_ag_45mm", "till": "asfalt_ag_zero_45mm"},
+    {"från": "asfalt_ag_60mm", "till": "asfalt_ag_zero_60mm"}
+   ],
+   "källa": "Excel-filens katalog: ABT zero och AG zero (NEPD-11463-11400 och NEPD-11464-11401, 2020)"
+  },
+  {
+   "id": "asfalt_alster",
+   "typ": "byt_post",
+   "titel": "Asfalt från asfaltverket i Alster med egen miljödeklaration",
+   "beskrivning": "Asfaltverket i Alster har miljödeklarerade massor. Raderna i katalogen räknar 70 mm för slitlager och 60 mm för AG; byt bara när tjockleken stämmer med projektet.",
+   "byten": [
+    {"från": "asfalt_abt_70mm", "till": "abt_11_100_150_lta_ra30"},
+    {"från": "asfalt_abb_70mm", "till": "abb_16_70_100_ra30"},
+    {"från": "asfalt_ag_60mm", "till": "ag_16_100_150_lta_ra30"}
+   ],
+   "källa": "Excel-filens katalog: EPD-IES-0011124:003 Asphalt mixtures from Karlstad asphalt plant - Alster (2023)"
+  },
+  {
+   "id": "asfalt_kravniva",
+   "typ": "byt_post",
+   "titel": "Ställ storkommunernas klimatkrav på asfalten",
+   "beskrivning": "Räkna asfalten med kravnivån i stället för Trafikverkets generella värde. Det är en nivå entreprenören ska klara, inte en viss produkt.",
+   "byten": [
+    {"från": "asfalt_abt_70mm", "till": "asfalt_abt_70mm_begransingsvarde"},
+    {"från": "asfalt_abt_40mm", "till": "asfalt_abt_40mm_begransingsvarde"},
+    {"från": "asfalt_abt_25mm", "till": "asfalt_abt_25mm_begransningsvarde"},
+    {"från": "asfalt_abs_70mm", "till": "asfalt_abs_70mm_begransningsvarde"},
+    {"från": "asfalt_abs_40mm", "till": "asfalt_abs_40mm_begransningsvarde"},
+    {"från": "asfalt_abs_25mm", "till": "asfalt_abs_25mm_begransningsvarde"},
+    {"från": "asfalt_abb_70mm", "till": "asfalt_abb_70mm_begransningsvarde"},
+    {"från": "asfalt_abb_40mm", "till": "asfalt_abb_40mm_begransningsvarde"},
+    {"från": "asfalt_abb_25mm", "till": "asfalt_abb_25mm_begransningsvarde"},
+    {"från": "asfalt_ag_45mm", "till": "asfalt_ag_45mm_begransningsvarde"},
+    {"från": "asfalt_ag_60mm", "till": "asfalt_ag_60mm_begransningsvarde"}
+   ],
+   "källa": "Excel-filens kravnivåer \"Krav enligt storkommunerna\""
+  },
+  {
+   "id": "armering_kravniva",
+   "typ": "byt_post",
+   "titel": "Klimatkrav på armeringen",
+   "beskrivning": "Räkna armeringen med kravnivån 0,5 kg CO2e per kg i stället för Trafikverkets generella värde.",
+   "byten": [{"från": "armering_slakarmering", "till": "armering_slakarmering_begransningsvarde"}],
+   "källa": "Excel-filens kravnivå \"Krav enligt fastighetsavdelningen, Karlstads kommun\""
+  },
+  {
+   "id": "betong_kravniva",
+   "typ": "byt_post",
+   "titel": "Klimatkrav på betongen",
+   "beskrivning": "Räkna betongen med storkommunernas kravnivå för exponeringsklass XD3, XS3, XF4 i stället för det generella värdet.",
+   "byten": [{"från": "betong_generellt_varde_c35_45_samt_xd3_xs3_och_xf4", "till": "fabriksblandad_betong_till_fastgjutna_konstruktioner_xd3_xs3"}],
+   "källa": "Excel-filens kravnivåer \"Krav enligt storkommunerna\""
+  },
+  {
+   "id": "kantstod_ateranvand_granit",
+   "typ": "byt_post",
+   "titel": "Återanvänd kantsten av granit",
+   "beskrivning": "Ta upp och återanvänd befintlig granitkantsten, eller hämta från kommunens lager. Återbrukat material får värdet noll i tillverkning, transporten räknas fortfarande.",
+   "byten": [
+    {"från": "kantstod_av_granit_rv_1_sverige", "till": "ateranvandbar_kantstod_av_granit_rv_1"},
+    {"från": "kantstod_av_granit_rv_1_portugal", "till": "ateranvandbar_kantstod_av_granit_rv_1"},
+    {"från": "kantstod_av_betong", "till": "ateranvandbar_kantstod_av_granit_rv_1"}
+   ],
+   "källa": "Excel-filens katalog: återanvändbar kantstöd av granit RV 1 (faktor noll, som material från Eriksberg)"
+  },
+  {
+   "id": "kantstod_locstone",
+   "typ": "byt_post",
+   "titel": "Kantstöd med Locstone i stället för betong",
+   "beskrivning": "Locstone håller kantstenen med en stålprofil, så det går åt mindre betong. Fallstudien i Excel-filen räknar 19,9 kg CO2e per meter traditionellt mot 16,7 kg med Locstone.",
+   "byten": [{"från": "kantstod_av_betong", "till": "locstone_kantstod_som_medfor_mindre_betong"}],
+   "källa": "Excel-filens katalog och den dolda fliken Kantstöd"
+  },
+  {
+   "id": "brunnar_plast",
+   "typ": "byt_post",
+   "titel": "Brunnar i plast i stället för betong",
+   "beskrivning": "Dagvattenbrunnar i polypropen i stället för betongbrunnar med samma dimension. Kontrollera att plast passar belastningen på platsen.",
+   "byten": [
+    {"från": "betongbrunnar_600", "till": "dagvattenbrunnar_av_plast_dimension_600_pp"},
+    {"från": "betongbrunnar_1000", "till": "dagvattenbrunnar_av_plast_dimension_1000_pp"}
+   ],
+   "källa": "Excel-filens katalog"
+  },
+  {
+   "id": "ror_pp",
+   "typ": "byt_post",
+   "titel": "Rör i polypropen i stället för betong eller PVC",
+   "beskrivning": "Samma dimension i PP. Kontrollera att dimensionen och styvheten räcker för ledningen.",
+   "byten": [
+    {"från": "betongror_dimension_500", "till": "ledningsor_av_plast_dimension_500_pp"},
+    {"från": "armerat_betongror_dimension_500", "till": "ledningsor_av_plast_dimension_500_pp"},
+    {"från": "ledningsror_av_plast_dimension_110_pvc", "till": "ledningsror_av_plast_dimension_110_pp"},
+    {"från": "ledningsror_av_plast_dimension_160_pvc", "till": "ledningsror_av_plast_dimension_160_pp"},
+    {"från": "ledningsror_av_plast_dimension_400_pvc", "till": "ledningsror_av_plast_dimension_400_pp"},
+    {"från": "ledningsor_av_plast_dimension_500_pvc", "till": "ledningsor_av_plast_dimension_500_pp"}
+   ],
+   "källa": "Excel-filens katalog"
+  },
+  {
+   "id": "fundament_reko",
+   "typ": "byt_post",
+   "titel": "Fundament av REKO grovbetong",
+   "beskrivning": "Skylt- och belysningsfundament av REKO grovbetong, som innehåller återvunnen ballast.",
+   "byten": [{"från": "skylt_och_belysningsfundament_av_betong", "till": "skylt_och_belysningsfundament_av_reko"}],
+   "källa": "Excel-filens katalog: weber REKO grovbetong (NEPD-5802-5091-EN, 2022)"
+  },
+  {
+   "id": "stolpe_xcarb",
+   "typ": "byt_post",
+   "titel": "Belysningsstolpe i stål med lägre klimatpåverkan (XCarb)",
+   "beskrivning": "Åtta meters stolpe av återvunnet och förnybart producerat stål i stället för en vanlig varmförzinkad stolpe.",
+   "byten": [{"från": "belysningstolpe_mmsl80_d0_rl_8m", "till": "belysningsstolpe_nc_green_s100_e0_he_8m"}],
+   "källa": "Excel-filens katalog: Northcone conical steel pole with XCarb (S-P-13107, 2023)"
+  },
+  {
+   "id": "gravmaskin_hvo",
+   "typ": "drivmedel",
+   "titel": "Grävmaskinen går på HVO",
+   "beskrivning": "Kräv HVO100 i grävmaskinerna. Det sänker utsläppen per timme med ungefär tre fjärdedelar, men tillgången på HVO är begränsad.",
+   "maskin": "gravmaskin", "drivmedel": "hvo",
+   "källa": "Excel-filens transportflik (Energimyndigheten 2020)"
+  },
+  {
+   "id": "gravmaskin_el",
+   "typ": "drivmedel",
+   "titel": "Eldriven grävmaskin",
+   "beskrivning": "Eldriven grävmaskin räknad med svensk elmix.",
+   "maskin": "gravmaskin", "drivmedel": "el",
+   "källa": "Excel-filens transportflik (Trafikverket 2020, svensk elmix)"
+  },
+  {
+   "id": "dumper_hvo",
+   "typ": "drivmedel",
+   "titel": "Dumper och lastbil på HVO",
+   "beskrivning": "Kräv HVO100 i dumpers och lastbilar på arbetsplatsen.",
+   "maskin": "dumper_lastbil", "drivmedel": "hvo",
+   "källa": "Excel-filens transportflik (Energimyndigheten 2020)"
+  },
+  {
+   "id": "dumper_el",
+   "typ": "drivmedel",
+   "titel": "Eldriven dumper eller lastbil",
+   "beskrivning": "Eldriven dumper eller lastbil räknad med svensk elmix.",
+   "maskin": "dumper_lastbil", "drivmedel": "el",
+   "källa": "Excel-filens transportflik (Trafikverket 2020, svensk elmix)"
+  },
+  {
+   "id": "asfaltsutlaggare_hvo",
+   "typ": "drivmedel",
+   "titel": "Asfaltsutläggaren går på HVO",
+   "beskrivning": "Kräv HVO100 i asfaltsutläggaren.",
+   "maskin": "asfaltsutlaggare", "drivmedel": "hvo",
+   "källa": "Excel-filens transportflik (Energimyndigheten 2020)"
+  },
+  {
+   "id": "relining",
+   "typ": "fallstudie",
+   "titel": "Relining i stället för att gräva upp och byta ledningen",
+   "beskrivning": "En befintlig ledning kan ofta få ett nytt foder inifrån i stället för att grävas upp. Då slipper projektet schakt, nya massor och nytt rör.",
+   "underlag": [
+    "Härdplast (polyester och epoxi, UV-härdning): 4,4 kg CO2e per meter för dimension 300, 7,3 för 500 och 11,7 för 800.",
+    "Glasfiber, Inpipe liner: 27,9, 71,4 och 168,9 kg CO2e per meter.",
+    "Glasfiber, Freeliner: 30,7, 78,6 och 186,0 kg CO2e per meter.",
+    "Jämför med ett nytt betongrör 500 i katalogen: 67 kg CO2e per meter bara i tillverkning, plus schakt och massor."
+   ],
+   "så_räknas_det": "Ta bort rören, massorna och maskintimmarna för schaktet ur den förbättrade kalkylen och lägg relining som egen rad med värdet ovan.",
+   "källa": "Excel-filens dolda flik Relining (A1-A5 per meter)"
+  },
+  {
+   "id": "schaktfritt",
+   "typ": "fallstudie",
+   "titel": "Schaktfri läggning: styrd borrning eller rörspräckning",
+   "beskrivning": "En ny ledning kan borras in eller dras in genom en gammal i stället för att läggas i öppet schakt. Det minskar schaktmassor och fyllning.",
+   "underlag": [
+    "Fallstudien: 200 meter vattenledning på 2 meters djup. Styrd borrning 1,5 ton CO2e i bästa fall (HVO) och 2,7 ton i sämsta (diesel). Rörspräckning 1,5 respektive 2,5 ton, eldriven rörspräckning 1,4 respektive 2,5 ton.",
+    "Öppet schakt i samma fallstudie: 8,5 ton i bästa fall och 28,1 ton i sämsta.",
+    "Obs: schaktalternativet räknar 1 000 meter ledning mot 200 meter för borrningen. Med samma längd blir schaktet ungefär 3,2 ton i bästa fall och 22,7 ton i sämsta. Det räknar heller inga maskintimmar."
+   ],
+   "så_räknas_det": "Minska schaktmassorna, fyllningen och grävtimmarna i den förbättrade kalkylen till det som behövs för start- och stoppgroparna.",
+   "källa": "Excel-filens dolda flik Schaktfrimetod"
+  },
+  {
+   "id": "sjalvfall_mot_tryck",
+   "typ": "fallstudie",
+   "titel": "Lätt tryckavlopp (LTA) i stället för självfall, eller tvärtom",
+   "beskrivning": "Med LTA kan ledningen ligga grundare och med jämnt djup, vilket ger mindre schakt, men varje fastighet behöver en egen pump. Självfall kräver djupare schakt och pumpstationer.",
+   "underlag": [
+    "Fallstudien: 30 fastigheter på en kilometer. Självfall 52,9 ton CO2e i bästa fall och 150,8 ton i sämsta, beroende på massorna.",
+    "LTA frostfritt 62,2 ton, LTA med isolering 57,5 ton, LTA med isolering och bästa fallets massor 35,7 ton.",
+    "Pumparna går oftare sönder än ledningen, enligt fallstudien ungefär tio gånger så ofta, så drift och underhåll väger in."
+   ],
+   "så_räknas_det": "Räkna två förbättrade kalkyler med olika schaktdjup, rör och pumpar, och jämför.",
+   "källa": "Excel-filens dolda flik Självfall - LTA"
+  },
+  {
+   "id": "tjaltining",
+   "typ": "fallstudie",
+   "titel": "Tjältining med el eller HVO i stället för kol eller diesel",
+   "beskrivning": "Vintertid tinas tjälen innan schaktet. Valet av metod spelar stor roll per kvadratmeter.",
+   "underlag": [
+    "Per kvadratmeter och 0,4 meter tjäle: kol 11,0 kg CO2e, dieselverk med vattenburna kablar 2,5 kg, byggström 0,6 kg, HVO-verk 0,4 kg.",
+    "Obs: Excel-filens sammanställning visar kol som 0, eftersom den pekar på fel cell. Värdet 11,0 står i fliken Tjältining."
+   ],
+   "så_räknas_det": "Lägg tjältiningen som egen rad i båda kalkylerna med värdet per kvadratmeter för respektive metod.",
+   "källa": "Excel-filens dolda flik Tjältining"
+  }
+ ]
+}

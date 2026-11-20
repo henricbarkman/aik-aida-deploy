@@ -28,6 +28,8 @@ from aida.agents.alternatives import find_alternatives
 from aida.agents.baseline import calculate_baseline
 from aida.agents.intake import run_intake
 from aida.agents.report import generate_report_markdown
+from aida.anlaggning import flag as anlaggning_flag
+from aida.anlaggning import web as anlaggning_web
 from aida.errors import UserFacingError
 from aida.llm_json import ModelOutputError
 from aida.models import Baseline, Project, Selections
@@ -455,14 +457,21 @@ def require_supabase_auth(f):
 @app.route('/')
 def index():
     if SUPABASE_URL:
-        return render_template_string(HTML_TEMPLATE,
+        html = render_template_string(HTML_TEMPLATE,
             supabase_url=SUPABASE_URL,
             supabase_anon_key=SUPABASE_ANON_KEY,
             has_supabase=True,
             method_md=knowledge.method_markdown())
-    return render_template_string(HTML_TEMPLATE,
-        supabase_url='', supabase_anon_key='', has_supabase=False,
-        method_md=knowledge.method_markdown())
+    else:
+        html = render_template_string(HTML_TEMPLATE,
+            supabase_url='', supabase_anon_key='', has_supabase=False,
+            method_md=knowledge.method_markdown())
+    # Anläggningsläget (AIDA_ANLAGGNING=1 only): the project-type chooser is
+    # appended, the building page itself is not edited. Off, the page is byte
+    # for byte what it was (scripts/test_anlaggning_byggnad_oforandrad.py).
+    if anlaggning_flag.enabled():
+        html = anlaggning_web.add_chooser(html)
+    return html
 
 
 # Not for search engines. Henric's call, 2026-09-27: the link keeps working
@@ -1511,6 +1520,13 @@ def delete_analysis(analysis_id):
     if not result:
         return jsonify({'error': 'Ej hittad'}), 404
     return jsonify({'ok': True})
+
+
+# Anläggningsläget: its own page and routes, all 404 unless AIDA_ANLAGGNING=1.
+anlaggning_web.register(
+    app, require_auth=require_auth, rate_limited=rate_limited, step_failed=step_failed,
+    timeout_errors=_TIMEOUT_ERRORS, supabase=lambda: (SUPABASE_URL, SUPABASE_ANON_KEY),
+)
 
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>

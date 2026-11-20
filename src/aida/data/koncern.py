@@ -154,9 +154,17 @@ GROUPS: list[tuple[str, tuple[str, ...], str]] = [
      "isoplus.group locations page lists isoplus Fernwärmetechnik (AT) and "
      "isoplus Suomi Oy as group sites."),
     ("UPM",
-     ("upm plywood", "upm timber"),
-     "UPM half-year report 2026: Plywood is demerged into WISA Group Plc, "
-     "planned 2026-10-31 -- take 'upm plywood' out of this entry then."),
+     ("upm timber",),
+     "UPM Timber is a UPM business area (UPM half-year report 2026). UPM "
+     "Plywood left this entry 2026-10-31, see WISA below (HENRIC-3391)."),
+    ("WISA",
+     # The EPDs still carry the old owner name "UPM Plywood Oy"; the company
+     # was renamed with the demerger, so both names belong here.
+     ("upm plywood", "wisa"),
+     "UPM-Kymmene stock exchange release 2026-10-31, 'The partial demerger of "
+     "UPM-Kymmene Corporation has been registered; WISA Group Plc to be listed "
+     "on Nasdaq Helsinki': UPM's plywood business is demerged into WISA Group "
+     "Plc, an independent listed company (HENRIC-3391)."),
     ("Heidelberg Materials",
      ("heidelberg materials", "heidelbergcement", "kynningsrud prefab",
       "contiga", "abetong", "nordic precast"),

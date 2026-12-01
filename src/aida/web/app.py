@@ -5269,9 +5269,9 @@ function formatSource(source, url) {
   if (source === '[Bevara] lager') return 'Inget tillförs';
   if (source.startsWith('[Bevara]')) return '<span class="source-badge source-verified">BVK</span>Boverket, åtgång uppskattad';
   if (source.includes('Boverket')) return '<span class="source-badge source-verified">BVK</span>' + esc(source);
-  // EPD-typvärde: median of upper-half EPDs by GWP per category — better
-  // than Uppskattning, less precise than a single verified EPD. Approximates
-  // NollCO2 'Typical' for categories Boverket lacks.
+  // EPD-typvärde: the category's EPDs averaged the way Boverket's typical
+  // values are (DECISIONS.md 26) — better than Uppskattning, less precise than
+  // a single verified EPD. Stands in for Boverket where Boverket lacks the product.
   if (source.includes('EPD-typvärde') || source.includes('EPD-medel') || source.includes('EPD-median')) return '<span class="source-badge source-aggregate">EPD-typvärde</span>' + esc(source);
   if (source.includes('EPD') || source.includes('Environdec')) return '<span class="source-badge source-verified">EPD</span>' + esc(source);
   if (source.startsWith('[Uppskattning]')) return '<span class="source-badge source-estimate">Est.</span>' + esc(source.replace('[Uppskattning] ', ''));
@@ -5948,7 +5948,9 @@ function basisLine(c) {
   }
   if (!b || b.kind !== 'epd_typvärde') return '';
   const n = b.sample_size;
-  let txt = n + ' EPD:er';
+  // How many makers the mean is over (one vote each), when the analysis was
+  // computed after 2026-12-01; older ones carry no such count.
+  let txt = n + ' EPD:er' + (b.groups ? ' från ' + b.groups + ' tillverkare' : '');
   if (b.min !== null && b.min !== undefined && b.max !== null && b.max !== undefined) {
     txt += ', spann ' + fmtNum(b.min) + ' till ' + fmtNum(b.max);
   }
@@ -5972,8 +5974,8 @@ function baslinjeHtml(st, cfg) {
   const total = co2.total;
   const cost = knownCostRollup(d.components);
   let html = (cfg && cfg.hideTitle) ? '' : '<div class="section-title">Baslinje (NollCO2-metoden)</div>';
-  html += '<div class="method-label">Klimatmetod: GWP-fossil, livscykelskedena A1-A3 (Boverkets klimatdatabas)</div>';
-  html += '<div class="source-legend"><span><span class="source-badge source-verified">EPD</span> Verifierad k\u00e4lla</span><span><span class="source-badge source-aggregate">EPD-typvärde</span> Kategori-typvärde (övre halvan)</span><span><span class="source-badge source-estimate">Est.</span> Uppskattning</span></div>';
+  html += '<div class="method-label">Klimatmått: livscykelskedena A1-A3. Baslinjen är GWP-GHG, som Boverkets klimatdatabas, där källan anger det.</div>';
+  html += '<div class="source-legend"><span><span class="source-badge source-verified">EPD</span> Verifierad k\u00e4lla</span><span><span class="source-badge source-aggregate">EPD-typvärde</span> Kategori-typvärde (medel per tillverkare)</span><span><span class="source-badge source-estimate">Est.</span> Uppskattning</span></div>';
   html += '<div class="summary">';
   html += '<div class="card"><div class="card-title">Total CO\u2082e</div><div class="value">' + Math.round(total).toLocaleString('sv') + '</div><div class="sublabel">kg CO\u2082e' + (co2.missing.length ? ' för ' + (d.components.length - co2.missing.length) + ' av ' + d.components.length + ' komponenter' : '') + '</div></div>';
   html += '<div class="card"><div class="card-title">' + (cost.unpriced.length ? 'Kostnad (delsumma)' : 'Total kostnad') + '</div><div class="value">' + Math.round(cost.known).toLocaleString('sv') + '</div><div class="sublabel">' + (cost.unpriced.length ? 'SEK för ' + cost.pricedCount + ' av ' + cost.total + ' komponenter' : 'SEK') + '</div></div>';
@@ -6371,8 +6373,8 @@ function formatValuePerKg(comp, alt) {
 function alternativHtml(st, cfg) {
   const data = st.alternatives;
   let html = (cfg && cfg.hideTitle) ? '' : '<div class="section-title">J\u00e4mf\u00f6relse per komponent</div>';
-  html += '<div class="method-label">Klimatmetod: GWP-fossil, livscykelskedena A1-A3 (Boverkets klimatdatabas)</div>';
-  html += '<div class="source-legend"><span><span class="source-badge source-verified">EPD</span> Verifierad k\u00e4lla</span><span><span class="source-badge source-aggregate">EPD-typvärde</span> Kategori-typvärde (övre halvan)</span><span><span class="source-badge source-estimate">Est.</span> Uppskattning</span></div>';
+  html += '<div class="method-label">Klimatmått: livscykelskedena A1-A3. Baslinjen är GWP-GHG, som Boverkets klimatdatabas, där källan anger det, och alternativen GWP-fossil ur sina EPD:er.</div>';
+  html += '<div class="source-legend"><span><span class="source-badge source-verified">EPD</span> Verifierad k\u00e4lla</span><span><span class="source-badge source-aggregate">EPD-typvärde</span> Kategori-typvärde (medel per tillverkare)</span><span><span class="source-badge source-estimate">Est.</span> Uppskattning</span></div>';
   const projComps = (st.project && st.project.components) || [];
   data.components.forEach(comp => {
     const pc = projComps.find(p => p.id === comp.component_id);

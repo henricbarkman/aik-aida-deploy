@@ -5,22 +5,38 @@ products), not by building component. For component categories that Boverket
 lacks (notably golv and sanitet), the baseline agent falls back to LLM
 estimation — which is often unreliable.
 
-This module provides a middle tier: a category-aggregated "typvärde" derived
-from the upper half of Environdec EPDs (by climate impact) in each Aida
-category. It approximates "what conventional standard materials cost
-climate-wise" — matching the NollCO2 methodology's "Typical" framing.
+This module provides a middle tier: a category-aggregated "typvärde" from the
+EPDs in each Aida category, computed the way Boverket's typical values are
+(DECISIONS.md 26, 2026-12-01), so a baseline from Boverket and one from here are
+the same kind of number:
 
-Why upper-half, not all-EPD median?
-EPD databases skew toward climate-conscious producers — getting an EPD is
-voluntary, and product manufacturers who care about climate document their
-products. The median across ALL EPDs therefore underestimates what a user
-who isn't actively climate-optimizing would actually choose. The upper half
-(by GWP) is a better proxy for "default conventional choice".
+- Indicator: GWP-GHG A1-A3 where the declaration gives it (`gwp_ghg_a1a3`,
+  scripts/enrich_gwp_ghg.py), the closest the EN 15804+A2 declarations get to
+  Boverket's GWP (EN 15804+A1, IPCC AR4). GWP-fossil where it does not; the
+  payload counts how many.
+- Population: as before, the European declarations when there are enough of
+  them, else all; plant duplicates folded into one product (koncern.py).
+- Variants Boverket keeps as products of their own are left out: a declaration
+  whose name says it is the low-carbon, reused or renewable-electricity
+  version of a product (Boverket: "klimatförbättrad" concrete, "Återanvänd
+  byggprodukt"), and for steel one that says it is scrap-based (Boverket:
+  "100 % skrotbaserad" next to "80 % primär råvara").
+- A product more than ten times above or below the population's median is left
+  out as a unit or classification error (_screen).
+- Statistic: the mean of the company groups' means, one vote per koncern.
+  Boverket's typical values are averages of EPDs for products used in Sweden,
+  in many posts weighted by market share and in others built on the largest
+  producers' EPDs (the database's background texts). The catalog has no market
+  shares, so every maker weighs the same, and a maker with forty declarations
+  is still one maker.
 
-Statistically: median of the upper 50% of values (sorted by GWP). For large
-samples this approximates the 75th percentile but with less sensitivity to
-single outliers in small samples — important since our category sample
-sizes are often 5-15.
+Until 2026-12-01 the value was the median of the upper half, about the 75th
+percentile, on the argument that EPDs come from climate-conscious makers. It
+put the typvärde above Boverket's typical level for the same products (the
+robustness test, scripts/typvarde_boverket_prov.py), so a baseline was higher
+exactly where Boverket was missing. Boverket accepts that its typical values
+"vanligtvis är något lägre än genomsnittet för produktgruppen på den svenska
+marknaden", and so does this module now.
 
 Source labels in the pipeline:
 - "Boverkets klimatdatabas" → Tier 1: genuine same-material Boverket hit
@@ -38,6 +54,8 @@ from __future__ import annotations
 
 import json
 import logging
+import math
+import re
 from pathlib import Path
 from statistics import median
 
@@ -112,7 +130,7 @@ _PER_M2_SUBCATEGORIES = frozenset({("los_inredning", "matta"),
 # ventilation/aggregat/st, 2026-09-28: 24 rows, but they span 270 to 16 700 kg
 # CO2e/st, a factor of sixty, and the spread is unit SIZE, not maker: Flexit's
 # apartment units (Nordic S2-S7, 270-560) against Kampmann's 6 000-20 000 m3/h
-# school units (5 000-16 700). The upper-half median, 6 195, would put a school
+# school units (5 000-16 700). The upper-half median of the time, 6 195, put a school
 # unit's figure on every "FTX per lägenhet" component, times the number of
 # flats. No single per-piece value describes both, and the catalog has no
 # airflow field to scale by (Flexit's names do not state it). The rows stay in
@@ -375,16 +393,145 @@ def _load_epd_data() -> list[dict]:
         return []
 
 
-def _upper_half_median(values: list[float]) -> float:
-    """Median of the upper 50% of values (sorted ascending).
+# Declarations of a variant Boverket keeps as a product of its own, by their
+# name (DECISIONS.md 26). Boverket's typical value for a product is the
+# ordinary one: its concrete posts have a "klimatförbättrad" post beside them
+# (ready-mix 25 % lower in every strength class, C30/37 0,0867 against 0,116,
+# database checked 2026-12-01), a reused product is
+# "Återanvänd byggprodukt" (0 kg CO2e, resource 6000000174), and an EPD of the
+# same product made on 100 % renewable electricity is the maker's low-carbon
+# version of it. Counting those in the typical value would set the baseline
+# against the alternatives it is there to measure. Narrow on purpose: the words a
+# maker uses to name such a version, measured on the catalog of 2026-12-01 (157
+# rows, among them 77 Ecophon "Carbon Low" tiles, 18 Norwegian "lavkarbon" slabs
+# and 10 Swedish concrete "nivå 1-5"), never a material ("recycled PA6" carpet is
+# its product). REBRICK is Brukspecialisten's cleaned demolition brick, 0,02
+# kg/kg where Boverket's brick is 0,25.
+# Swedish concrete names its levels: Svensk Betong's four "nivåer" (10-40 %
+# below the reference), Heidelberg's evoBuild and its older "Biobetong"/BIO
+# line (BIO 1-3, 10-40 %; Heidelberg Materials, "Bio klimatförbättrad betong",
+# product sheet 2023).
+_VARIANT_RE = re.compile(
+    r"low[ -]?carbon|low[ -]?co2|carbon ?low|lavkarbon|klimatf[öo]rb[äa]ttr|"
+    r"co2[- ]?reduc|reduceret klima|xcarb|fossil[- ]?free|fossilfri|"
+    r"biobetong|evobuild|\brebrick\b|"
+    r"100 ?% renewable|renewable electricity|"
+    r"re-?used|reclaimed|återbruk|ombruk|gjenbruk|"
+    r"\bniv[åa] ?[1-5]\b",
+    re.I)
 
-    Approximates the 75th percentile but more robust to single outliers in
-    small samples. For odd N, includes the middle element in the upper half
-    (slicing v[N//2:] gives ceil(N/2) elements).
-    """
-    s = sorted(values)
-    upper = s[len(s) // 2:]
-    return float(median(upper))
+# Steel only: a declaration that says it is scrap-based is Boverket's
+# "Konstruktionsstål, 100 % skrotbaserad" (0,9 kg CO2e/kg), not its "alla
+# sorter, 80 % primär råvara" (2,52). The database's background text for both:
+# steel based on "skrot" in general underestimates its impact when the actual
+# post-consumer recycling is not reported in the EPD.
+_SCRAP_ROUTE_RE = re.compile(r"scrap|\beaf\b|electric arc|100 ?% recycled|skrotbas", re.I)
+_SCRAP_ROUTE_FAMILIES = ("konstruktionsstål", "stålregel")
+
+# A product more than this many times above or below its population's median
+# is left out (_screen). The variation Boverket's background texts state within
+# one product is far below it: sawn timber 21-37 kg/m3 across 44 Swedish mills,
+# chipboard 0,35-0,45 kg/kg, wooden windows 1,7-2,4 kg/kg, and the widest split
+# Boverket makes between posts for one product by recycled content is copper
+# sheet, 51 % scrap 1,98 against 97 % scrap 0,50, a factor 4 (aluminium profiles,
+# primary 6,0 against scrap-based 1,7, are 3,5; database checked 2026-12-01).
+# A unit error is larger: a board declared per m2 read as per
+# m3 is 40-100 times off, a cable per km read as per metre a thousand. The
+# catalog of 2026-12-01 had both kinds: AMO's house wiring at 340 kg/lm among
+# cables at 0,38, Northstone's ridge tile at 3,7 kg/kg among roof tiles at 0,25.
+# A mean has no defence against those, which is the median's one advantage.
+_SCREEN_FACTOR = 10.0
+
+# What `method` in the payload says, so a stored analysis can be told apart
+# from one computed the old way (its rows carry no such key).
+METHOD = "koncernmedel"
+
+
+def row_gwp(e: dict) -> float | None:
+    """The row's A1-A3 value on the indicator the typvärde uses: GWP-GHG when
+    the catalog has it for the row, GWP-fossil (`gwp_a1a3`) otherwise."""
+    ghg = e.get("gwp_ghg_a1a3")
+    if isinstance(ghg, (int, float)):
+        return float(ghg)
+    gwp = e.get("gwp_a1a3")
+    return float(gwp) if isinstance(gwp, (int, float)) else None
+
+
+def _functional_unit(e: dict) -> tuple[float, str] | None:
+    """(value, unit) when the row counts in its functional unit instead of its
+    declared one (_group_rows has the why), else None."""
+    if e.get("unit") == "m3" or e.get("fu_basis") == "areal_density":
+        fu_gwp, fu_unit = e.get("gwp_per_functional_unit"), e.get("functional_unit")
+        if isinstance(fu_gwp, (int, float)) and fu_unit:
+            return float(fu_gwp), fu_unit
+    return None
+
+
+def _ghg_scale(e: dict) -> float | None:
+    """GHG over fossil for moving the row's functional-unit value, which the
+    catalog holds as GWP-fossil; None when the row has no GHG value or no
+    positive fossil value to divide by, and the value stays GWP-fossil."""
+    ghg, fossil = e.get("gwp_ghg_a1a3"), e.get("gwp_a1a3")
+    if isinstance(ghg, (int, float)) and isinstance(fossil, (int, float)) and fossil > 0:
+        return ghg / fossil
+    return None
+
+
+def value_is_ghg(e: dict) -> bool:
+    """Whether the value _group_rows files the row under is GWP-GHG, so the
+    payload's sample_size_ghg counts what was computed, not what was declared."""
+    if not isinstance(e.get("gwp_ghg_a1a3"), (int, float)):
+        return False
+    return _functional_unit(e) is None or _ghg_scale(e) is not None
+
+
+def is_variant(category: str, subcategory: str, e: dict) -> bool:
+    """True when the row is a variant Boverket keeps apart (_VARIANT_RE,
+    _SCRAP_ROUTE_RE), and so stays out of the typvärde. It stays in the catalog
+    as an alternative."""
+    name = e.get("name") or ""
+    if _VARIANT_RE.search(name):
+        return True
+    return (category == "stomme" and (subcategory or "").startswith(_SCRAP_ROUTE_FAMILIES)
+            and bool(_SCRAP_ROUTE_RE.search(name)))
+
+
+def _screen(rows: Rows) -> tuple[Rows, Rows]:
+    """(kept, removed): products within _SCREEN_FACTOR of the median, either way.
+
+    On the median of the products, which a single wrong row cannot move far.
+    Fewer than three products have no median that says anything about the
+    rest, so nothing is removed."""
+    if len(rows) < 3:
+        return rows, []
+    mid = median(g for g, _ in rows)
+    if mid <= 0:
+        return rows, []
+    lo, hi = mid / _SCREEN_FACTOR, mid * _SCREEN_FACTOR
+    kept = [r for r in rows if lo <= r[0] <= hi]
+    removed = [r for r in rows if not lo <= r[0] <= hi]
+    return kept, removed
+
+
+def group_mean(rows: Rows) -> tuple[float, int]:
+    """(mean of the company groups' means, number of groups).
+
+    One vote per koncern (koncern.owner_group): a maker that declares forty
+    sizes of one tile is one maker choosing a tile, not forty. Rows are
+    products already, plant duplicates folded (koncern.collapse_plants)."""
+    by_group: dict[str, list[float]] = {}
+    for gwp, e in rows:
+        by_group.setdefault(owner_group(e.get("owner")), []).append(gwp)
+    means = [sum(v) / len(v) for v in by_group.values()]
+    return sum(means) / len(means), len(means)
+
+
+def _round_typical(value: float) -> float:
+    """Two decimals, as the typvärde always had, but three significant figures
+    below one, so a concrete at 0,0977 kg/kg is not printed as 0,1."""
+    if abs(value) >= 1 or value == 0:
+        return round(value, 2)
+    return round(value, 2 - int(math.floor(math.log10(abs(value)))))
 
 
 def _epd_subcategory(cat: str, e: dict) -> str:
@@ -420,7 +567,7 @@ def _group_rows(epds: list[dict]) -> dict[tuple[str, str, str], Rows]:
     for e in epds:
         cat = e.get("category", "")
         unit = e.get("unit", "")
-        gwp = e.get("gwp_a1a3")
+        gwp = row_gwp(e)
         # Volume-declared products count in the unit they convert to. Timber
         # cladding is declared per m3 while the component is measured in m2, so
         # without this the eighteen wood entries sat in an m3 bucket nobody
@@ -444,11 +591,13 @@ def _group_rows(epds: list[dict]) -> dict[tuple[str, str, str], Rows]:
         # ceiling to 6548 kg/m2. The difference is not the arithmetic, which is
         # identical, but whether the number multiplied in describes the product
         # or the category it happens to sit in.
-        if unit == "m3" or e.get("fu_basis") == "areal_density":
-            fu_gwp = e.get("gwp_per_functional_unit")
-            fu_unit = e.get("functional_unit")
-            if isinstance(fu_gwp, (int, float)) and fu_unit:
-                gwp, unit = fu_gwp, fu_unit
+        fu = _functional_unit(e)
+        if fu is not None:
+            # The functional-unit figure is GWP-fossil like `gwp_a1a3`; it
+            # moves to GWP-GHG by the same ratio the row's own value did.
+            fu_gwp, fu_unit = fu
+            scale = _ghg_scale(e)
+            gwp, unit = (fu_gwp * scale if scale is not None else fu_gwp), fu_unit
         if not cat or not unit or not isinstance(gwp, (int, float)) or gwp <= 0:
             continue
         if cat in _HETEROGENEOUS_CATEGORIES:
@@ -550,30 +699,42 @@ def _select_scope(
     Each bucket has its plant duplicates folded first (koncern.collapse_plants),
     so floors and shares count products, not factories. Folded after the geo
     filter, so a product's European bucket holds only its European plants.
+    Then screened (_screen), so the floors count the products the value is
+    computed from.
     """
     if scope_codes is not None:
-        scoped = collapse_plants([r for r in rows if _in_scope(r[1], scope_codes)])
+        scoped, _ = _population(rows, scope_codes)
         if (len(scoped) >= (min_required if scope_floor is None else scope_floor)
                 and _top_owner_share(scoped) < _SCOPE_DOMINANCE_CEILING):
             return scoped, GEO_SCOPE_EUROPE
-    rows = collapse_plants(rows)
+    rows, _ = _population(rows, None)
     if len(rows) >= min_required:
         return rows, GEO_SCOPE_GLOBAL
     return None, GEO_SCOPE_GLOBAL
 
 
+def _population(rows: Rows, scope_codes: frozenset[str] | None) -> tuple[Rows, Rows]:
+    """(products used, products screened out) for one geographic bucket:
+    filtered to `scope_codes` (None: all rows), plants folded, screened."""
+    if scope_codes is not None:
+        rows = [r for r in rows if _in_scope(r[1], scope_codes)]
+    return _screen(collapse_plants(rows))
+
+
 def _compute_typvärden(
     scope_codes: frozenset[str] | None = DEFAULT_GEO_SCOPE,
 ) -> dict[tuple[str, str, str], dict]:
-    """Compute upper-half median GWP per (category, subcategory, unit).
+    """Compute the typvärde per (category, subcategory, unit): the mean of the
+    company groups' means (module docstring, DECISIONS.md 26).
 
     `scope_codes` is the geographic preference (see EUROPE_GEO_CODES); None
     publishes every key from its full bucket, which is what this function did
     before 2026-09-14 and what the payload then labels "global".
 
-    Each entry has: baseline_co2e_per_unit, sample_size, full_median, min, max,
-    subcategory, level, geo_scope, sample_size_global, sample_size_europe,
-    min_samples, concentration (koncern.concentration of the population used).
+    Each entry has: baseline_co2e_per_unit, sample_size, groups, full_median,
+    min, max, subcategory, level, geo_scope, sample_size_global,
+    sample_size_europe, min_samples, concentration (koncern.concentration of the
+    population used), screened_out, variants_excluded, sample_size_ghg, method.
     """
     return _compute_with_withheld(scope_codes)[0]
 
@@ -596,10 +757,11 @@ def _compute_with_withheld(
     result: dict[tuple[str, str, str], dict] = {}
     dominated: dict[tuple[str, str, str], str] = {}
     grouped = _group_rows(epds)
-    for key, rows in grouped.items():
+    for key, all_rows in grouped.items():
         if key in _WITHHELD_KEYS:
             continue
         cat, sub, _unit = key
+        rows = [r for r in all_rows if not is_variant(cat, sub, r[1])]
         min_required = _MIN_SAMPLES_OVERRIDE.get((cat, sub), _MIN_SAMPLES)
         used, scope = _select_scope(rows, min_required, _scope_codes_for(cat, scope_codes),
                                     _scope_floor(min_required))
@@ -611,9 +773,11 @@ def _compute_with_withheld(
             dominated[key] = why
             continue
         values = [gwp for gwp, _ in used]
-        all_products = collapse_plants(rows)
-        europe_products = collapse_plants(
-            [r for r in rows if _in_scope(r[1], EUROPE_GEO_CODES)])
+        typical, groups = group_mean(used)
+        _, screened = _population(
+            rows, EUROPE_GEO_CODES if scope == GEO_SCOPE_EUROPE else None)
+        all_products, _ = _population(rows, None)
+        europe_products, _ = _population(rows, EUROPE_GEO_CODES)
         # Why a global key is global, so the row can say the true reason:
         # "thin" (too few European products), "dominated" (enough, but one
         # group's range, see _select_scope) or "scope_free" (golv, by design).
@@ -626,8 +790,21 @@ def _compute_with_withheld(
             else:
                 scope_reason = "dominated"
         result[key] = {
-            "baseline_co2e_per_unit": round(_upper_half_median(values), 2),
+            "baseline_co2e_per_unit": _round_typical(typical),
             "sample_size": len(values),
+            # Company groups behind the mean: each one vote.
+            "groups": groups,
+            "method": METHOD,
+            # Products left out as more than _SCREEN_FACTOR from the median.
+            "screened_out": len(screened),
+            # Products left out as a variant Boverket keeps apart (is_variant),
+            # counted like sample_size: in the population's geography, plants
+            # folded, so the row's "N varianter" is about the same products.
+            "variants_excluded": len(collapse_plants([
+                r for r in all_rows if is_variant(cat, sub, r[1])
+                and (scope != GEO_SCOPE_EUROPE or _in_scope(r[1], EUROPE_GEO_CODES))])),
+            # Products whose value is GWP-GHG; the rest are GWP-fossil.
+            "sample_size_ghg": sum(1 for _, e in used if value_is_ghg(e)),
             "full_median": round(median(values), 2),
             "min": round(min(values), 2),
             "max": round(max(values), 2),
@@ -660,10 +837,15 @@ def _compute_with_withheld(
             flows = [e["airflow_m3h"] for _, e in used]
             result[key]["airflow_min"] = min(flows)
             result[key]["airflow_max"] = max(flows)
-            # All per-piece aggregat EPDs, so the row can say how many state no
-            # flow and are left out.
-            result[key]["sample_size_per_piece"] = len(
-                grouped.get(("ventilation", "aggregat", "st"), []))
+            # All per-piece aggregat EPDs, and those that state no flow, so the
+            # row can say how many are left out for that reason. Counted
+            # directly: the difference to sample_size would also hold variants,
+            # screened and non-European products.
+            per_piece = grouped.get(("ventilation", "aggregat", "st"), [])
+            result[key]["sample_size_per_piece"] = len(per_piece)
+            result[key]["sample_size_no_flow"] = sum(
+                1 for _, e in per_piece
+                if not isinstance(e.get("airflow_m3h"), (int, float)))
         elif cat == "ventilation" and sub in CLASS_SUBCATEGORY.values():
             flowed = [e for _, e in used
                       if isinstance(e.get("airflow_m3h"), (int, float))]
@@ -697,22 +879,20 @@ def _class_values_from_flow(result: dict[tuple[str, str, str], dict]) -> None:
     """A size class's per-piece value is a unit of the class's middle size,
     counted with the per-airflow typvärde. In place.
 
-    The upper-half median is this module's answer to one bias: EPDs come from
-    climate-conscious makers, so the upper half approximates the conventional
-    choice. Inside an aggregat class the spread is not that. It is size: the
-    building class runs from Flexit's 1 000 m3/h ProNordic (1 210 kg) to
-    Kampmann's 20 000 m3/h unit, and its upper half is the big units, 11 050
-    kg/st against a class median of 2 783. That number would describe a school's
-    main unit and nothing smaller. So size takes the median of the flows the
-    class's EPDs state (not the upper half: size is not a climate choice), and
-    the conventional-choice uplift comes in through the per-m3/h value, which
-    is an upper-half median over the same EPDs and where the spread is product
-    choice (rotary against plate exchanger, 0.49 to 1.33). The per-piece
-    upper-half median stays in the payload as `upper_half_per_piece`.
+    Inside an aggregat class the spread in kg per piece is size, not product
+    choice: the building class runs from Flexit's 1 000 m3/h ProNordic (1 210
+    kg) to Kampmann's 20 000 m3/h unit. A typical value over those pieces
+    describes no unit in particular (until 2026-12-01, when it was an
+    upper-half median, it was the big units: 11 050 kg/st against a class
+    median of 2 783). So size takes the median of the flows the class's EPDs
+    state, and the value per size comes from the per-m3/h typvärde, computed
+    like every other over the same EPDs, where the spread is product choice
+    (rotary against plate exchanger, 0.49 to 1.33). The class's own per-piece
+    typvärde stays in the payload as `per_piece_typical`.
 
-    A class whose EPDs state too few flows keeps its per-piece upper-half
-    median (the apartment class, were it ever published: Flexit's Nordic EPDs
-    state none, and their spread, 270 to 564 kg, is narrow).
+    A class whose EPDs state too few flows keeps its per-piece typvärde (the
+    apartment class, were it ever published: Flexit's Nordic EPDs state none,
+    and their spread, 270 to 564 kg, is narrow).
     """
     per_flow = result.get(("ventilation", "aggregat", FLOW_UNIT))
     if not per_flow:
@@ -721,7 +901,7 @@ def _class_values_from_flow(result: dict[tuple[str, str, str], dict]) -> None:
         entry = result.get(("ventilation", sub, "st"))
         if not entry or "airflow_median" not in entry:
             continue
-        entry["upper_half_per_piece"] = entry["baseline_co2e_per_unit"]
+        entry["per_piece_typical"] = entry["baseline_co2e_per_unit"]
         entry["per_m3h"] = per_flow["baseline_co2e_per_unit"]
         entry["baseline_co2e_per_unit"] = round(
             per_flow["baseline_co2e_per_unit"] * entry["airflow_median"], 1)
@@ -1062,16 +1242,18 @@ def main():
     """
     import sys
     scope = None if "--no-geo" in sys.argv[1:] else DEFAULT_GEO_SCOPE
-    print(f"{'Kategori':<18} {'Subkat':<14} {'Unit':<5} {'n':>3} {'nEU':>4} {'nAll':>5} "
-          f"{'scope':<7} {'min':>8} {'med':>8} {'typvärde':>10} {'max':>8}")
-    print("-" * 104)
+    print(f"{'Kategori':<18} {'Subkat':<14} {'Unit':<5} {'n':>3} {'grp':>4} {'nEU':>4} "
+          f"{'nAll':>5} {'ghg':>4} {'ut':>3} {'var':>4} {'scope':<7} {'min':>8} {'med':>8} "
+          f"{'typvärde':>10} {'max':>8}")
+    print("-" * 124)
     for (cat, sub, unit), data in sorted(_compute_typvärden(scope).items()):
         print(
-            f"{cat:<18} {sub:<14} {unit:<5} {data['sample_size']:>3} "
+            f"{cat:<18} {sub:<14} {unit:<5} {data['sample_size']:>3} {data['groups']:>4} "
             f"{data['sample_size_europe']:>4} {data['sample_size_global']:>5} "
-            f"{data['geo_scope']:<7} "
-            f"{data['min']:>8.2f} {data['full_median']:>8.2f} "
-            f"{data['baseline_co2e_per_unit']:>10.2f} {data['max']:>8.2f}"
+            f"{data['sample_size_ghg']:>4} {data['screened_out']:>3} "
+            f"{data['variants_excluded']:>4} {data['geo_scope']:<7} "
+            f"{data['min']:>8.3g} {data['full_median']:>8.3g} "
+            f"{data['baseline_co2e_per_unit']:>10.4g} {data['max']:>8.4g}"
         )
 
 

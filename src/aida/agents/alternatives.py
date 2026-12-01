@@ -51,7 +51,7 @@ from aida.name_match import match_key, tokens
 EPD_ALTERNATIVES_PATH = Path(__file__).parent.parent / "data" / "epd_alternatives.json"
 
 # The catalog stores every validated EPD per category (so baseline tier 2 can
-# compute an honest upper-half median over the full GWP distribution). For the
+# compute its typvärde over the whole distribution, DECISIONS.md 26). For the
 # alternatives prompt we only want the best candidates to suggest, so we slice
 # the N lowest-GWP per category — per component, after narrowing to its unit.
 # This keeps the per-component prompt bounded.

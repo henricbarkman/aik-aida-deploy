@@ -12,7 +12,8 @@ d-20260928-082148-e12ed7), in falling order:
      typvärde, the class read from the component's own words. The per-piece
      value is a unit of the class's median stated flow counted with A's
      per-airflow value (epd_baseline_medians._class_values_from_flow), since
-     the class's own upper half is its biggest units.
+     a typical value over the class's pieces is a typical size, not a typical
+     unit of one size.
   C. The baseline agent's estimate, as before, when neither can be told.
 
 Henric can say "behåll som förut" and C comes back for every aggregat.
@@ -103,7 +104,7 @@ threshold: a boundary nobody drew in the data would be invented here.
 Until HENRIC-3369 all lägenhet units but SABIK were Flexit (8 of 9), and the
 dominance rule withheld the class. With Systemair's SAVE, Vallox and NASHIRA it
 has four makers, Systemair the largest at about half, and is published. None of
-its EPDs states a flow, so its value is the per-piece upper-half median
+its EPDs states a flow, so its value is the class's per-piece typvärde
 (_class_values_from_flow keeps it when the class states too few flows).
 """
 

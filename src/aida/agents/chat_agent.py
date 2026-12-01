@@ -106,10 +106,14 @@ Baslinjen bygger på två källor, och varje komponent visar vilken som använts
   gipsskiva, betong, mineralull, stål). Mest precist.
 - "Environdec EPD-typvärde": Boverket är organiserad efter materialtyp (~200 generiska
   produkter) och saknar vissa komponenttyper helt (golvbeläggning, sanitetsporslin, vitvaror,
-  belysning, möbler). För dem använder vi istället ett kategori-aggregat: medianen av den övre
-  (sämsta) halvan av Environdec-EPD:erna i kategorin. Övre halvan för att approximera ett
-  konventionellt standardval utan klimathänsyn (EPD-databaser lutar mot klimatmedvetna
-  tillverkare, så hela medianen hade underskattat).
+  belysning, möbler). För dem använder vi istället ett typvärde ur EPD:erna i kategorin,
+  räknat som Boverket räknar sina typiska värden: ett medelvärde där varje tillverkare
+  (koncern) har en röst, på GWP-GHG där EPD:n anger det. Klimatförbättrade, återbrukade och
+  skrotbaserade varianter räknas inte med, eftersom Boverket har dem som egna produkter, och
+  inte heller EPD:er som ligger mer än tio gånger över eller under medianen (oftast fel enhet
+  eller en annan sorts produkt i samma kategori).
+  Analyser sparade före 1 december 2026 har kvar sitt gamla typvärde, medianen av den övre
+  halvan av EPD:erna, tills baslinjen körs om.
 
 Om en användare undrar varför ett golv inte har en Boverket-produkt: förklara att Boverket
 saknar golv som kategori, så vi använder ett EPD-typvärde istället för att låna en orelaterad

@@ -860,6 +860,52 @@ def _apply_member_geometry(results: list[BaselineResult], project: Project,
         )
 
 
+# The payload keys _typical_how and _typical_notes read, which a bridge that
+# builds its own dict has to carry over.
+_TYPICAL_METHOD_KEYS = ("groups", "method", "sample_size_ghg", "screened_out",
+                        "variants_excluded")
+
+
+def _typical_how(data: dict, n: int, of_what: str = "EPD:er") -> str:
+    """How a typvärde was computed, in a clause: "medelvärdet av 6 tillverkares
+    medelvärden (en röst per koncern) över 21 EPD:er". DECISIONS.md 26 has the
+    method."""
+    groups = data.get("groups")
+    if not groups:
+        # A payload from before 2026-12-01 (a stored analysis): say what it was.
+        return f"median av övre halvan av {n} {of_what}"
+    makers = "en tillverkares" if groups == 1 else f"{groups} tillverkares"
+    return (f"medelvärdet av {makers} medelvärden (en röst per koncern) "
+            f"över {n} {of_what}")
+
+
+def _typical_notes(data: dict) -> str:
+    """What the typvärde left out and which climate measure it is on, in
+    sentences (DECISIONS.md 26). Empty for a payload from before 2026-12-01."""
+    if not data.get("method"):
+        return ""
+    n = data.get("sample_size", 0)
+    ghg = data.get("sample_size_ghg", 0)
+    if n and ghg == n:
+        measure = " Värdet är GWP-GHG, samma klimatmått som Boverket."
+    elif ghg:
+        measure = (f" Värdet är GWP-GHG, samma klimatmått som Boverket, för {ghg} av "
+                   f"{n} EPD:er. De övriga anger bara GWP-fossil.")
+    else:
+        measure = (" EPD:erna anger inte GWP-GHG, Boverkets klimatmått, så värdet är "
+                   "GWP-fossil.")
+    left = []
+    if data.get("variants_excluded"):
+        left.append(f"{data['variants_excluded']} klimatförbättrade, återbrukade eller "
+                    f"skrotbaserade varianter, som Boverket har som egna produkter")
+    if data.get("screened_out"):
+        left.append(f"{data['screened_out']} EPD:er som låg mer än tio gånger över "
+                    f"eller under medianen, oftast fel enhet i deklarationen eller en "
+                    f"annan sorts produkt i samma kategori")
+    left_out = f" Utanför typvärdet: {' och '.join(left)}." if left else ""
+    return measure + left_out
+
+
 def _geo_note(data: dict, n: int, where: str = "") -> str:
     """Which population a typvärde rests on, and the true reason when it is the
     global one. Until 2026-10-01 every global key said "only N European EPDs,
@@ -932,11 +978,14 @@ def _apply_aggregat_typvärde(r: BaselineResult, comp) -> None:
     if res["method"] == "luftflöde":
         flow = res["airflow_m3h"]
         per_m3h = res["per_m3h"]
-        n_all = data.get("sample_size_per_piece", n)
+        # Counted in the payload since 2026-12-01; a stored payload has only
+        # the per-piece total, and the difference was the count then.
+        no_flow = data.get("sample_size_no_flow",
+                           data.get("sample_size_per_piece", n) - n)
         label = (f"EPD-typvärde per luftflöde, {format_value(per_m3h)} kg CO2e per m³/h "
                  f"× {format_value(flow)} m³/h")
-        left_out = (f" De {n_all - n} aggregat-EPD:er som inte anger något nominellt "
-                    f"luftflöde ingår inte." if n_all > n else "")
+        left_out = (f" De {no_flow} aggregat-EPD:er som inte anger något nominellt "
+                    f"luftflöde ingår inte." if no_flow > 0 else "")
         span = (f" EPD:ernas flöden spänner {format_value(data['airflow_min'])} till "
                 f"{format_value(data['airflow_max'])} m³/h")
         if res["extrapolated"]:
@@ -945,12 +994,14 @@ def _apply_aggregat_typvärde(r: BaselineResult, comp) -> None:
         else:
             span += "."
         text = (
-            f"Baslinje från EPD-typvärde per luftflöde: median av övre halvan av "
-            f"{n} aggregat-EPD:er (Environdec, EPD Norge), räknat per m³/h av "
+            f"Baslinje från EPD-typvärde per luftflöde: "
+            f"{_typical_how(data, n, 'aggregat-EPD:er')} (Environdec, EPD Norge), "
+            f"räknat per m³/h av "
             f"nominellt luftflöde ({format_value(per_m3h)} kg CO2e per m³/h), × "
             f"aggregatets {format_value(flow)} m³/h (ur {res['airflow_source']}) = "
             f"{format_value(per_piece)} kg CO2e/st × {format_value(comp.quantity)} st."
-            f"{left_out}{span}{geo_note}{material_note} Per luftflöde skiljer "
+            f"{left_out}{span}{geo_note}{_typical_notes(data)}{material_note} "
+            f"Per luftflöde skiljer "
             f"EPD:erna en faktor {format_value(data['max'] / data['min'])}, per styck "
             f"mycket mer eftersom storleken varierar, därför räknas det per "
             f"luftflöde. Boverket saknar ventilationsaggregat."
@@ -968,7 +1019,7 @@ def _apply_aggregat_typvärde(r: BaselineResult, comp) -> None:
                    f"{n} EPD:ernas nominella luftflöden ({format_value(flow_median)} m³/h), "
                    f"× {format_value(data['per_m3h'])} kg CO2e per m³/h")
         else:
-            how = f"median av övre halvan av klassens {n} EPD:er"
+            how = _typical_how(data, n, "EPD:er i klassen")
         flow_note = res.get("flow_note") or ""
         if flow_note:
             flow_note = f" Luftflödet används inte: {flow_note}."
@@ -977,7 +1028,8 @@ def _apply_aggregat_typvärde(r: BaselineResult, comp) -> None:
             f"{how} = {format_value(per_piece)} kg CO2e/st × "
             f"{format_value(comp.quantity)} st. Klassens EPD:er spänner "
             f"{format_value(data['min'])} till {format_value(data['max'])} kg CO2e/st "
-            f"beroende på storlek.{flow_note}{geo_note}{material_note} Ange aggregatets "
+            f"beroende på storlek.{flow_note}{geo_note}{_typical_notes(data)}"
+            f"{material_note} Ange aggregatets "
             f"luftflöde (m³/h) "
             f"i chatten eller i namnet för ett säkrare värde. Boverket saknar "
             f"ventilationsaggregat."
@@ -1005,6 +1057,7 @@ def _apply_aggregat_typvärde(r: BaselineResult, comp) -> None:
         "sample_size_global": data.get("sample_size_global", n),
         "sample_size_europe": data.get("sample_size_europe", 0),
         "concentration": data.get("concentration"),
+        "groups": data.get("groups"),
         **extra,
     }
     r.description = text
@@ -1015,18 +1068,13 @@ def _apply_epd_median_fallback(results: list[BaselineResult], project: Project) 
 
     Three-tier baseline strategy:
     1. Boverket material proxy (handled in _match_components_to_boverket)
-    2. EPD-typvärde per category — median of upper-half EPDs by GWP, matching
-       NollCO2's "Typical" framing for conventional standard materials
+    2. EPD-typvärde per category, computed the way Boverket's typical values
+       are (epd_baseline_medians, DECISIONS.md 26), so tier 1 and tier 2 are
+       the same kind of number
     3. LLM uppskattning (kept when neither tier 1 nor 2 fits)
 
     Only kicks in when the LLM returned source="Uppskattning". Boverket
     matches are left alone — they're more precise.
-
-    Why upper-half (not full) median: EPD databases skew toward climate-
-    conscious producers (selection bias — voluntary disclosure). Full-median
-    underestimates "standardval utan klimathänsyn", which is the NollCO2
-    reference point. Upper-half median better approximates the conventional
-    default a user would pick if they weren't actively climate-optimizing.
     """
     from aida.data.epd_baseline_medians import (
         _SPLIT_SUBCATEGORIES,
@@ -1116,6 +1164,8 @@ def _apply_epd_median_fallback(results: list[BaselineResult], project: Project) 
                     # resting on an assumed mass (a published one it does not).
                     "bridge": "mass",
                     "concentration": kg_data.get("concentration"),
+                    # How the kg value was computed, which the row states.
+                    **{k: kg_data[k] for k in _TYPICAL_METHOD_KEYS if k in kg_data},
                 }
                 mass_note = (
                     f" Omräknat kg→st via antagen typisk vikt {mass} kg/st "
@@ -1281,20 +1331,21 @@ def _apply_epd_median_fallback(results: list[BaselineResult], project: Project) 
             "sample_size_europe": n_europe,
             "bridge": typvärde_data.get("bridge", ""),
             "concentration": typvärde_data.get("concentration"),
+            # Makers behind the mean, one vote each (DECISIONS.md 26).
+            "groups": typvärde_data.get("groups"),
         }
         # assumed_material is deliberately NOT cleared. Before 2026-09-01 this
         # assignment replaced the whole description, and the standard material
         # the agent had just reasoned its way to disappeared with it — which is
         # why "vilket golv har den räknat på?" had no answer.
         r.description = (
-            f"Baslinje från EPD-typvärde: median av övre halvan av "
-            f"{n} EPD:er (Environdec, EPD Norge) i kategorin {cat_label} "
+            f"Baslinje från EPD-typvärde: {_typical_how(typvärde_data, n)} "
+            f"(Environdec, EPD Norge) i kategorin {cat_label} "
             f"({baseline_per_unit} kg CO2e/{comp.unit}) × {comp.quantity} {comp.unit}."
-            f"{material_note}{scope_note}{named_note}{geo_note}{conc_note}{mass_note} "
-            f"Övre halvan används för att approximera 'standardval utan "
-            f"klimathänsyn' — full median ({full_med}) hade underskattat "
-            f"konventionellt val pga selection bias i EPD-databasen. "
-            f"Boverket saknar denna materialtyp."
+            f"{material_note}{scope_note}{named_note}{geo_note}{conc_note}{mass_note}"
+            f"{_typical_notes(typvärde_data)} Typvärdet räknas som Boverkets typiska "
+            f"värden, ett medelvärde av tillverkarnas deklarationer, och Boverket "
+            f"saknar denna materialtyp."
         )
 
 

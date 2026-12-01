@@ -790,7 +790,8 @@ def profile_mass(name: str) -> tuple[ProfileMass | None, str]:
 # sections are mostly rolled from scrap in an electric furnace, hollow
 # sections mostly formed from hot-rolled coil, so the two sit apart in the
 # catalog: upper-half medians 2,05 and 2,78 kg CO2e/kg on 2026-10-02, the
-# family 2,63. A name naming both, or neither (fabricated components,
+# family 2,63. Since 2026-12-01 each is a mean of company groups (DECISIONS.md
+# 26), and the two still sit apart. A name naming both, or neither (fabricated components,
 # "structural steel" as such, galvanized assemblies), has no form and counts
 # only in the family.
 _EPD_HOLLOW_RE = re.compile(r"hollow|tube|\brör\b|pipe", re.I)

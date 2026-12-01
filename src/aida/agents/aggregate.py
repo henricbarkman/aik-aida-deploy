@@ -46,6 +46,57 @@ def article_price(alt: dict | None) -> float:
     return cost if legacy and cost is not None and cost > 0 else 0.0
 
 
+# NollCO2 is the method the baseline follows, not where its figures come from.
+# Until 2026-12-01 every baseline choice carried "NollCO2" as its source, the
+# report's Källa column printed it, and the report model went on to write that
+# Boverket and Environdec "had not been used", for figures that came from
+# exactly those two. These are the placeholders a baseline row may still carry
+# (saved analyses, and the "N/A" of an accessory's "Inga alternativ jämförs"
+# row); the real source is read off the analysis' baseline instead.
+BASELINE_METHOD = "NollCO2"
+_PLACEHOLDER_SOURCES = {"", BASELINE_METHOD, "N/A"}
+BASELINE_SOURCE_UNKNOWN = "Baslinjens referensvärde (källan sparades inte med analysen)"
+BASELINE_SOURCE_MANUAL = "Manuellt angivet värde"
+
+
+def is_baseline_choice(alt: dict | None) -> bool:
+    """True when the chosen figure is the component's own baseline figure,
+    also for selections saved before the type travelled with them."""
+    if not isinstance(alt, dict):
+        return False
+    return (alt.get("alternative_type") == "baseline" or alt.get("name") == "Baslinje"
+            or str(alt.get("source") or "") == BASELINE_METHOD)
+
+
+def _real_source(value) -> str:
+    text = str(value or "").strip()
+    return "" if text in _PLACEHOLDER_SOURCES else text
+
+
+def baseline_source(alt: dict | None, baseline_row: dict | None = None) -> str:
+    """Where a baseline choice's climate figure comes from, in words.
+
+    A manual override first: the figure is then nobody's database value. Then
+    the analysis' baseline row, which is current even when the selection was
+    made before a rerun, then what the selection itself carries, and last a
+    sentence that says the source was not kept rather than naming the method.
+    """
+    alt = alt if isinstance(alt, dict) else {}
+    if alt.get("co2e_override"):
+        return BASELINE_SOURCE_MANUAL
+    return (_real_source((baseline_row or {}).get("source"))
+            or _real_source(alt.get("source")) or BASELINE_SOURCE_UNKNOWN)
+
+
+def baseline_rows(baseline: dict | None) -> dict:
+    """The analysis' baseline rows by component id."""
+    out = {}
+    for b in (baseline or {}).get("components") or []:
+        if isinstance(b, dict) and b.get("component_id"):
+            out[b["component_id"]] = b
+    return out
+
+
 def fill_default_selections(payload: dict | None, project: Project,
                             baseline: dict | None) -> dict:
     """The selections payload with the baseline standing in for every project
@@ -62,10 +113,7 @@ def fill_default_selections(payload: dict | None, project: Project,
     """
     comps = [c for c in (payload or {}).get("components") or [] if isinstance(c, dict)]
     chosen = {c.get("id") for c in comps}
-    figures = {}
-    for b in (baseline or {}).get("components") or []:
-        if isinstance(b, dict) and b.get("component_id"):
-            figures[b["component_id"]] = b
+    figures = baseline_rows(baseline)
     for pc in project.components:
         b = figures.get(pc.id)
         if pc.id in chosen or b is None or _number(b.get("co2e_kg")) is None:
@@ -76,7 +124,8 @@ def fill_default_selections(payload: dict | None, project: Project,
             "name": pc.name,
             "selected_alternative": {
                 "name": "Baslinje", "co2e_kg": b["co2e_kg"], "cost_sek": cost,
-                "source": "NollCO2", "by_default": True,
+                "source": baseline_source(None, b), "alternative_type": "baseline",
+                "by_default": True,
             },
             "baseline_co2e_kg": b["co2e_kg"],
             "baseline_cost_sek": cost,
@@ -84,8 +133,13 @@ def fill_default_selections(payload: dict | None, project: Project,
     return {**(payload or {}), "components": comps}
 
 
-def compute_aggregate(project: Project, selections: Selections) -> AggregateResult:
-    """Compute aggregate totals from component selections."""
+def compute_aggregate(project: Project, selections: Selections,
+                      baseline: dict | None = None) -> AggregateResult:
+    """Compute aggregate totals from component selections.
+
+    `baseline` is the analysis' baseline, read only to name the source of a
+    baseline choice (baseline_source). Without it a baseline row still gets a
+    source, from the selection or the sentence that says it was not kept."""
     total_co2e = 0.0
     total_cost = 0.0
     baseline_co2e = 0.0
@@ -104,6 +158,7 @@ def compute_aggregate(project: Project, selections: Selections) -> AggregateResu
     comparable_baseline_cost = 0.0
 
     by_id = {c.id: c for c in project.components}
+    bl_rows = baseline_rows(baseline)
     project_ids = [c.id for c in project.components]
     known_ids = set(project_ids)
     # Components the totals will not cover. Filled in below with every project
@@ -171,7 +226,10 @@ def compute_aggregate(project: Project, selections: Selections) -> AggregateResu
             # the report can name it next to "Pris saknas" without it ever
             # entering a sum. 0 for every other pick.
             "artikelpris_sek": per_article,
-            "källa": alt.get("source", ""),
+            # A baseline choice names where its figure comes from, never the
+            # method (baseline_source).
+            "källa": (baseline_source(alt, bl_rows.get(sel.id)) if is_baseline_choice(alt)
+                      else alt.get("source", "")),
             # Carried through so the report can state where a reuse figure
             # assumes more stock than Palats holds. None for non-reuse picks
             # and for analyses saved before 2026-08-15.

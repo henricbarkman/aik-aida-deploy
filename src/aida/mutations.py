@@ -27,7 +27,7 @@ import math
 
 from aida import followup as followup_mod
 from aida import overrides as overrides_mod
-from aida.agents.aggregate import _number, article_price
+from aida.agents.aggregate import _number, article_price, baseline_rows, baseline_source
 from aida.data.climate_data import canonical_category
 from aida.models import ANSWERED_MARK, ASKED_MARK
 
@@ -402,7 +402,9 @@ def _apply_select_alternative(inp, project, baseline, alternatives, selections, 
                 "name": "Baslinje",
                 "co2e_kg": comp_alts.get("baseline_co2e_kg"),
                 "cost_sek": comp_alts.get("baseline_cost_sek", 0),
-                "source": "NollCO2",
+                # The baseline's own source, not the method's name (aggregate.baseline_source).
+                "source": baseline_source(None, baseline_rows(baseline).get(cid)),
+                "alternative_type": "baseline",
             },
             "baseline_co2e_kg": comp_alts.get("baseline_co2e_kg"),
             "baseline_cost_sek": comp_alts.get("baseline_cost_sek", 0),

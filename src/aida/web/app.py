@@ -641,7 +641,8 @@ def api_aggregate():
         # produce a total that quietly disagrees with the sheet on screen.
         payload = apply_to_selections_payload(data.get('selections', {}), data.get('overrides'))
         selections = Selections.from_dict(payload)
-        result = compute_aggregate(project, selections)
+        baseline = data.get('baseline') if isinstance(data.get('baseline'), dict) else None
+        result = compute_aggregate(project, selections, baseline)
         return jsonify(result.to_dict())
     except Exception as e:
         return step_failed(e, 'sammanställningen')
@@ -4273,9 +4274,22 @@ function bindIntent(comp, altName, pickIntent, need) {
 // and the report can say which components stand on the baseline by default
 // (testgruppen 2026-10-12: a report needed a choice on every component, and an
 // unchosen one counted as nothing at all).
-function baselineSelection(comp, byDefault) {
+//
+// The source is the baseline row's own (Boverkets klimatdatabas, an EPD
+// typvärde), never the method's name: until 2026-12-01 every baseline choice
+// said "NollCO2", and the report went on to say Boverket and Environdec had not
+// been used. The same rule as aggregate.baseline_source on the server, inlined
+// so the function stands on its own.
+function baselineSelection(comp, byDefault, st) {
+  const holder = st || (typeof state !== 'undefined' ? state : null);
+  const bl = holder && holder.baseline;
+  const row = (bl && Array.isArray(bl.components))
+    ? bl.components.find(b => b && b.component_id === comp.component_id) : null;
+  const own = (row && typeof row.source === 'string') ? row.source.trim() : '';
+  const source = (own && own !== 'NollCO2' && own !== 'N/A') ? own
+    : 'Baslinjens referensvärde (källan sparades inte med analysen)';
   const alt = {name: 'Baslinje', co2e_kg: comp.baseline_co2e_kg,
-    cost_sek: comp.baseline_cost_sek, source: 'NollCO2'};
+    cost_sek: comp.baseline_cost_sek, source, alternative_type: 'baseline'};
   if (byDefault) alt.by_default = true;
   return {id: comp.component_id, name: comp.component_name, selected_alternative: alt,
     baseline_co2e_kg: comp.baseline_co2e_kg, baseline_cost_sek: comp.baseline_cost_sek};
@@ -4307,7 +4321,7 @@ function selectionsWithDefaults(st) {
   const isFigure = v => typeof v === 'number' && Number.isFinite(v);
   const comps = (st.alternatives && Array.isArray(st.alternatives.components)) ? st.alternatives.components : [];
   comps.forEach(c => {
-    if (!has(c.component_id) && isFigure(c.baseline_co2e_kg)) out[c.component_id] = baselineSelection(c, true);
+    if (!has(c.component_id) && isFigure(c.baseline_co2e_kg)) out[c.component_id] = baselineSelection(c, true, st);
   });
   // A component the alternatives never reached (its step failed, or it was
   // just added in the chat) stands on its baseline too, the same rule as the
@@ -4316,7 +4330,7 @@ function selectionsWithDefaults(st) {
   ((st.baseline && Array.isArray(st.baseline.components)) ? st.baseline.components : []).forEach(b => {
     if (!b || !names.has(b.component_id) || has(b.component_id) || !isFigure(b.co2e_kg)) return;
     out[b.component_id] = baselineSelection({component_id: b.component_id, component_name: names.get(b.component_id),
-      baseline_co2e_kg: b.co2e_kg, baseline_cost_sek: isFigure(b.cost_sek) ? b.cost_sek : 0}, true);
+      baseline_co2e_kg: b.co2e_kg, baseline_cost_sek: isFigure(b.cost_sek) ? b.cost_sek : 0}, true, st);
   });
   return out;
 }

@@ -50,7 +50,7 @@ Kort projektbeskrivning, total klimatbesparing (kg CO2e och %), kostnadsjämför
 Byggnadstyp, area, byggår, antal komponenter. Kort och sakligt. Byggåret står i prompten; skriv aldrig att det är okänt när det anges där.
 
 ## Baslinjeberäkning
-Vad baslinjen representerar (konventionella material, NollCO2-metod). Totalt baslinjevärde.
+Vad baslinjen representerar (konventionella material, beräknad enligt NollCO2-metoden). Totalt baslinjevärde. NollCO2 är metoden, inte en datakälla: klimatvärdena kommer från de källor som står i komponenttabellens Källa-kolumn.
 
 ## Valda alternativ
 Komponenttabellen (använd den som ges i prompten). Kort kommentar per komponent om varför alternativet valdes, klimatvinst och eventuella praktiska fördelar.
@@ -62,7 +62,7 @@ Sammanställning av total besparing. Jämförelse mot baslinjen i absoluta tal o
 Totalkostnad jämfört med baslinjen, men bara om prompten anger en totalkostnad. Saknar någon komponent pris redovisas i stället delsumman för de prissatta komponenterna, och vilka som saknar pris. Notera att priser avser uppskattat installerat pris (material + arbete) exkl. moms. Kommentera om det finns Palats-alternativ med styckpris som inte är direkt jämförbara.
 
 ## Osäkerheter och begränsningar
-Datakällor som använts (Boverket, Environdec, webbsökning). Vad som är verifierat vs uppskattat. Att detta är beslutsstöd, inte certifierade beräkningar.
+Datakällor som använts: de som står i komponenttabellens Källa-kolumn och i listan över datakällor i prompten, varken fler eller färre. Skriv aldrig att en källa som står där inte har använts. Vad som är verifierat vs uppskattat. Att detta är beslutsstöd, inte certifierade beräkningar.
 
 ## Rekommendation
 Kort rekommendation baserat på analysen.
@@ -87,7 +87,7 @@ def generate_report_markdown(
     the assumption is appended deterministically rather than left to whether
     the model happens to mention it.
     """
-    aggregate = compute_aggregate(project, selections)
+    aggregate = compute_aggregate(project, selections, baseline)
 
     # Build context for LLM
     component_table = ""
@@ -140,7 +140,7 @@ Komponenttabell:
 | Komponent | Valt alternativ | CO2e (kg) | Baslinje (kg) | Besparing | Kostnad (SEK) | Källa |
 |-----------|----------------|-----------|---------------|-----------|---------------|-------|
 {component_table}
-{_default_choice_prompt_block(defaults)}{_missing_selection_prompt_block(no_choice)}{_caveat_prompt_block(stock_caveats)}{_price_gap_prompt_block(price_gap)}{_estimated_price_prompt_block(estimated_prices)}{_override_prompt_block(override_rows)}
+{_data_sources_prompt_block(aggregate)}{_default_choice_prompt_block(defaults)}{_missing_selection_prompt_block(no_choice)}{_caveat_prompt_block(stock_caveats)}{_price_gap_prompt_block(price_gap)}{_estimated_price_prompt_block(estimated_prices)}{_override_prompt_block(override_rows)}
 Skriv en komplett rapport i markdown. Inkludera disclaimer om att detta är uppskattningar för beslutsstöd."""
         }],
     )
@@ -297,7 +297,7 @@ def life_cycle_markdown(project: Project, selections: Selections, baseline: dict
     """The optional section on transport, site and demolition (DECISIONS 19)."""
     from aida.data import livscykel
 
-    aggregate = compute_aggregate(project, selections)
+    aggregate = compute_aggregate(project, selections, baseline)
     return livscykel.render_markdown(livscykel.compute(project, aggregate, selections, baseline))
 
 
@@ -456,6 +456,31 @@ def build_missing_selection_caveat(project: Project, aggregate) -> list[str]:
     """
     names = {c.id: c.name for c in project.components}
     return [names.get(cid) or cid for cid in aggregate.missing_selection_ids]
+
+
+def data_sources(aggregate) -> list[str]:
+    """The sources the table's figures come from, in table order, each once."""
+    seen: list[str] = []
+    for comp in aggregate.components:
+        src = str(comp.get("källa") or "").strip()
+        if src and src not in seen:
+            seen.append(src)
+    return seen
+
+
+def _data_sources_prompt_block(aggregate) -> str:
+    """The sources in words, so the section on uncertainties names the ones the
+    table rests on. On 2026-12-01 a report whose baseline came from Boverket and
+    EPD typvärden said both "had not been used", because the table's only
+    source was the method's name."""
+    sources = data_sources(aggregate)
+    if not sources:
+        return ""
+    return (
+        "\nDatakällor för klimatvärdena i tabellen: " + "; ".join(sources) + ".\n"
+        "Baslinjen är beräknad enligt NollCO2-metoden, men NollCO2 är metoden, "
+        "inte en datakälla.\n"
+    )
 
 
 def _coverage_prompt_line(no_choice: list[str], counted: int) -> str:

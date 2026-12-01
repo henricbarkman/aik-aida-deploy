@@ -129,7 +129,7 @@ Frågan är en enda kort fråga till en förvaltare, utan EPD-termer, som säger
 TEKNISKA REGLER:
 - VÄLJ BARA alternativ från listorna du får. Fabricera INGA egna alternativ, varken EPD:er eller återbruksannonser.
 - Om ingen rad i någon lista passar komponenten, returnera en tom array [].
-- Använd GWP-värdena från EPD-listan — de är GWP-fossil A1-A3 (samma metod som Boverket-baslinjen), verifierade och direkt jämförbara.
+- Använd GWP-värdena från EPD-listan — de är GWP-GHG A1-A3 (samma klimatmått som baslinjen) där EPD:n anger det, annars GWP-fossil, och varje rad säger vilket. De är verifierade och direkt jämförbara.
 - Om ett omräknat värde visas (efter →), använd det omräknade värdet för beräkningar.
 - Ange EPD-registreringsnummer i source-fältet för EPD-alternativ.
 - Använd fältet "Tillgänglighet", inte "Geo", för att bedöma om en förvaltare kan köpa produkten. Geo är deklarationens giltighetsområde, inte var varan finns: Ahlsell AB deklarerar GLO.
@@ -169,10 +169,45 @@ Svara med giltig JSON-array:
 Eller, när du måste fråga först (se ovan): {"question": "din fråga"}"""
 
 
+def on_ghg(epd: dict) -> dict:
+    """The catalog row with its climate figure on GWP-GHG where it has one.
+
+    Henric 2026-12-01 (DECISIONS.md 3): an alternative is compared with its
+    baseline on the same indicator, and the baseline is GWP-GHG (Boverket, and
+    the EPD typvärde since DECISIONS.md 26). The figure still comes from the
+    product's own declaration: `gwp_ghg_a1a3`, which scripts/enrich_gwp_ghg.py
+    took from it through gwp_ghg.ghg_for, with the same source order and the
+    same ratio check as the typvärde. Where the declaration gives none, the row
+    stays GWP-fossil and says so in `gwp_basis`, which is then always "ghg" or
+    "fossil", never empty.
+
+    Everything downstream reads `gwp_a1a3`, and every bridge to the
+    component's unit (functional unit, profile, element, piece, coverage)
+    multiplies it, so the switch is made once, here, on a copy. The functional
+    unit figure moves by the row's own GHG / fossil ratio, as on the baseline
+    side (epd_baseline_medians._ghg_scale). The fossil figure stays on the copy
+    as `gwp_fossil_a1a3`, so the two can be told apart afterwards.
+    """
+    ghg, fossil = epd.get("gwp_ghg_a1a3"), epd.get("gwp_a1a3")
+    if epd.get("gwp_basis") == "ghg":
+        # The build already took GWP-GHG for this row: its fossil row did not
+        # add up (gwp_components_consistent), and `gwp_a1a3` is the GHG figure.
+        return epd
+    if (not isinstance(ghg, (int, float)) or not isinstance(fossil, (int, float))
+            or fossil <= 0):
+        return dict(epd, gwp_basis="fossil")
+    row = dict(epd, gwp_a1a3=ghg, gwp_fossil_a1a3=fossil, gwp_basis="ghg")
+    fu = epd.get("gwp_per_functional_unit")
+    if isinstance(fu, (int, float)):
+        row["gwp_per_functional_unit"] = round(fu * ghg / fossil, 4)
+    return row
+
+
 def _load_epd_alternatives() -> dict[str, list[dict]]:
     """Load pre-categorized EPD alternatives, grouped by Aida category.
 
-    Returns every positive-GWP row per category. Capping to the best-N happens
+    Returns every positive-GWP row per category, on GWP-GHG where the
+    declaration gives it (on_ghg). Capping to the best-N happens
     in _select_epd_candidates instead, because it has to run AFTER the
     candidates are narrowed to the component's declared unit — a cap applied
     here spends its budget on rows the component can never be compared to.
@@ -183,7 +218,8 @@ def _load_epd_alternatives() -> dict[str, list[dict]]:
         with open(EPD_ALTERNATIVES_PATH) as f:
             data = json.load(f)
         result: dict[str, list[dict]] = {}
-        for epd in data:
+        for raw in data:
+            epd = on_ghg(raw)
             cat = epd.get("category", "")
             if cat and epd.get("gwp_a1a3", 0) > 0:
                 result.setdefault(cat, []).append(epd)
@@ -1810,13 +1846,12 @@ def _format_epd_list(epds: list[dict]) -> str:
         reg = epd.get("reg_no", "")
         reg_str = f" ({reg})" if reg else ""
 
-        # GWP-fossil A1-A3 normally, matching Boverket's standard so
-        # alternatives are comparable to the baseline. GWP-total (which includes
-        # biogenic carbon credit and can be negative for bio-based products) is
-        # intentionally never shown, to avoid mixing bases in the same list.
-        # The one exception is an EPD whose own components did not add up, where
-        # the build falls back to GWP-GHG; that is named here rather than
-        # blended in, so the model does not present it as like for like.
+        # GWP-GHG A1-A3 where the declaration gives it, the indicator of the
+        # baseline (Boverket, and the EPD typvärde), so alternatives compare
+        # with it like for like (on_ghg, DECISIONS.md 3). GWP-fossil where it
+        # does not, named per row rather than blended in. GWP-total (which
+        # includes biogenic carbon credit and can be negative for bio-based
+        # products) is intentionally never shown.
         basis_label = "GWP-GHG" if epd.get("gwp_basis") == "ghg" else "GWP-fossil"
         gwp_str = f"{basis_label} A1-A3: {epd['gwp_a1a3']} kg CO2e/{epd['unit']}"
         fu_gwp = epd.get("gwp_per_functional_unit")
@@ -3869,13 +3904,15 @@ Inga återbruksannonser på Palats matchar denna komponent just nu, så listan b
             str(matched.get("reg_no") or "")) if p)
 
         # Which GWP indicator this rests on is a fact about the catalog, not
-        # something to hope the model repeats.
-        gwp_basis = matched.get("gwp_basis", "") or ""
-        if gwp_basis == "ghg":
+        # something to hope the model repeats. Since 2026-12-01 it is GWP-GHG,
+        # the baseline's indicator, unless the declaration gives none (on_ghg).
+        gwp_basis = matched.get("gwp_basis", "") or "fossil"
+        if gwp_basis == "fossil":
             # Rides in `source` as well as its own field: source is what the
-            # report's component table prints, so the basis reaches the
-            # document without a separate plumbing path.
-            source = f"{source} (GWP-GHG)"
+            # report's component table prints, so the exception reaches the
+            # document without a separate plumbing path. Until 2026-12-01 it
+            # was the other way round, "(GWP-GHG)" on the exceptions.
+            source = f"{source} (GWP-fossil)"
 
         reasoning = str(item.get("reasoning") or "").strip()
         if note:

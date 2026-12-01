@@ -184,14 +184,14 @@ MATCH_SYSTEM_PROMPT = """Du är Aidas baslinjeberäknare — en byggnadsexpert s
 Baslinjen representerar standardfallet enligt NollCO2-metoden: vad det kostar klimatmässigt om projektet använder konventionella material utan särskild klimathänsyn.
 
 KLIMATMETOD (gäller hela analysen):
-- GWP-fossil, livscykelskedena A1-A3 (cradle-to-gate), enligt Boverkets klimatdatabas.
+- GWP-GHG, livscykelskedena A1-A3 (cradle-to-gate), samma mått som Boverkets klimatdatabas.
 - Inkludera ALDRIG biogenic carbon credit i baslinjen. Värden måste vara konsistenta med Boverket Typical A1-A3.
 
 Du får:
 1. En lista med projektets komponenter (id, namn, antal, enhet, kategori, samt "Funktion
    och krav" när det finns — vad komponenten ska klara av, vilka som använder den och i
    vilken miljö)
-2. Boverkets kompletta produktlista med CO2e-värden (GWP-fossil, Typical A1-A3)
+2. Boverkets kompletta produktlista med CO2e-värden (GWP-GHG, Typical A1-A3)
 
 UPPGIFT — följ dessa steg för VARJE komponent:
 
@@ -265,7 +265,7 @@ boverket_product till null och source="Uppskattning". Systemet ersätter då upp
 med ett EPD-typvärde där sådant finns, och använder ditt `assumed_material` för att välja
 rätt undertyp (t.ex. vinyl snarare än golv generellt) — så ju mer precis produktbenämning
 du skriver, desto träffsäkrare blir baslinjen. Uppskattningen ska alltid avse
-GWP-fossil A1-A3 (cradle-to-gate, exkl. biogenic carbon credit) så värdet är jämförbart med
+GWP-GHG A1-A3 (cradle-to-gate, exkl. biogenic carbon credit) så värdet är jämförbart med
 övriga komponenter.
 
 PRISER:

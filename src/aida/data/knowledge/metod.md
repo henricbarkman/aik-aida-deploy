@@ -24,9 +24,11 @@ När alternativen tas fram kan Aida ställa en fråga om en enskild byggdel. Det
 
 ## Klimatmåttet
 
-Aida räknar livscykelskedena A1-A3, alltså produktskedet: råvaror, transport till fabriken och tillverkning. Boverkets klimatdatabas redovisar måttet GWP-GHG, alla växthusgaser utom biogen koldioxid. Sedan 1 december 2026 räknas Aidas egna typvärden (se Baslinjen) på samma mått, för de deklarationer som anger det, så att en baslinje ur Boverket och en ur katalogen är samma sorts tal. Alternativen räknas som GWP-fossil ur sina miljödeklarationer, så en baslinje och ett alternativ är inte exakt samma mått. Skillnaden är oftast liten: bland katalogens deklarationer som anger båda ligger GWP-GHG i median 0,3 procent över GWP-fossil. Upptag av biogent kol räknas inte av, varken i baslinjen eller i alternativen.
+Aida räknar livscykelskedena A1-A3, alltså produktskedet: råvaror, transport till fabriken och tillverkning. Boverkets klimatdatabas redovisar måttet GWP-GHG, alla växthusgaser utom biogen koldioxid. Sedan 1 december 2026 räknar Aida allt på samma mått: egna typvärden (se Baslinjen), alternativ och uppföljningens utfall. Ett alternativs värde kommer ur produktens egen miljödeklaration och är deklarationens GWP-GHG. Anger deklarationen inte GWP-GHG men väl fossila utsläpp och markanvändning används summan av dem, som är samma mått utom biogent metan, som är försumbart för byggprodukter i A1-A3. En deklaration där GWP-GHG ligger under hälften eller över tre gånger det fossila värdet har siffrorna på fel rad och används inte för GWP-GHG. Anger deklarationen inget av detta används GWP-fossil, och tabellen och rapporten säger vilka alternativ det gäller. Bland katalogens deklarationer som anger båda ligger GWP-GHG i median 0,3 procent över GWP-fossil, men för ull och andra djurfibrer, där metanet från fåren räknas, upp till dubbelt så högt. Upptag av biogent kol räknas inte av, varken i baslinjen eller i alternativen.
 
-Några miljödeklarationer är motsägelsefulla: det redovisade fossilvärdet stämmer inte med deklarationens egen totalsumma, eller värdet för markanvändning är större än fossilvärdet, vilket betyder att siffrorna hamnat på fel rad i den digitala deklarationen. För dem används GWP-GHG i stället, alltså totala växthusgasutsläpp exklusive biogent kol, och rapporten redovisar vilka poster det gäller. GWP-GHG ligger nära GWP-fossil i storlek men är inte samma indikator. Regeln om markanvändning gäller sedan 2 oktober 2026 även golv och sanitet, som byggdes före den: tre rader ändrades (en kalkstensplatta från 0 till 0,08 kg CO2e per kg, en porslinsplatta från −0,24 till 12,9 per m² och en takdusch från 0,41 till 6,4 per kg).
+Fram till 1 december 2026 räknades alternativen och utfallet på GWP-fossil, mot en baslinje som var GWP-GHG. Analyser sparade före dess behåller sina tal, och deras alternativ märks som GWP-fossil.
+
+Några miljödeklarationer är motsägelsefulla: det redovisade fossilvärdet stämmer inte med deklarationens egen totalsumma, eller värdet för markanvändning är större än fossilvärdet, vilket betyder att siffrorna hamnat på fel rad i den digitala deklarationen. För dem används deklarationens GWP-GHG direkt, alltså totala växthusgasutsläpp exklusive biogent kol, och fossilvärdet används aldrig. Regeln om markanvändning gäller sedan 2 oktober 2026 även golv och sanitet, som byggdes före den: tre rader ändrades (en kalkstensplatta från 0 till 0,08 kg CO2e per kg, en porslinsplatta från −0,24 till 12,9 per m² och en takdusch från 0,41 till 6,4 per kg).
 
 För de flesta kategorier har Aida ett rimligt intervall för klimatpåverkan per enhet, och klimatvärden prövas mot det. Ett värde utanför intervallet märks för kontroll. Ett värde som ligger mer än tre gånger över intervallets högsta värde, eller under en tredjedel av det lägsta, ersätts med intervallets mitt.
 
@@ -69,7 +71,7 @@ Ventilationsaggregat räknas inte med ett typvärde per styck. Katalogens aggreg
 
 ### Uppskattning som sista utväg
 
-Finns varken en passande produkt i Boverket eller ett typvärde gör Aida en egen uppskattning av GWP-fossil A1-A3. Den märks som uppskattning i tabellen.
+Finns varken en passande produkt i Boverket eller ett typvärde gör Aida en egen uppskattning av GWP-GHG A1-A3. Den märks som uppskattning i tabellen.
 
 ### Lager som följer med en byggdel
 
@@ -158,7 +160,7 @@ Schablonen gäller byggdelen och säger inget om en viss produkt. Golvmaterial l
 
 ## Uppföljning
 
-I läget Uppföljning registrerar du vad som faktiskt byggdes in: vilken produkt, hur mycket och vad det kostade. Utfallet räknas som deklarationens GWP-fossil A1-A3 gånger inbyggd mängd, men bara när enheterna är desamma. Återbruk räknas som noll. Utfall, baslinje och plan jämförs över samma poster, och poster som inte går att räkna namnges.
+I läget Uppföljning registrerar du vad som faktiskt byggdes in: vilken produkt, hur mycket och vad det kostade. Utfallet räknas som deklarationens GWP-GHG A1-A3 (GWP-fossil där deklarationen inte anger GWP-GHG, märkt) gånger inbyggd mängd, men bara när enheterna är desamma. Återbruk räknas som noll. Utfall, baslinje och plan jämförs över samma poster, och poster som inte går att räkna namnges.
 
 ## Sammanställningen överst i rapporten
 

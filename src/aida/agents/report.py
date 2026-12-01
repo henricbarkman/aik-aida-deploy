@@ -717,17 +717,34 @@ def render_estimated_price_caveats(caveats: list[dict]) -> str:
     )
 
 
-def build_gwp_basis_caveats(components: list[dict]) -> list[dict]:
-    """Selected components whose climate figure rests on GWP-GHG.
+def _epd_on_fossil(c: dict) -> bool:
+    """Whether a chosen EPD alternative's figure is GWP-fossil.
 
-    Used where an EPD's own components did not add up and GWP-fossil was
-    unusable. Close to the fossil basis in magnitude but not the same
-    indicator, so it gets named rather than folded in silently.
+    Since 2026-12-01 an alternative is GWP-GHG, the baseline's indicator, where
+    its declaration gives it, and says "fossil" where it does not (on_ghg,
+    DECISIONS.md 3). An EPD alternative saved before then carries no basis and
+    was computed on GWP-fossil, so it counts as one; one marked "ghg" was the
+    old fallback for a declaration that did not add up, and is GWP-GHG.
+    """
+    basis = c.get("gwp_underlag") or ""
+    if basis:
+        return basis == "fossil"
+    return str(c.get("källa") or "").startswith("[EPD]")
+
+
+def build_gwp_basis_caveats(components: list[dict]) -> list[dict]:
+    """Selected components whose climate figure rests on GWP-fossil.
+
+    The rest of the document is GWP-GHG, the baseline's indicator. A
+    declaration that gives no GWP-GHG keeps its GWP-fossil figure: close in
+    magnitude but not the same indicator, so it gets named rather than folded
+    in silently. Until 2026-12-01 this section listed the opposite, the few
+    GWP-GHG figures among fossil ones.
     """
     return [
         {"komponent": c.get("name", ""), "alternativ": c.get("valt_alternativ", "")}
         for c in components
-        if c.get("gwp_underlag") == "ghg"
+        if _epd_on_fossil(c)
     ]
 
 
@@ -737,13 +754,13 @@ def render_gwp_basis_caveats(caveats: list[dict]) -> str:
     )
     return (
         "## Avvikande klimatunderlag\n\n"
-        "Klimatsiffrorna bygger på GWP-fossil för skedena A1-A3, enligt "
-        "Boverkets metod. För posterna nedan gick det inte: produktens egen "
-        "miljödeklaration är internt motsägelsefull, det redovisade "
-        "fossilvärdet stämmer inte med deklarationens egen totalsumma. För dem "
-        "används i stället GWP-GHG, alltså totala växthusgasutsläpp exklusive "
-        "biogent kol. Det ligger nära GWP-fossil i storleksordning men är inte "
-        "samma indikator, och skillnaden bör nämnas om siffran förs vidare.\n\n"
+        "Klimatsiffrorna bygger på GWP-GHG för skedena A1-A3, samma mått som "
+        "Boverkets klimatdatabas, alltså totala växthusgasutsläpp exklusive "
+        "biogent kol. För posterna nedan anger produktens miljödeklaration inte "
+        "GWP-GHG, eller så räknades analysen före 1 december 2026, då "
+        "alternativen räknades på fossila utsläpp. Där används GWP-fossil. Det "
+        "ligger oftast nära i storleksordning men är inte samma mått, och "
+        "skillnaden bör nämnas om siffran förs vidare.\n\n"
         "| Komponent | Valt alternativ |\n|---|---|\n"
         f"{rows}\n"
     )
@@ -923,7 +940,7 @@ def render_followup_report(project: dict, result: dict, overrides=None,
     body = (
         "## Utfall\n\n"
         f"Klimatpåverkan från det som faktiskt installerades: "
-        f"{_fmt(totals.get('outcome_co2e_kg'))} kg CO2e (GWP-fossil, skedena A1-A3). "
+        f"{_fmt(totals.get('outcome_co2e_kg'))} kg CO2e (GWP-GHG, skedena A1-A3). "
         f"Baslinjen för samma byggdelar var {_fmt(totals.get('baseline_co2e_kg'))} kg CO2e, "
         f"alltså {_fmt(totals.get('avoided_vs_baseline_kg'))} kg CO2e undveks. "
         f"Mot den plan som valdes i analysen är avvikelsen "
@@ -974,19 +991,21 @@ def render_followup_report(project: dict, result: dict, overrides=None,
 
     out = head + body + _followup_uncertainty_section(uncertain)
 
-    ghg = [r for r in rows
-           if isinstance(r.get("epd"), dict) and r["epd"].get("gwp_basis") == "ghg"]
-    if ghg:
+    # Since 2026-12-01 a bound declaration is GWP-GHG where it gives it
+    # (resolve_epd); "fossil" is the exception now, as it is for alternatives
+    # (DECISIONS.md 3). A row bound before then says "fossil" too, and was.
+    fossil = [r for r in rows
+              if isinstance(r.get("epd"), dict) and r["epd"].get("gwp_basis") == "fossil"]
+    if fossil:
         out += (
             "## Avvikande klimatunderlag\n\n"
-            "För byggdelarna nedan gick GWP-fossil inte att använda: "
-            "miljödeklarationens egna delposter stämmer inte med dess totalsumma. "
-            "I stället används GWP-GHG, alltså totala växthusgasutsläpp exklusive "
-            "biogent kol. Det ligger nära i storleksordning men är inte samma "
-            "indikator.\n\n"
+            "Utfallet räknas på GWP-GHG, samma mått som baslinjen och planen. För "
+            "byggdelarna nedan anger miljödeklarationen inte GWP-GHG, eller så "
+            "bands den före 1 december 2026, så där används GWP-fossil. Det "
+            "ligger oftast nära i storleksordning men är inte samma mått.\n\n"
             "| Byggdel | Miljödeklaration |\n|---|---|\n"
             + "".join(f"| {cell(r.get('name', ''))} | {cell(r['epd'].get('name') or r['epd'].get('id'))} |\n"
-                      for r in ghg)
+                      for r in fossil)
             + "\n"
         )
 
@@ -1065,7 +1084,8 @@ def _followup_uncertainty_section(uncertain: list[dict]) -> str:
 FOLLOWUP_METHOD = (
     "## Metod och avgränsning\n\n"
     "Utfallet är beräknat som installerad mängd gånger miljödeklarationens "
-    "GWP-fossil för skedena A1-A3, per byggdel. En byggdel utan bunden "
+    "GWP-GHG för skedena A1-A3 (GWP-fossil där deklarationen inte anger "
+    "GWP-GHG), per byggdel. En byggdel utan bunden "
     "deklaration, utan registrerad mängd, eller där deklarationen är angiven i "
     "en annan enhet än mängden, räknas inte in i summan. Den räknas alltså inte "
     "som noll, utan står utanför, och namnges ovan.\n\n"

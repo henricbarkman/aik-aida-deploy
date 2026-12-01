@@ -28,6 +28,7 @@ from aida.agents.alternatives import find_alternatives
 from aida.agents.baseline import calculate_baseline
 from aida.agents.intake import run_intake
 from aida.agents.report import generate_report_markdown
+from aida.data.gwp_ghg import ghg_for
 from aida.anlaggning import flag as anlaggning_flag
 from aida.anlaggning import web as anlaggning_web
 from aida.errors import UserFacingError
@@ -989,9 +990,12 @@ def resolve_epd(epd_id: str, version: str = '') -> dict | None:
     travelled through a form field or a language model is not a declaration, it
     is a claim about one.
 
-    GWP-fossil A1-A3 only, and None when the declaration has no fossil figure.
-    Falling back to GWP-total would silently mix in a biogenic credit and make
-    the row incomparable to the Boverket baseline the rest of the tool uses.
+    GWP-GHG A1-A3 where the declaration gives it (or fossil plus land use), by
+    gwp_ghg.ghg_for with its ratio check, so the outcome is on the indicator of
+    the baseline and of the alternatives (DECISIONS.md 3, Henric 2026-12-01).
+    GWP-fossil where it does not, marked `gwp_basis = "fossil"`, and None when
+    the declaration has neither. Falling back to GWP-total would silently mix in
+    a biogenic credit and make the row incomparable to the baseline.
 
     The external rows are the one place the sentence above is not literally
     true: their figure was transcribed from a published declaration by us, not
@@ -1020,9 +1024,20 @@ def resolve_epd(epd_id: str, version: str = '') -> dict | None:
         return None
     gwp = detail.gwp_fossil_a1a3
     basis = 'fossil'
-    if gwp is None and detail.gwp_ghg_a1a3 is not None:
-        # Same marking PR #550 established: usable, but never as if it were the
-        # same indicator. The badge follows the number everywhere it goes.
+    if gwp is not None and gwp > 0:
+        # The declaration's own figures, through the same source order and
+        # ratio check as the catalog (fossil plus land use when it declares no
+        # GHG; a GHG row far from its fossil row is not trusted).
+        ghg, _how = ghg_for({'gwp_a1a3': gwp}, {
+            'fossil': gwp, 'ghg': detail.gwp_ghg_a1a3,
+            'luluc': detail.gwp_luluc_a1a3})
+        if ghg is not None:
+            gwp, basis = ghg, 'ghg'
+    elif detail.gwp_ghg_a1a3 is not None:
+        # No positive fossil figure to check against (none declared, or zero
+        # or negative: stored biogenic carbon booked on the fossil row, the
+        # fault gwp_components_consistent catches in the catalog). The declared
+        # GHG figure is used as it stands, as since PR #550.
         gwp = detail.gwp_ghg_a1a3
         basis = 'ghg'
     return {
@@ -5230,17 +5245,22 @@ function toggleReasoning(id, e) {
   e.target.textContent = isHidden ? 'D\u00f6lj' : 'Visa mer';
 }
 
-// A figure taken from GWP-GHG rather than GWP-fossil sits on a different basis
-// than the baseline and the rest of the table. It is used only where an EPD's
-// own components did not add up (Henric, 2026-08-17: use the fallback, but mark
-// it). The marking is the condition for allowing it at all, so the badge goes
-// beside the source rather than into a tooltip nobody opens.
+// Since 2026-12-01 every figure is GWP-GHG, the baseline's indicator, where the
+// declaration gives it (Henric: alternatives from their own EPDs, on comparable
+// figures; DECISIONS.md 3). A declaration that gives none keeps GWP-fossil, a
+// different basis than the rest of the table, and the badge says so beside the
+// source rather than in a tooltip nobody opens. Until then it was the other way
+// round: the badge marked the few GWP-GHG figures (#550). An EPD row saved before
+// the switch carries no basis and is GWP-fossil, so it is marked too.
 function gwpBasisBadge(alt) {
-  if (!alt || alt.gwp_basis !== 'ghg') return '';
-  return '<span class="source-badge source-aggregate" title="Bygger på GWP-GHG '
-    + '(totalt exklusive biogent kol), inte GWP-fossil som resten av tabellen. '
-    + 'Produktens deklaration går inte ihop, så fossilvärdet gick inte att '
-    + 'använda.">GWP-GHG</span> ';
+  if (!alt) return '';
+  const fossil = alt.gwp_basis === 'fossil'
+    || (!alt.gwp_basis && /^\[EPD\]/.test(alt.source || ''));
+  if (!fossil) return '';
+  return '<span class="source-badge source-aggregate" title="Bygger på GWP-fossil, '
+    + 'inte GWP-GHG som baslinjen och resten av tabellen: produktens deklaration '
+    + 'anger inte GWP-GHG. Skillnaden är oftast liten men inte samma mått.">'
+    + 'GWP-fossil</span> ';
 }
 
 // On the search hit, not on the row after binding. The choice between two
@@ -6387,7 +6407,7 @@ function formatValuePerKg(comp, alt) {
 function alternativHtml(st, cfg) {
   const data = st.alternatives;
   let html = (cfg && cfg.hideTitle) ? '' : '<div class="section-title">J\u00e4mf\u00f6relse per komponent</div>';
-  html += '<div class="method-label">Klimatmått: livscykelskedena A1-A3. Baslinjen är GWP-GHG, som Boverkets klimatdatabas, där källan anger det, och alternativen GWP-fossil ur sina EPD:er.</div>';
+  html += '<div class="method-label">Klimatmått: livscykelskedena A1-A3. Baslinjen och alternativen är GWP-GHG, som Boverkets klimatdatabas, där källan anger det, och annars GWP-fossil, märkt. Alternativens värden kommer ur deras egna EPD:er.</div>';
   html += '<div class="source-legend"><span><span class="source-badge source-verified">EPD</span> Verifierad k\u00e4lla</span><span><span class="source-badge source-aggregate">EPD-typvärde</span> Kategori-typvärde (medel per tillverkare)</span><span><span class="source-badge source-estimate">Est.</span> Uppskattning</span></div>';
   const projComps = (st.project && st.project.components) || [];
   data.components.forEach(comp => {
@@ -6734,7 +6754,7 @@ function matchningHtml(st, cfg) {
                     : '<span style="color:var(--kk-gray-500)">Ingen bunden ännu</span>';
     const per = (e && e.gwp_per_unit != null)
       ? fmtNum(e.gwp_per_unit) + ' / ' + esc(e.unit || '')
-        + (e.gwp_basis === 'ghg' ? ' ' + gwpBasisBadge({gwp_basis: 'ghg'}) : '')
+        + (e.gwp_basis === 'fossil' ? ' ' + gwpBasisBadge({gwp_basis: 'fossil'}) : '')
       : '<span style="color:var(--kk-gray-500)">—</span>';
     html += '<tr>'
       + '<td><strong>' + esc(r.name) + '</strong>'
@@ -6857,7 +6877,7 @@ function utfallHtml(st, cfg) {
   const rows = followupRows(st);
   const t = (st.followup && st.followup.totals) || null;
   let html = (cfg && cfg.hideTitle) ? '' : '<div class="section-title">Utfall</div>';
-  html += '<div class="method-label">Utfall mot baslinje och mot plan, GWP-fossil A1-A3</div>';
+  html += '<div class="method-label">Utfall mot baslinje och mot plan, GWP-GHG A1-A3 där deklarationen anger det</div>';
   if (t) {
     html += '<div class="summary">';
     html += '<div class="card"><div class="card-title">Utfall</div><div class="value">'

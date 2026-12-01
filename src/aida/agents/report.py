@@ -476,10 +476,16 @@ def _data_sources_prompt_block(aggregate) -> str:
     sources = data_sources(aggregate)
     if not sources:
         return ""
+    # Boverket publishes a typical and a conservative (+25 %) figure, and Aida
+    # uses the typical one (boverket_client). The first stage report after the
+    # source fix called them "generiska och konservativa värden".
+    typical = ("Från Boverkets klimatdatabas används typiska värden, inte de "
+               "konservativa (+25 %). Kalla dem inte konservativa.\n"
+               if any("Boverket" in s for s in sources) else "")
     return (
         "\nDatakällor för klimatvärdena i tabellen: " + "; ".join(sources) + ".\n"
         "Baslinjen är beräknad enligt NollCO2-metoden, men NollCO2 är metoden, "
-        "inte en datakälla.\n"
+        "inte en datakälla.\n" + typical
     )
 
 

@@ -5296,6 +5296,21 @@ function palatsSourceLabel(source, url) {
   return esc(label);
 }
 
+// The Källa cell of the baseline row in the alternatives table. The row's own
+// source (Boverkets klimatdatabas, Environdec EPD-typvärde, Uppskattning),
+// rendered like every other source, never the method's name: until 2026-12-01
+// the cell said "NollCO2" after the badge, after the report had stopped saying
+// it. Same rule as aggregate.baseline_source: a manual figure is nobody's
+// database value, and a placeholder says the source was not kept.
+function baselineSourceCell(row, overridden) {
+  if (overridden) return esc('Manuellt angivet värde');
+  const own = (row && typeof row.source === 'string') ? row.source.trim() : '';
+  if (!own || own === 'NollCO2' || own === 'N/A') {
+    return esc('Baslinjens referensvärde (källan sparades inte med analysen)');
+  }
+  return formatSource(own);
+}
+
 function formatSource(source, url) {
   if (!source) return '';
   if (source.startsWith('[EPD]')) return '<span class="source-badge source-verified">EPD</span>' + esc(source.replace('[EPD] ', ''));
@@ -6438,7 +6453,6 @@ function alternativHtml(st, cfg) {
     // and LLM-uppskattning baselines.
     const blBaselineComp = (st.baseline && st.baseline.components) ? st.baseline.components.find(b => b.component_id === comp.component_id) : null;
     const blProduct = (blBaselineComp && blBaselineComp.boverket_product) ? blBaselineComp.boverket_product : '';
-    const blSource = (blBaselineComp && blBaselineComp.source) ? blBaselineComp.source : 'NollCO2';
     // What "konventionellt" stands for here: the standard material the
     // baseline was costed on. Gunnar, 2026-10-12: the word alone did not say
     // whether it meant a vinyl floor or a parquet.
@@ -6451,7 +6465,7 @@ function alternativHtml(st, cfg) {
     html += '<tr class="alt-row' + (blSel ? ' selected' : '') + '" data-comp="' + cid + '" data-alt="baseline">' +
       '<td><input type="radio" name="' + cid + '"' + (blSel ? ' checked' : '') + '></td>' +
       '<td><span class="type-badge type-baseline">Baslinje</span></td>' +
-      '<td>' + blMaterialCell + '</td><td style="font-size:11px">' + (blSource.includes('Boverket') ? '<span class="source-badge source-verified">BVK</span>' : (blSource.includes('typvärde') ? '<span class="source-badge source-aggregate">EPD-typvärde</span>' : '<span class="source-badge source-estimate">Est.</span>')) + ' NollCO2</td>' +
+      '<td>' + blMaterialCell + '</td><td style="font-size:11px">' + baselineSourceCell(blBaselineComp, comp.baseline_co2e_override) + '</td>' +
       '<td style="text-align:right">' + Math.round(comp.baseline_co2e_kg) + overrideBadge(comp.baseline_co2e_override) + '</td>' +
       // An unpriced baseline is "Pris saknas" here too, not "0 kr": the summary
       // leaves it out of the cost comparison, and the row must not say otherwise.

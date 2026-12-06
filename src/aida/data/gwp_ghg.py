@@ -16,6 +16,8 @@ Per row, in order:
 1. `declared`: the declaration's own GWP-GHG A1-A3 (Environdec "GWP-GHG", EPD
    Norge "GWP-IOBC/GHG"), or the row's value when the catalog already took it
    on GWP-GHG (`gwp_basis == "ghg"`).
+   A declared figure under _GHG_FLOOR of fossil + luluc is not that indicator
+   and counts as none (DECISIONS.md 28).
 2. `fossil+luluc`: when it declares none, GWP-fossil + GWP-luluc, the same
    indicator less biogenic methane, which is negligible in A1-A3 for building
    products (scripts/enrich_gwp_ghg.py --report measures the gap on the rows
@@ -36,12 +38,30 @@ from __future__ import annotations
 # fossil figure. GWP-GHG adds land use and biogenic methane to GWP-fossil, so it
 # is seldom much below it: under half are the declarations that put ~0 or a
 # negative fossil figure on one of the rows (carpet tiles with GHG 4e-7, timber
-# whose "fossil" row is the total with stored carbon). Above, the catalog's
+# whose "fossil" row is the total with stored carbon). Since 2026-12-05 the
+# floor below (_GHG_FLOOR) catches a low GHG row first, while the declaration
+# has a positive fossil + luluc to fall back on; the lower bound is left for a
+# negative or near-zero fossil row. Above, the catalog's
 # declarations (measured 2026-12-01) run without a break up to 2.2, wool carpets
 # and felt screens, where sheep methane counts in GHG, then jump to 4.5 and 6.2,
 # brass fittings and a veneered chair, which have no animal fibre. The upper
 # bound sits in that gap.
 _PLAUSIBLE_RATIO = (0.5, 3.0)
+
+# GWP-GHG is GWP-fossil plus GWP-luluc plus biogenic methane, so a declared GHG
+# figure well below fossil + luluc is not that indicator (DECISIONS.md 28). The
+# declarations get there two ways: some put GWP-total in the GHG row, biogenic
+# uptake included (OPUS doors: GHG 56.8 = total, fossil 89.2), others a figure
+# below even the total (Stora Enso's LVL, EPD-IES-0009942: fossil 120.5,
+# luluc 1.4, GHG 76.3; weberfloor, Rockfon, Dyo paints). Such a row is read as
+# declaring no GHG and falls to fossil + luluc. The margin is not zero because
+# the two indicators use different characterisation factors for the gases
+# other than CO2 (DECISIONS.md 26), so an honest declaration can sit a few per
+# cent under. Among the catalog's 2 530 declarations with GHG and a positive
+# fossil + luluc (measured 2026-12-05) the count per hundredth of the ratio
+# falls from 23 in 0.95-0.96 to 7 in 0.94-0.95, and stays at 6-16 below; the
+# floor sits at that knee.
+_GHG_FLOOR = 0.95
 
 
 def ghg_for(row: dict, detail: dict | None) -> tuple[float | None, str]:
@@ -57,12 +77,15 @@ def ghg_for(row: dict, detail: dict | None) -> tuple[float | None, str]:
     basis = detail.get("fossil")
     if basis is None or abs(basis) < 1e-9:
         return None, "none"
-    if detail.get("ghg") is not None:
-        ghg, how = detail["ghg"], "declared"
+    declared = detail.get("ghg")
+    floor = basis + (detail.get("luluc") or 0.0)
+    below_floor = declared is not None and floor > 0 and declared < _GHG_FLOOR * floor
+    if declared is not None and not below_floor:
+        ghg, how = declared, "declared"
     elif detail.get("luluc") is not None:
         ghg, how = basis + detail["luluc"], "fossil+luluc"
     else:
-        return None, "none"
+        return None, "implausible" if below_floor else "none"
     ratio = ghg / basis
     if not _PLAUSIBLE_RATIO[0] <= ratio <= _PLAUSIBLE_RATIO[1]:
         return None, "implausible"

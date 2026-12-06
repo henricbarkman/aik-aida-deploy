@@ -163,6 +163,18 @@ _WITHHELD_KEYS: dict[tuple[str, str, str], str] = {
         "styck, vilket inte kan vara en hel hiss, så deras enhet är fel "
         "angiven"
     ),
+    # el/kraftkabel/lm, 2026-12-05 (DECISIONS.md 27). Seven power cables from
+    # two makers, 0,15 to 54 kg CO2e/m, and the spread is the conductors, the
+    # same shape as the aggregat key above: Hellenic Cables' 3x150 aluminium is
+    # 23, its 3x240+1x25 medium-voltage cable 43, Specialcavi's FG16H2R16 0,15.
+    # The names state the area for three of them, all one maker's, too few to
+    # count per mm². test_kraftkabel checks the range against the catalog.
+    # Boverket has no cable post to fall back on.
+    ("el", "kraftkabel", "lm"): (
+        "katalogens EPD:er för kraftkabel spänner 0,15 till 54 kg CO2e per "
+        "meter beroende på ledararea och antal ledare, så inget enskilt "
+        "typvärde per meter stämmer"
+    ),
 }
 
 
@@ -237,10 +249,18 @@ _SUBTYPE_PREFERRED_CATEGORIES = {"golv"}
 # "Avjämningsmassa" in m2 or in säckar is still a levelling compound, and the
 # floor covering's m2 or st value is not its number. With no value of its own
 # it gets none, and the row says to give the quantity in kg.
+#
+# el/kraftkabel, 2026-12-05 (DECISIONS.md 27), the same shape again: a power
+# cable is 0,15 to 54 kg CO2e/m, and the installation, data and heating cable
+# el/lm is made of 0,03 to 1,1. Until then the screen happened to take the
+# power cables out of el/lm, and a "Kraftkabel 3x150" got el/lm's 0,341 kg/m
+# where its own EPD says 23. Per metre and per kg, the units a cable is
+# counted in.
 _SPLIT_SUBCATEGORIES: dict[str, dict[str, tuple[str, ...]]] = {
     "ventilation": {"aggregat": ("st", "kg")},
     "golv": {"avjämning": ("kg", "m2", "st")},
     "innervägg": {"glasparti": ("m2", "st", "kg")},
+    "el": {"kraftkabel": ("lm", "kg")},
 }
 
 # The two del 3 subtypes their category says nothing about, where the category

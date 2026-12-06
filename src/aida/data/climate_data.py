@@ -757,6 +757,70 @@ def levelling_compound(text: str) -> bool:
                for s in _LEVELLING_STEMS)
 
 
+# Power cable, el's split subtype (DECISIONS.md 27). An installation, data or
+# heating cable is 0,03 to 1,1 kg CO2e per metre in the catalog, a power cable
+# 0,15 to 54 depending on its conductors (Hellenic Cables' 3x150 aluminium is
+# 23), so neither is the other's baseline or alternative. One reader for both
+# sides: the catalog build classifies the English EPD names with it
+# (palats_client._normalize_to_aida_subcategory is its fallback for el), and
+# the baseline and the alternatives read the user's Swedish component name.
+#
+# What counts, in the order checked:
+#   - a word for it: kraftkabel, matarkabel, markkabel, högspännings- and
+#     mellanspänningskabel, or "power cable";
+#   - a rated voltage in kV (installation cable is rated 300/500 V);
+#   - a power cable designation: the Swedish N1XV, N1XE, AXQJ, AXCJ, AXKJ,
+#     AXLJ, AXAL, FXQJ, AHXAMK, and the Italian CPR names FG16 and FG18
+#     (0,6/1 kV; FG17 is single-core building wire and stays out);
+#   - a conductor area from 16 mm² ("3x150", "5G16", "4x240+1x25") in a name
+#     that is a cable. Building installation cable stops at 10 mm²; from 16 the
+#     cable feeds a distribution board or a building. A length ("2x50 m") is
+#     not an area.
+# Never a heating, data, fibre, signal, control or alarm cable, and never a
+# cable ladder, tray or tie: their names say cable without being one. Those
+# are excluded by the cable's own name ("datakabel", "data cable"), not by a
+# word anywhere in the text: "Matarkabel till datahall" is a power cable. A
+# voltage alone is not a cable either ("Ställverk 12 kV", found in review), so
+# kV counts only in a name that is one. Nor is "Markeringskabel".
+_POWER_CABLE_STEMS = ("kraft", "matar", "mark", "jord", "högspännings",
+                      "mellanspännings")
+_NOT_POWER_STEMS = ("markering",)
+_CABLE_TAILS = ("kabel", "kabeln", "kablar", "kablarna")
+_POWER_CABLE_RE = re.compile(
+    r"power cables?"
+    r"|\b(?:n1xv|n1xe|axqj|axcj|axkj|axlj|axal|fxqj|ahxamk|fg16|fg18)")
+_KV_RE = re.compile(r"\b\d+(?:[.,]\d+)?\s*kv\b")
+_ENGLISH_CABLE_RE = re.compile(
+    r"\bcables?\b(?!\s*(?:tray|ladder|tie|transit|drum|reel|support|gland|duct))")
+_CONDUCTOR_AREA_RE = re.compile(
+    r"\b\d+\s*[x×g]\s*(\d+(?:[.,]\d+)?)(?![\d.,]*\s*(?:m|cm|meter|st)\b)")
+_POWER_CABLE_MIN_AREA_MM2 = 16.0
+_NOT_POWER_CABLE_RE = re.compile(
+    r"heating cable|värmekab|golvvärme|frostskydd|datakab|data cable|fiber|fibre|"
+    r"optisk|optical|signalkab|signal cable|styrkab|control cable|larmkab|larmskab|"
+    r"alarm cable|telekab|koax|coax|\butp\b|\bftp\b")
+
+
+def power_cable(text: str) -> bool:
+    """True when `text` names a power cable (el's split subtype, kraftkabel)."""
+    t = (text or "").lower()
+    if _NOT_POWER_CABLE_RE.search(t):
+        return False
+    words = [w.replace("-", "") for w in _COMPOUND_RE.findall(t)]
+    cable_words = [w for w in words if w.endswith(_CABLE_TAILS)
+                   and not w.startswith(_NOT_POWER_STEMS)]
+    if any(w.startswith(_POWER_CABLE_STEMS) for w in cable_words):
+        return True
+    if _POWER_CABLE_RE.search(t):
+        return True
+    if not (cable_words or _ENGLISH_CABLE_RE.search(t)):
+        return False
+    if _KV_RE.search(t):
+        return True
+    return any(float(m.group(1).replace(",", ".")) >= _POWER_CABLE_MIN_AREA_MM2
+               for m in _CONDUCTOR_AREA_RE.finditer(t))
+
+
 def normalize_component_name(name: str) -> str:
     """Normalize a Swedish component name to match our data keys."""
     name_lower = name.lower().strip()

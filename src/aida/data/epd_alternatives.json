@@ -273,8 +273,8 @@
     "uuid": "9601f798-7081-4ad1-83b8-08db196a7980",
     "source_registry": "environdec",
     "subcategory": "armatur",
-    "gwp_ghg_a1a3": 1.509477,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.610523,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "belysning",
@@ -657,8 +657,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 88.1,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 27.684818,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 29.395126,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "belysning",
@@ -1284,8 +1284,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 484.43,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.865679,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.010177,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "dörr",
@@ -1593,8 +1593,8 @@
     "uuid": "e655740a-eb5c-4143-0002-08dcbc656418",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 56.8,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 105.0,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "dörr",
@@ -1607,8 +1607,8 @@
     "uuid": "6f6c1538-b2cd-4fa2-d308-08dcbdcc16ad",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 92.7,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 118.8,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "dörr",
@@ -2155,7 +2155,7 @@
     "reg_no": "EPD-IES-0027136:002",
     "uuid": "947e772a-964b-446c-9ba3-08de2c2881a5",
     "source_registry": "environdec",
-    "subcategory": "",
+    "subcategory": "kraftkabel",
     "gwp_ghg_a1a3": 54.3,
     "gwp_ghg_source": "declared"
   },
@@ -2169,7 +2169,7 @@
     "reg_no": "EPD-IES-0019609:002",
     "uuid": "6898f263-4ca6-4365-ee49-08dd45077af7",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "kraftkabel"
   },
   {
     "category": "el",
@@ -2181,7 +2181,7 @@
     "reg_no": "EPD-IES-0027132:002",
     "uuid": "565eaaae-85bc-418a-1caa-08de2c28c5e3",
     "source_registry": "environdec",
-    "subcategory": "",
+    "subcategory": "kraftkabel",
     "gwp_ghg_a1a3": 14.8,
     "gwp_ghg_source": "declared"
   },
@@ -2274,8 +2274,8 @@
     "uuid": "9037e048-95b8-41a6-5b6a-08dd864ddab1",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 5.16,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 10.28,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "el",
@@ -2446,7 +2446,7 @@
     "reg_no": "EPD-IES-0027564:002",
     "uuid": "7cac0d2c-4156-4a64-930c-08de38a9d9a1",
     "source_registry": "environdec",
-    "subcategory": "",
+    "subcategory": "kraftkabel",
     "gwp_ghg_a1a3": 24.078332,
     "gwp_ghg_source": "declared"
   },
@@ -2460,7 +2460,7 @@
     "reg_no": "EPD-IES-0027563:002",
     "uuid": "40ffb11b-4978-4edd-930b-08de38a9d9a1",
     "source_registry": "environdec",
-    "subcategory": "",
+    "subcategory": "kraftkabel",
     "gwp_ghg_a1a3": 23.162613,
     "gwp_ghg_source": "declared"
   },
@@ -2474,9 +2474,9 @@
     "reg_no": "EPD-IES-0024978:001",
     "uuid": "727d632f-79b2-429d-03fa-08ddbf7bd81a",
     "source_registry": "environdec",
-    "subcategory": "",
-    "gwp_ghg_a1a3": 17.6,
-    "gwp_ghg_source": "declared"
+    "subcategory": "kraftkabel",
+    "gwp_ghg_a1a3": 19.7356,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "el",
@@ -2488,9 +2488,9 @@
     "reg_no": "EPD-IES-0027562:002",
     "uuid": "643eed82-1b82-4216-927a-08de38c26aaf",
     "source_registry": "environdec",
-    "subcategory": "",
-    "gwp_ghg_a1a3": 42.546258,
-    "gwp_ghg_source": "declared"
+    "subcategory": "kraftkabel",
+    "gwp_ghg_a1a3": 46.687657,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "el",
@@ -2673,8 +2673,8 @@
     "gwp_per_functional_unit": 0.89,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 1.857825,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.978559,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "farg",
@@ -2725,8 +2725,8 @@
     "gwp_per_functional_unit": 0.57,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 0.73,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.278,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "farg",
@@ -2810,8 +2810,8 @@
     "gwp_per_functional_unit": 0.89,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 1.857825,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.978559,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "farg",
@@ -2948,8 +2948,8 @@
     "gwp_per_functional_unit": 0.71,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 1.015293,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.58602,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "farg",
@@ -2965,8 +2965,8 @@
     "gwp_per_functional_unit": 1.03,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 1.231848,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.301979,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "farg",
@@ -4729,8 +4729,8 @@
     "gwp_per_functional_unit": 3.2,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 0.115159,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.160206,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fasadskikt",
@@ -4747,8 +4747,8 @@
     "gwp_per_functional_unit": 2.8,
     "functional_unit": "m2",
     "fu_basis": "areal_density",
-    "gwp_ghg_a1a3": 0.093464,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.140219,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fasadskikt",
@@ -5581,8 +5581,8 @@
     "uuid": "138d4b82-cf10-44b6-dd6a-08dcfe6168cc",
     "source_registry": "environdec",
     "subcategory": "diskbänk",
-    "gwp_ghg_a1a3": 2.379648,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.154617,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fast_inredning",
@@ -5769,7 +5769,9 @@
     "reg_no": "EPD-IES-0025501:001",
     "uuid": "ad6532c5-a5b7-4758-1968-08dde18b56bb",
     "source_registry": "environdec",
-    "subcategory": "bänkskiva"
+    "subcategory": "bänkskiva",
+    "gwp_ghg_a1a3": 288.414,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fast_inredning",
@@ -6876,7 +6878,9 @@
     "reg_no": "EPD-IES-0003737:005 (S-P-03737)",
     "uuid": "3510b9af-66af-4070-2858-08d90bca9bab",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 63.239089,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fönster",
@@ -7114,8 +7118,8 @@
     "uuid": "3a62ae35-3717-47e7-45e6-08db71fe4796",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 75.140976,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 79.717085,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fönster",
@@ -7530,7 +7534,9 @@
     "reg_no": "",
     "uuid": "35b3636e-3864-46e8-2859-08d90bca9bab",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 55.443,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fönster",
@@ -7543,7 +7549,9 @@
     "reg_no": "",
     "uuid": "0e92463b-f643-4197-285a-08d90bca9bab",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 51.036,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fönster",
@@ -7757,8 +7765,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 60.4,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 1.128635,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.511855,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "fönster",
@@ -8188,8 +8196,8 @@
     "subcategory": "epoxi",
     "gwp_per_functional_unit": 23.1,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 1.0,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.101,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -8498,8 +8506,8 @@
     "uuid": "f73811ff-7003-4cea-af1c-08db7e36184f",
     "source_registry": "environdec",
     "subcategory": "textil",
-    "gwp_ghg_a1a3": 14.9,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 15.855,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -8513,8 +8521,8 @@
     "uuid": "632dea08-1778-41fe-af1b-08db7e36184f",
     "source_registry": "environdec",
     "subcategory": "textil",
-    "gwp_ghg_a1a3": 17.4,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 18.344,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -9487,8 +9495,8 @@
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 3.26,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.091738,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.160067,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -10341,7 +10349,9 @@
     "reg_no": "EPD-IES-0006740:002 (S-P-06740)",
     "uuid": "efdf656f-bee9-4a6d-7267-08da598ce856",
     "source_registry": "environdec",
-    "subcategory": "laminat"
+    "subcategory": "laminat",
+    "gwp_ghg_a1a3": 4.743297,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -10438,8 +10448,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 111.93,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 4.98,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 5.33814,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -10532,8 +10542,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 39.18,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 1.801945,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.952299,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -10600,8 +10610,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 44.92,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 2.072367,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.227077,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -10617,8 +10627,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 64.39,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 2.974371,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.152936,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -11966,8 +11976,8 @@
     "uuid": "9fc1003d-3b68-4c0d-9bc1-9bc7a37f1d6d",
     "source_registry": "environdec",
     "subcategory": "keramik",
-    "gwp_ghg_a1a3": 6.639999,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 7.235475,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -11981,8 +11991,8 @@
     "uuid": "e5a5ad33-2774-4cde-810b-29dbb44682f6",
     "source_registry": "environdec",
     "subcategory": "keramik",
-    "gwp_ghg_a1a3": 7.709092,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 8.472458,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -12628,7 +12638,9 @@
     "source_registry": "environdec",
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 4.06,
-    "functional_unit": "m2"
+    "functional_unit": "m2",
+    "gwp_ghg_a1a3": 0.1901,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -13472,7 +13484,9 @@
     "reg_no": "EPD-IES-0008175:001 (S-P-08175)",
     "uuid": "62a2c83f-0166-4673-1d52-08dafd1f406d",
     "source_registry": "environdec",
-    "subcategory": "textil"
+    "subcategory": "textil",
+    "gwp_ghg_a1a3": 4.6549,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -13560,7 +13574,9 @@
     "reg_no": "EPD-IES-0008170:003 (S-P-08170)",
     "uuid": "ef396299-1314-4356-1d4d-08dafd1f406d",
     "source_registry": "environdec",
-    "subcategory": "textil"
+    "subcategory": "textil",
+    "gwp_ghg_a1a3": 9.3949,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -13573,7 +13589,9 @@
     "reg_no": "EPD-IES-0008171:003 (S-P-08171)",
     "uuid": "77e476be-bb0a-45ad-1d4e-08dafd1f406d",
     "source_registry": "environdec",
-    "subcategory": "textil"
+    "subcategory": "textil",
+    "gwp_ghg_a1a3": 9.4249,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -13996,7 +14014,9 @@
     "source_registry": "epd_norge",
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 8.37,
-    "functional_unit": "m2"
+    "functional_unit": "m2",
+    "gwp_ghg_a1a3": 0.400137,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -14012,8 +14032,8 @@
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 5.06,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.168301,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.240093,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -14029,8 +14049,8 @@
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 4.26,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.141427,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.200082,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -14097,8 +14117,8 @@
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 4.4,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.139003,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.209584,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -14216,8 +14236,8 @@
     "subcategory": "avjämning",
     "gwp_per_functional_unit": 3.39,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.088901,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.160086,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "golv",
@@ -14414,22 +14434,6 @@
   },
   {
     "category": "hiss",
-    "name": "GRAD Pedestal Top Lift® for decking",
-    "owner": "BURGER & CIE",
-    "gwp_a1a3": 1.18,
-    "unit": "kg",
-    "geo": "GLO",
-    "reg_no": "EPD-IES-0016984:001",
-    "uuid": "900cf68b-fe4a-4644-0cd3-08dce79b75de",
-    "source_registry": "environdec",
-    "subcategory": "",
-    "gwp_per_functional_unit": 3540.0,
-    "functional_unit": "st",
-    "gwp_ghg_a1a3": 1.187661,
-    "gwp_ghg_source": "declared"
-  },
-  {
-    "category": "hiss",
     "name": "KONE MONOSPACE® 4 DX Elevator",
     "owner": "KONE Corporation",
     "gwp_a1a3": 3.46,
@@ -14601,8 +14605,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 9592.4,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 3.002844,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.201729,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "hiss",
@@ -16732,7 +16736,9 @@
     "reg_no": "EPD-IES-0010546:005 (S-P-10546)",
     "uuid": "a93edd31-b64a-4697-ca66-08dba4346211",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 1.079215,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -16867,8 +16873,8 @@
     "uuid": "ff892df3-de6f-45e9-498b-08ddacb2488a",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 9.907724,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 11.100665,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -16969,8 +16975,8 @@
     "uuid": "55b81873-47df-4444-9b5d-08dbdfa8f0c9",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 3.93,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 4.7485,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18402,8 +18408,8 @@
     "uuid": "b3c617c5-f67c-4470-644f-08db4c6777db",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 3.41,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.680731,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18416,8 +18422,8 @@
     "uuid": "2a07cd93-2625-4213-45b5-08db71fe4796",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 7.46,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 8.0516,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18430,8 +18436,8 @@
     "uuid": "69dbca4c-1b73-48f1-870d-08db12ef4389",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.8,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.020599,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18444,8 +18450,8 @@
     "uuid": "90bdae20-4d28-4cdc-45b6-08db71fe4796",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.61,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.820559,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18458,8 +18464,8 @@
     "uuid": "70a743dc-0450-4917-45b8-08db71fe4796",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 5.15,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 5.52217,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18472,8 +18478,8 @@
     "uuid": "81d593ca-0986-46ee-af30-08db7e36184f",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 6.24,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 6.68263,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -18488,8 +18494,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 6.06,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.865679,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.010177,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "isolering",
@@ -19189,8 +19195,8 @@
     "uuid": "a5529b29-4e76-4ee1-a8e3-08db18967c74",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 1.025719,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.391549,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "kylanläggning",
@@ -20347,8 +20353,8 @@
     "uuid": "f73811ff-7003-4cea-af1c-08db7e36184f",
     "source_registry": "environdec",
     "subcategory": "matta",
-    "gwp_ghg_a1a3": 14.9,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 15.855,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "los_inredning",
@@ -20362,8 +20368,8 @@
     "uuid": "632dea08-1778-41fe-af1b-08db7e36184f",
     "source_registry": "environdec",
     "subcategory": "matta",
-    "gwp_ghg_a1a3": 17.4,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 18.344,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "los_inredning",
@@ -22847,8 +22853,8 @@
     "uuid": "c33a2e9d-a4c4-4894-ca78-08dba4346211",
     "source_registry": "environdec",
     "subcategory": "bord",
-    "gwp_ghg_a1a3": 70.9,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 79.9906,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "los_inredning",
@@ -25489,8 +25495,8 @@
     "uuid": "c89a2c83-2a58-45c6-f147-08dc1774f3d4",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.23,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.49197,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25503,8 +25509,8 @@
     "uuid": "a60cbdd9-a69b-4f86-f145-08dc1774f3d4",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.24,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.49197,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25517,8 +25523,8 @@
     "uuid": "a43c9b87-1b5e-4b3e-45af-08dc6fc9d4ca",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.19,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.49197,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25545,8 +25551,8 @@
     "uuid": "3be4eda5-d142-405f-45b0-08dc6fc9d4ca",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.297228,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.512004,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25573,8 +25579,8 @@
     "uuid": "e161b79a-10a4-4b6b-45b1-08dc6fc9d4ca",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.297874,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.512009,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25685,8 +25691,8 @@
     "uuid": "4fd28b1a-bd6d-4bc4-ac7c-08dcdbe57a4f",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 2.69,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.98137,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25699,8 +25705,8 @@
     "uuid": "3b17536f-5236-46c6-a6c7-08dd08a345a9",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 4.82,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 5.2047,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "radiator",
@@ -25729,8 +25735,8 @@
     "subcategory": "badkar",
     "gwp_per_functional_unit": 47.7,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 2.743369,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.184637,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -25777,8 +25783,8 @@
     "subcategory": "badkar",
     "gwp_per_functional_unit": 73.8,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 4.702389,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 5.041883,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -25809,8 +25815,8 @@
     "subcategory": "badkar",
     "gwp_per_functional_unit": 65.6,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 4.195967,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 4.480316,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -25954,8 +25960,8 @@
     "subcategory": "blandare",
     "gwp_per_functional_unit": 31.2,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 1.609945,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.082238,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -26577,8 +26583,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 28.2,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 1.6,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.88102,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27077,8 +27083,8 @@
     "subcategory": "badkar",
     "gwp_per_functional_unit": 56.0,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 3.400321,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.740295,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27189,8 +27195,8 @@
     "subcategory": "blandare",
     "gwp_per_functional_unit": 97.8,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 6.04,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 6.5338,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27339,8 +27345,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 28.2,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 1.6,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.88102,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27355,8 +27361,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 29.7,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 1.69,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.98124,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27597,8 +27603,8 @@
     "subcategory": "blandare",
     "gwp_per_functional_unit": 96.2,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 5.91,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 6.4239,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27716,8 +27722,8 @@
     "uuid": "c9c5f547-adeb-49f1-e8cc-08dddbe4bdee",
     "source_registry": "environdec",
     "subcategory": "toalett",
-    "gwp_ghg_a1a3": 19.2,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 21.1408,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27763,8 +27769,8 @@
     "uuid": "c2a95478-b972-47d2-e8d5-08dc95894b34",
     "source_registry": "environdec",
     "subcategory": "blandare",
-    "gwp_ghg_a1a3": 9.112776,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 10.375037,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -27791,8 +27797,8 @@
     "uuid": "00cd326e-d57b-479a-e8cb-08dddbe4bdee",
     "source_registry": "environdec",
     "subcategory": "handfat",
-    "gwp_ghg_a1a3": 7.97,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 9.6667,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "sanitet",
@@ -28745,8 +28751,8 @@
     "uuid": "b05ccc0f-7554-4a82-1a37-08da8f02eee0",
     "source_registry": "environdec",
     "subcategory": "konstruktionsstål",
-    "gwp_ghg_a1a3": 2.49,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.6514,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "stomme",
@@ -28759,7 +28765,9 @@
     "reg_no": "EPD-IES-0005867:002 (S-P-05867)",
     "uuid": "b34f0d83-5442-4c0f-721c-08da598ce856",
     "source_registry": "environdec",
-    "subcategory": "konstruktionsskiva"
+    "subcategory": "konstruktionsskiva",
+    "gwp_ghg_a1a3": 779.83,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "stomme",
@@ -29071,7 +29079,9 @@
     "uuid": "15f102d7-3a5e-416a-9915-a48300efcda2",
     "source_registry": "epd_norge",
     "subcategory": "betong",
-    "gwp_a1a3_summed": true
+    "gwp_a1a3_summed": true,
+    "gwp_ghg_a1a3": 0.090782,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "stomme",
@@ -29101,7 +29111,9 @@
     "uuid": "d9e297ff-d2b3-47af-9a11-ca5fbfc190e0",
     "source_registry": "epd_norge",
     "subcategory": "betong",
-    "gwp_a1a3_summed": true
+    "gwp_a1a3_summed": true,
+    "gwp_ghg_a1a3": 0.082383,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "stomme",
@@ -29131,7 +29143,9 @@
     "uuid": "797e3149-c72f-437a-b87c-68e3ec80c5a5",
     "source_registry": "epd_norge",
     "subcategory": "betong",
-    "gwp_a1a3_summed": true
+    "gwp_a1a3_summed": true,
+    "gwp_ghg_a1a3": 0.106464,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "stomme",
@@ -29420,8 +29434,8 @@
     "uuid": "fc03f77d-0d59-4bee-af45-08db7e36184f",
     "source_registry": "environdec",
     "subcategory": "limträ",
-    "gwp_ghg_a1a3": 76.3,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 121.9275,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "stomme",
@@ -31392,8 +31406,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 312.8,
     "functional_unit": "st",
-    "gwp_ghg_a1a3": 3.52,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.91176,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "storköksutrustning",
@@ -31657,7 +31671,9 @@
     "reg_no": "EPD-IES-0011092:001 (S-P-11092)",
     "uuid": "d4c59de8-e01c-4491-be47-08dbca6d93f2",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 7.090893,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "tak",
@@ -31773,8 +31789,8 @@
     "uuid": "bb630e6d-c6d0-438a-00af-08dc9b293e28",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 3.252773,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.712265,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "tak",
@@ -32836,7 +32852,9 @@
     "reg_no": "EPD-IES-0008342:001",
     "uuid": "1311161c-4875-4b5c-0aa6-08dd2125e1a9",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 0.480497,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "tätskikt",
@@ -32849,7 +32867,9 @@
     "reg_no": "EPD-IES-0008339:001",
     "uuid": "3e72a4b5-1861-4cd8-0aa5-08dd2125e1a9",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 0.220209,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "tätskikt",
@@ -37123,8 +37143,8 @@
     "uuid": "b2f64300-5de6-42a9-459f-08dc6fc9d4ca",
     "source_registry": "environdec",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 1.141104,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.182581,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37814,8 +37834,8 @@
     "uuid": "a4cb6cd0-cb1d-421a-9ff3-dbe8975a8737",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 1.092713,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.411239,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37829,8 +37849,8 @@
     "uuid": "de375c00-c9fd-4c43-b11d-1e5b32cbd07d",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 1.393044,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.711574,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37844,8 +37864,8 @@
     "uuid": "ff5aff28-7eff-40ff-a752-372376b45e0d",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.402157,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.722029,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37859,8 +37879,8 @@
     "uuid": "7410402c-6c35-4c80-a244-0fc496f5d8ad",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 1.912954,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.232092,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37934,8 +37954,8 @@
     "uuid": "e3c12c71-ca75-41f8-8267-274d4402cb23",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.050807,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.371623,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37949,8 +37969,8 @@
     "uuid": "a48a5b65-00e2-4886-9c10-c725e03f6fa3",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.411077,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.731935,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37964,8 +37984,8 @@
     "uuid": "91fba64f-a441-4d8d-9b2f-96895eb377c0",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.514695,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.834333,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37979,8 +37999,8 @@
     "uuid": "19492332-542a-48c5-8f34-c0919a0ad767",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 3.084913,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.405361,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -37994,8 +38014,8 @@
     "uuid": "211b1c90-51cf-47f8-9211-5131d7f0368d",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.054192,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.373449,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38009,8 +38029,8 @@
     "uuid": "007af6c9-b303-4415-897d-36c712dae029",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.514695,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.834333,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38024,8 +38044,8 @@
     "uuid": "8291289c-069b-4b0f-b83d-5ec811d738b8",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 3.876063,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 4.196788,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38039,8 +38059,8 @@
     "uuid": "61d0db87-6067-4226-a731-17cac3331877",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.744552,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.064747,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38054,8 +38074,8 @@
     "uuid": "2865b522-53c1-4160-b66c-e0dd5ed95b2e",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 4.278326,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 4.597436,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38084,8 +38104,8 @@
     "uuid": "c02a266c-5b3d-4ffb-af92-6ba893e94b5e",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 1.831841,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.151481,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38099,8 +38119,8 @@
     "uuid": "eb5aecab-970a-4bf0-adbd-2a281af66f3b",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.391498,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.711903,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38114,8 +38134,8 @@
     "uuid": "7909afec-d15e-42b3-8074-36690ae577bf",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.211855,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.531745,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38129,8 +38149,8 @@
     "uuid": "25dc27c8-db12-452f-9a8f-fdbd000f5f6a",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 5.091686,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 5.414122,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38144,8 +38164,8 @@
     "uuid": "aaf2169a-a85e-4b7e-a55b-064ca16a7644",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 3.341723,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.662723,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38159,8 +38179,8 @@
     "uuid": "58176c4d-18fc-4841-bf55-e8f82ebe7e3e",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 4.121133,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 4.443346,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38174,8 +38194,8 @@
     "uuid": "3be0bc3e-eb18-42e7-b26a-c3fc4222bd6b",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.111086,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 2.43174,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -38189,8 +38209,8 @@
     "uuid": "9dbf8ba9-ad77-4b8a-afd8-fe9e71f58ed9",
     "source_registry": "epd_norge",
     "subcategory": "akustikplatta",
-    "gwp_ghg_a1a3": 2.730946,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.052235,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -40543,7 +40563,9 @@
     "reg_no": "EPD-IES-0013194:006 (S-P-13194)",
     "uuid": "0596a4dc-d047-4702-c222-08dc52d66c39",
     "source_registry": "environdec",
-    "subcategory": "väggabsorbent"
+    "subcategory": "väggabsorbent",
+    "gwp_ghg_a1a3": 5.006272,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "undertak",
@@ -42625,8 +42647,8 @@
     "uuid": "1c3e0bbb-b5f0-4071-8d7d-11b4dfd9adcb",
     "source_registry": "epd_norge",
     "subcategory": "",
-    "gwp_ghg_a1a3": 29.473995,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 31.260388,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "ventilation",
@@ -42639,7 +42661,9 @@
     "reg_no": "EPD-IES-0012162:003 (S-P-12162)",
     "uuid": "136d6ae3-e711-4171-8792-08dc0c7232d4",
     "source_registry": "environdec",
-    "subcategory": ""
+    "subcategory": "",
+    "gwp_ghg_a1a3": 3.495076,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "vitvaror",
@@ -42653,8 +42677,8 @@
     "uuid": "e1438c02-9f54-4cda-86f8-08db1f814439",
     "source_registry": "environdec",
     "subcategory": "tvättmaskin",
-    "gwp_ghg_a1a3": 1.608212,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.950964,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "vitvaror",
@@ -42923,8 +42947,8 @@
     "uuid": "32f839f2-2e27-42e0-a8a3-17ed75ee47a6",
     "source_registry": "environdec",
     "subcategory": "",
-    "gwp_ghg_a1a3": 3.13,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 3.30113,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "vvs",
@@ -43917,8 +43941,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 457.2,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.73,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.278,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "yttervägg",
@@ -44113,8 +44137,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 564.48,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 1.015293,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 1.58602,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "yttervägg",
@@ -45489,8 +45513,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 228.55,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.592545,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.630407,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "yttervägg",
@@ -45535,8 +45559,8 @@
     "subcategory": "",
     "gwp_per_functional_unit": 110.88,
     "functional_unit": "m2",
-    "gwp_ghg_a1a3": 0.250615,
-    "gwp_ghg_source": "declared"
+    "gwp_ghg_a1a3": 0.310249,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "yttervägg",
@@ -45713,7 +45737,9 @@
     "source_registry": "environdec",
     "subcategory": "",
     "gwp_per_functional_unit": 3504.96,
-    "functional_unit": "m2"
+    "functional_unit": "m2",
+    "gwp_ghg_a1a3": 9.747893,
+    "gwp_ghg_source": "fossil+luluc"
   },
   {
     "category": "yttervägg",

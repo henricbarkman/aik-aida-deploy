@@ -1274,7 +1274,7 @@ def _facade_kind_rows(rows: list[dict], proj_comp, category: str) -> tuple[list[
 
 # Split subtypes named in a reason, in Swedish.
 _SPLIT_LABELS = {"avjämning": "avjämningsmassa", "glasparti": "glaspartier",
-                 "aggregat": "ventilationsaggregat"}
+                 "aggregat": "ventilationsaggregat", "kraftkabel": "kraftkablar"}
 
 
 def _split_unit_reason(rows: list[dict], proj_comp, category: str) -> tuple[list[dict], str]:

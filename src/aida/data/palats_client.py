@@ -422,6 +422,12 @@ def _normalize_to_aida_subcategory(category: str, text: str) -> str:
         # under" is a parquet floor (found in review, del 3).
         from aida.data.climate_data import levelling_compound
         return "avjämning" if levelling_compound(text) else ""
+    if category == "el":
+        # A power cable is el's split subtype (DECISIONS.md 27). The catalog
+        # build reaches this through _epd_subcategory's fallback, so EPD names
+        # and component names are read by one function.
+        from aida.data.climate_data import power_cable
+        return "kraftkabel" if power_cable(text) else ""
     if category == "fast_inredning":
         # Built-in storage before the keyword table, HENRIC-3394: "Platsbyggd
         # garderob med skjutluckor" is a wardrobe, not the kitchen front its

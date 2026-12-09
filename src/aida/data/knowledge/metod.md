@@ -83,7 +83,7 @@ Raderna går att ta bort, och ändrar du mängden på byggdelen följer lagren i
 
 ### Katalogen
 
-Alternativen kommer ur en katalog med 3 005 miljödeklarationer i 26 kategorier. De flesta kommer från det internationella EPD-systemet Environdec och ungefär var sjätte från norska EPD-Norge. Katalogen är sammanställd i förväg. Produktnamnen i Environdec är oftast på engelska, och en sökning på svenska byggdelsnamn missar det mesta. Några deklarationer i EPD-Norge redovisar A1, A2 och A3 var för sig utan någon summa för A1-A3. Då är A1-A3 summan av de tre, och raden märks med att värdet är summerat. Några deklarationer som inte finns i registren har lästs för hand ur tillverkarens egen EPD (till exempel Kiiltos avjämningsmassor i EPD Hub, eller köksluckor och gardintyger i EPD Danmark), med källan i raden.
+Alternativen kommer ur en katalog med 3 009 miljödeklarationer i 26 kategorier. De flesta kommer från det internationella EPD-systemet Environdec och ungefär var sjätte från norska EPD-Norge. Katalogen är sammanställd i förväg. Produktnamnen i Environdec är oftast på engelska, och en sökning på svenska byggdelsnamn missar det mesta. Några deklarationer i EPD-Norge redovisar A1, A2 och A3 var för sig utan någon summa för A1-A3. Då är A1-A3 summan av de tre, och raden märks med att värdet är summerat. Några deklarationer som inte finns i registren har lästs för hand ur tillverkarens egen EPD (till exempel Kiiltos avjämningsmassor i EPD Hub, eller köksluckor och gardintyger i EPD Danmark), med källan i raden.
 
 ### Hur alternativen väljs
 

@@ -18,6 +18,20 @@ from pathlib import Path
 DB_PATH = Path(__file__).parent / "climate_cache.db"
 _VERCEL = bool(os.environ.get("VERCEL"))
 
+# Moves the default cache file, for test runs. DB_PATH is tracked in git and is
+# the pre-populated Boverket sync every deploy ships, and the app writes to it
+# (a baseline stores the prices it searched). A suite that drove the real CLI
+# (tests/test_edd_aida.py in the parent repo) rewrote two of its prices on
+# 2026-12-05 and 12-06; a patch of DB_PATH cannot reach a CLI child process, an
+# environment variable can. Unset in production. An explicit db_path still wins.
+CACHE_PATH_ENV = "AIDA_CLIMATE_CACHE_DB"
+
+
+def default_db_path() -> Path:
+    """The cache file a ClimateCache() without a path opens."""
+    override = os.environ.get(CACHE_PATH_ENV, "").strip()
+    return Path(override) if override else DB_PATH
+
 
 def _resolve_writable_path(source: Path) -> Path:
     """On Vercel, copy bundled DB to /tmp for write access."""
@@ -51,7 +65,7 @@ class CacheEntry:
 
 class ClimateCache:
     def __init__(self, db_path: Path | str | None = None):
-        source_path = Path(db_path) if db_path else DB_PATH
+        source_path = Path(db_path) if db_path else default_db_path()
         self.db_path = _resolve_writable_path(source_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._conn: sqlite3.Connection | None = None

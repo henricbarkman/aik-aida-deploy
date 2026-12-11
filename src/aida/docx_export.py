@@ -17,10 +17,12 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-BRAND_BLUE = RGBColor(0x4A, 0x90, 0xD9)
-GRAY_66 = RGBColor(0x66, 0x66, 0x66)
-GRAY_99 = RGBColor(0x99, 0x99, 0x99)
-HEADER_BG = "4A90D9"
+# Karlstads kommun, Grafisk handbok 2026 (skärmpaletten s. 46): the red that
+# buttons and table heads use, and #444444 for quiet text. The old blue is not
+# in the municipal palette, and #999 on white (2.8:1) did not pass AA.
+BRAND_RED = RGBColor(0xB5, 0x20, 0x1F)
+TEXT_GRAY = RGBColor(0x44, 0x44, 0x44)
+HEADER_BG = "B5201F"
 
 
 def _add_rich_runs(paragraph, text):
@@ -35,7 +37,7 @@ def _add_rich_runs(paragraph, text):
 
 
 def _style_header_cell(cell):
-    """Apply white-on-blue header styling to a table cell."""
+    """Apply white-on-red header styling to a table cell (6.6:1)."""
     tc_pr = cell._element.find(qn('w:tcPr'))
     if tc_pr is None:
         tc_pr = cell._element.makeelement(qn('w:tcPr'), {})
@@ -63,17 +65,17 @@ def markdown_to_docx(markdown: str) -> bytes:
     style.font.size = Pt(11)
     style.paragraph_format.space_after = Pt(6)
     for level in range(1, 4):
-        doc.styles[f'Heading {level}'].font.color.rgb = RGBColor(0x2C, 0x3E, 0x50)
+        doc.styles[f'Heading {level}'].font.color.rgb = RGBColor(0x00, 0x00, 0x00)
 
     header_p = doc.add_paragraph()
     header_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     run = header_p.add_run('Aida')
     run.bold = True
     run.font.size = Pt(10)
-    run.font.color.rgb = BRAND_BLUE
+    run.font.color.rgb = BRAND_RED
     run = header_p.add_run('  |  Klimatberäkning av ombyggnad')
     run.font.size = Pt(10)
-    run.font.color.rgb = GRAY_66
+    run.font.color.rgb = TEXT_GRAY
 
     def rich(text, style_name=None):
         p = doc.add_paragraph(style=style_name)
@@ -155,7 +157,7 @@ def markdown_to_docx(markdown: str) -> bytes:
     footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = footer_p.add_run('Genererad av Aida | AI-stödd klimatanalys för ombyggnadsprojekt')
     run.font.size = Pt(8)
-    run.font.color.rgb = GRAY_99
+    run.font.color.rgb = TEXT_GRAY
 
     buf = io.BytesIO()
     doc.save(buf)

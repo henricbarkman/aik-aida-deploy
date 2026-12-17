@@ -2310,7 +2310,8 @@ _FALLBACK_REUSE_REASONING = (
 # words that name a place: a plain "Blandare" or "Kran" names none and passes.
 # A set, so "Badkars-/duschblandare" fits a shower as well as a bath.
 _MIXER_PLACES = {
-    "kök": ("köksblandare", "diskbänksblandare", "köksarmatur", "diskbänksarmatur"),
+    # "Diskbänk med blandare" is a kitchen sink with its mixer (stage, 2026-12-17).
+    "kök": ("köksblandare", "diskbänk", "köksarmatur"),
     "badkar": ("badkarsblandare", "badkarsarmatur", "badkars-"),
     "dusch": ("duschblandare", "duscharmatur", "duschset", "takdusch"),
     "tvättställ": ("tvättställsblandare", "tvättställsarmatur", "handfatsblandare",

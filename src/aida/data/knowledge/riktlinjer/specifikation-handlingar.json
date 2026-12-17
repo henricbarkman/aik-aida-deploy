@@ -28,10 +28,9 @@
    "text": "• Dokumentet är styrande för relationshandlingar vid alla typer av entreprenader. Mer information finns på karlstad.se\n• Varje uppdrag är unikt och dokumentet ska kompletteras med specifika uppgifter innan anbudsförfrågan/beställning.\n• Viktigt att dokumenten benämns enligt leveransspecifikationen.\n• Levererade dokument placeras i mappstruktur enligt leveransspecifikationen.\n• Använd samma program och version som krävs för relation från start vid framtagande och revidering av modellfiler, annars krävs konvertering som kan medföra mycket merarbete.\n• Börja samla in relationshandlingar för drift, underhåll och produktinformation redan då inköpen görs – det spar tid inför slutbesiktningen.\n• Krav vad gäller märkning av system och komponenter beskrivs i ”Riktlinje märkning och numrering”."
   },
   {
-   "id": "specifikation-handlingar/att-tanka-pa/relation",
+   "id": "specifikation-handlingar/befintliga-handlingar-relation",
    "path": [
-    "ATT TÄNKA PÅ",
-    "RELATION"
+    "BEFINTLIGA HANDLINGAR – RELATION"
    ],
    "text": "När ett uppdrag startas tillhandahålls befintliga handlingar (ett startpaket lämnas ut). När arbetet är slutfört ska relationshandlingar lämnas. Relationshandlingarna ska, i alla uppdrag om inget annat anges, tas fram enligt ”Riktlinje BIM, CAD och dokumentation”. I riktlinjen framgår även vilka dataformat som gäller för relationshandlingar.\nSå snart slutleverans av relationshandlingar skett ska entreprenören vidta åtgärder som säkerställer att eventuella senare revisioner av relationshandlingar levereras till fastighetsavdelningen. Leverans av nya revisioner och nya dokument ska ske via mejl till adressen: fastighetsdokumentation@karlstad.se.\nEntreprenörens projektplats ska stängas för uppdateringar. Kommunen har inte möjlighet att bevaka externa projektportaler efter överenskommen slutleverans."
   },
@@ -159,21 +158,19 @@
    "text": "****) Ritning åskskydd ska innehålla information om: takledarsystem, särskilda nedledarsystem, jordelektrodssystem, skyddsavstånd som ska upprätthållas, förteckning över byggnadsdelar och installationsdelar som nyttjas som nedledare.\n*****) Parameterlista ska innehålla uppgifter på inställda värden för: effektbrytare, tidrelä/astrour, motorskydd, frekvensomformare mm.\nExempel Förklaring 1141A-E631-P01 Stadshuset modellfil hus A, belysning, plan 1 B-E61-P034 Ritning hus B, kanalisation, plan 3, del 4 C-E643-P Ritning hus C, brandlarm, alla plan\nProvningsprotokoll och mätprotokoll som ska överlämnas:\nSamtliga protokoll ska vara daterade och signerade ☐ Utförd egenkontroll. ☐ Kontroll före drifttagning. ☐ Isolationsmätningar. Isolationsmätning av samtliga huvudledningar och gruppledningar i elkraftsystem och matarledningar i telesystem. Isolationsresistansen ska även mätas mellan neutralledare och skyddsjord. ☐ Kontroll av samtliga skyddsjordningar. ☐ Kontroll av fasföljd och faslikhet. ☐ Utförda funktionsprov. ☐ Kontroll av utlösningsvillkor på utgående kablar i anläggningen. ☐ Utlösningsprov av effektbrytare med aktuella parametrar. Utlösningsprov av effektbrytarnas elektroniska L-, S-, I-skydd, varje funktion ska funktionsprovas med provapparat.\n☐ Funktionsprov av jordfelsbrytare (med externt provdon). ☐ Uppmätning av jordtag. ☐ Uppmätning av fastighetsnät. ☐ Termografering av anslutningar i ställverk, elcentraler, apparatskåp, transformatorer mm. (utförs 2 veckor efter driftsatt anläggning samt ytterligare en gång ca 1 månad före garantitidens utgång, diplomerad eller certifierad person utför mätningen.) Anm: Kalibreringsintyg för mätinstrument som använts vid mätningar, ska uppvisas vid behov."
   },
   {
-   "id": "specifikation-handlingar/leveransspecifikation/e-el/batterilagring/del-1",
+   "id": "specifikation-handlingar/leveransspecifikation/ep-elproduktionsanlaggning-solceller-och-batterilagring/del-1",
    "path": [
     "LEVERANSSPECIFIKATION",
-    "E – EL",
-    "BATTERILAGRING"
+    "EP – ELPRODUKTIONSANLÄGGNING, SOLCELLER OCH BATTERILAGRING"
    ],
    "part": 1,
    "text": "X Informationsmängd Format Struktur/mall Filnamn Leveransmapp\n☐ Inte aktuellt ☐ Ritningsförteckning Docx. Enl. SS 32222 b-Ritningsförteckning 2B Förteckning\\ Xlsx Ep-Elproduktion\n☐ Komponentförteckning Docx. A4 b-Apparatförteckning 2B Förteckning\\ Xlsx Ep-Elproduktion\n☐ Gruppförteckning** Docx. A4 b-Gruppförteckning 2B Förteckning\\ Xlsx Ep-Elproduktion\n☐ Skyltlista Docx. A4 b-Skyltlista 2B Förteckning\\ Xlsx Ep-Elproduktion\n☐ Egenkontroll Pdf/A-1 A4 Egenkontroll-typ- 2C Kvalitet\\ ååmmdd Ep-Elproduktion\n☐ Funktionsbeskrivning* Docx A4 b-Funktionsbeskrivning 2D Beskrivning\\ Xlsx Ep-Elproduktion\n☐ Föranmälan Pdf A4 b-Föranmälan-ååmmdd 2D Beskrivning\\ Ep-Elproduktion\n☐ Färdiganmälan Pdf A4 b-Färdiganmälan- 2D Beskrivning\\ ååmmdd Ep-Elproduktion\n☐ Anläggningsbeskrivning Docx A4 b- 2D Beskrivning\\ Xlsx Anläggningsbeskrivning Ep-Elproduktion\n☐ Ritning kanalisation Pdf/A-1 A3 b-Ep61-Pnn 2E Ritning\\ Ep-Elproduktion\n☐ Schema solcellsanläggning Pdf/A-1 A3 b-Ep632-C-id-typ 2E Ritning\\ Ep-Elproduktion\n☐ Strängritning Pdf/A-1 A3 b-Ep632-Pnn-sträng 2E Ritning\\ Ep-Elproduktion\n☐ Ritning kraft Pdf/A-1 A3 b-Ep632-Pnn 2E Ritning\\ Ep-Elproduktion\n☐ Ritning spänningsutjämning Pdf/A-1 A3 b-Ep66-Pnn 2E Ritning\\ Ep-Elproduktion\n☐ Insatsplan Pdf/A-1 A3 b-Ep60-Insatsplan 2E Ritning\\ Alla plan i en Ep-Elproduktion Pdf/A-1\nX Informationsmängd Format Struktur/mall Filnamn Leveransmapp\n☐ Insatskort Pdf/A-1 A3 b-Ep60-Insatskort 2E Ritning\\ Alla plan i en Ep-Elproduktion Pdf/A-1\n☐ Program och backup för Exe b-id-Program-typ 2G Komplement\\ levererade produkter Ep-Elproduktion\n☐ Modell schema Dwg Ritningslayouter: nnnnb-Ep632-C-id-typ 2H Modell\\Ep − scheman A3\n☐ Modell för insatsplan Dwg Layouter: nnnnb-Ep60-P- 2H Modell\\Ep − insatsplan A3 Insatsplan\n☐ Modell för insatskort Dwg Layouter: nnnnb-Ep60-P-Insatskort 2H Modell\\Ep − insatskort A3\n☐ Teknisk beräkning Docx. A4 b-Typ-ååmmdd 2J Mätning och Xlsx beräkning\\ Ep-Elproduktion\n☐ Taklastberäkning Docx. A4 b-Taklastberäkning- 2J Mätning och Xlsx Pdf ååmmdd beräkning\\ Ep-Elproduktion\n☐ Vindlastberäkning Docx. A4 b-Vindlastberäkning- 2J Mätning och Xlsx Pdf ååmmdd beräkning\\ Ep-Elproduktion\n☐ Ledningsberäkning Docx. A4 b-Ledningsberäkn- 2J Mätning och Xlsx Pdf ååmmdd beräkning\\ Ep-Elproduktion\n☐ Provningsprotokoll och Pdf/A-1 A4 b-Provningsprotokoll-typ- 2K Besiktning\\ mätprotokoll Se omfattning i ååmmdd Ep-Elproduktion tabell EL"
   },
   {
-   "id": "specifikation-handlingar/leveransspecifikation/e-el/batterilagring/del-2",
+   "id": "specifikation-handlingar/leveransspecifikation/ep-elproduktionsanlaggning-solceller-och-batterilagring/del-2",
    "path": [
     "LEVERANSSPECIFIKATION",
-    "E – EL",
-    "BATTERILAGRING"
+    "EP – ELPRODUKTIONSANLÄGGNING, SOLCELLER OCH BATTERILAGRING"
    ],
    "part": 2,
    "text": "☐ Drift- och skötselinstruktion Pdf, A4 b-id-Fabrikat-Typ- 2L Drift och underhåll\\ Docx Skötselinstruktion Ep-Elproduktion\n☐ Produktblad Pdf Standarddokument b-id-Fabrikat-Typ 4E Produktinformation\\ från fabrikant eller Ep-Elproduktion leverantör\n*) I förkommande fall för att förtydliga och beskriva funktion.\n**) Gruppförteckning ska innehålla uppgifter om: säkringsstorlek, anslutet objekt, ledningsarea, jordfelsbrytares skyddsområde, jordfelsbrytares sektionering."

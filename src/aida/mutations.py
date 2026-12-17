@@ -23,6 +23,7 @@ change.
 
 from __future__ import annotations
 
+import logging
 import math
 
 from aida import followup as followup_mod
@@ -937,6 +938,17 @@ def build_state_updates(
 ) -> dict:
     updates: dict = {}
     if "project" in touched:
+        # The guideline plan follows the components (DECISIONS 30): a
+        # component added, renamed or removed in chat changes which of
+        # Karlstad's requirements apply. Deterministic, so cheap to redo. A
+        # copy, so the caller's project is not changed behind its back and the
+        # chat door and the cell door leave the same state.
+        if isinstance(project, dict) and project.get("components") is not None:
+            from aida import riktlinjekrav
+            try:
+                project = {**project, "riktlinjer": riktlinjekrav.planering(project)}
+            except Exception:  # noqa: BLE001
+                logging.getLogger(__name__).exception("Guideline plan failed")
         updates["project"] = project
     if "baseline" in touched:
         updates["baseline"] = baseline

@@ -18,6 +18,7 @@ import anthropic
 
 logger = logging.getLogger(__name__)
 
+from aida import riktlinjekrav
 from aida.agents.aggregate import _number, article_price
 from aida.api_client import (
     DEFAULT_MODEL,
@@ -3163,6 +3164,15 @@ def find_alternatives(
         if category_rows and not no_alt_reason:
             category_rows, no_alt_reason = _aggregat_size_rows(
                 category_rows, proj_comp, comp_key)
+        # Karlstad's byggriktlinjer (DECISIONS 30): a row whose own data
+        # breaks a requirement that applies to this component is left out
+        # before the cap and the ranking see it, and listed on the component.
+        lage = riktlinjekrav.lage_for(proj_comp, project, kategori=comp_key)
+        bortvalda: list[dict] = []
+        if category_rows:
+            category_rows, bortvalda = riktlinjekrav.sortera_katalograder(category_rows, lage)
+            if not category_rows and not no_alt_reason:
+                no_alt_reason = _guideline_pool_reason(bortvalda)
         epds_for_category = _select_epd_candidates(
             category_rows, proj_comp.unit, comp_key,
         ) if category_rows else []
@@ -3200,6 +3210,11 @@ def find_alternatives(
                 proj_comp.name, proj_comp.quantity, proj_comp.unit,
                 palats_listings, comp_key,
             )
+        palats_candidates, palats_bort, _ = riktlinjekrav.sortera_annonser(
+            palats_candidates, lage)
+        # Reuse first: a handful of listings must not be cut off the named
+        # list by dozens of catalog rows.
+        bortvalda[:0] = palats_bort
 
         refused: list[str] = []
         asked: list[str] | None = (
@@ -3212,6 +3227,7 @@ def find_alternatives(
             category=comp_key,
             refused=refused,
             asked=asked,
+            lage=lage,
         )
         if asked:
             # Nothing chosen and nothing to rank: the component waits for the
@@ -3271,6 +3287,22 @@ def find_alternatives(
                     ),
                     alternative_type="info",
                 ))
+            elif has_palats and palats_bort:
+                # There were listings; the guidelines left them out. Saying
+                # "nothing matching" would be false (review 2026-12-17).
+                alternatives.append(Alternative(
+                    name="Palats-annonser utelämnade enligt riktlinjerna",
+                    co2e_kg=0,
+                    cost_sek=0,
+                    source="[Palats] palats.app",
+                    reasoning=(
+                        f"{len(palats_bort)} annons{'er' if len(palats_bort) != 1 else ''} i Palats "
+                        "matchade komponenten men bryter mot Karlstads byggriktlinjer enligt "
+                        "sina egna uppgifter och visas inte. Vilka och varför står under "
+                        "Karlstads byggriktlinjer för komponenten."
+                    ),
+                    alternative_type="info",
+                ))
             elif has_palats:
                 alternatives.append(Alternative(
                     name="Inget tillgängligt i Palats",
@@ -3310,6 +3342,12 @@ def find_alternatives(
         # so it counts for neither "nothing found" above nor the ranking.
         preserve = _preserve_alternative(proj_comp, bl_comp, comp_key, eff_baseline_co2e)
         if preserve is not None:
+            # Keeping what is there is never left out for a guideline: the
+            # requirements are about what is bought. It is marked, though
+            # (painted walls in a shower room, Daniel 2026-12-17).
+            preserve.riktlinjer = [
+                dict(u, utfall=riktlinjekrav.OKLART) if u["utfall"] == riktlinjekrav.BRYTER else u
+                for u in riktlinjekrav.bedom_rad(riktlinjekrav.rad_fran_alternativ(preserve), lage)]
             alternatives.insert(0, preserve)
 
         return ComponentAlternatives(
@@ -3318,6 +3356,7 @@ def find_alternatives(
             baseline_co2e_kg=eff_baseline_co2e,
             baseline_cost_sek=bl_comp.cost_sek,
             alternatives=alternatives,
+            riktlinjer=riktlinjekrav.komponentblock(lage, bortvalda),
         )
 
     # Run per-component LLM calls in parallel (I/O-bound).
@@ -3519,6 +3558,22 @@ def _refused_reason(refused: list[str]) -> str:
     return text
 
 
+def _guideline_pool_reason(bortvalda: list[dict]) -> str:
+    """Why nothing is left when every comparable catalog row broke one of
+    Karlstad's byggriktlinjer, for the "Inga alternativ hittades" row."""
+    if not bortvalda:
+        return ""
+    amnen = []
+    for post in bortvalda:
+        for kid in post.get("krav", []):
+            krav = riktlinjekrav.KRAV_BY_ID.get(kid)
+            if krav and krav.amne not in amnen:
+                amnen.append(krav.amne)
+    return (f"Alla {len(bortvalda)} jämförbara rader i katalogen bryter mot Karlstads "
+            f"byggriktlinjer ({'; '.join(amnen)}), så inga nya produkter visas. "
+            "Vilka som lämnades bort står under Karlstads byggriktlinjer för komponenten.")
+
+
 def _enrich_alternative_prices(
     components: list[ComponentAlternatives],
     project: Project,
@@ -3696,8 +3751,15 @@ def _find_alternatives_with_epds(
     category: str | None = None,
     refused: list[str] | None = None,
     asked: list[str] | None = None,
+    lage: riktlinjekrav.Lage | None = None,
 ) -> list[Alternative]:
     """Use LLM to rank EPD alternatives and Palats reuse listings together.
+
+    ``lage``: the component as Karlstad's byggriktlinjer read it. Its
+    requirements go into the prompt word for word with their source, and
+    every row returned carries what they say about it (``riktlinjer``).
+    Rows that break one were taken out of ``epds`` and
+    ``palats_candidates`` by the caller already.
 
     ``asked``: the model may answer with a question instead of a list, when
     the alternatives depend on something nothing it was given settles (Henric
@@ -3822,6 +3884,10 @@ Ta med varje annons ovan i din rankade lista, med alternative_type "reuse" och s
 Inga återbruksannonser på Palats matchar denna komponent just nu, så listan består bara av nyinköp.
 """
 
+    guideline_block = riktlinjekrav.promptblock(lage) if lage is not None else ""
+    if guideline_block:
+        prompt += f"\n{guideline_block}\n"
+
     if user_feedback:
         prompt += f"\nAnvändarens önskemål: {user_feedback}\n"
 
@@ -3913,10 +3979,10 @@ Inga återbruksannonser på Palats matchar denna komponent just nu, så listan b
                             listing.id)
                 continue
             used_candidates.add(str(listing.id))
-            results.append(_reuse_alternative(
+            results.append(_with_guidelines(_reuse_alternative(
                 listing, coverage, proj_comp.quantity, proj_comp.unit,
                 category, str(item.get("reasoning", "") or ""), proj_comp.name,
-            ))
+            ), riktlinjekrav.rad_fran_annons(listing), lage))
             continue
 
         # An EPD row, the same rule as a reuse row: it must map back to a
@@ -3991,7 +4057,7 @@ Inga återbruksannonser på Palats matchar denna komponent just nu, så listan b
         reasoning = str(item.get("reasoning") or "").strip()
         if note:
             reasoning = f"{reasoning.rstrip('. ')}. {note}" if reasoning else note
-        results.append(Alternative(
+        results.append(_with_guidelines(Alternative(
             name=alt_name or str(matched.get("name") or "Okänt alternativ"),
             co2e_kg=co2e,
             cost_sek=cost,
@@ -4002,7 +4068,7 @@ Inga återbruksannonser på Palats matchar denna komponent just nu, så listan b
             material_type=material_type(matched.get("category") or category,
                                         matched.get("subcategory"),
                                         str(matched.get("name") or alt_name)),
-        ))
+        ), riktlinjekrav.rad_fran_katalog(matched), lage))
 
     # Candidates the model left out. The prompt asks for every one of
     # them, so an omission is either a judgement it was told to voice on
@@ -4018,12 +4084,32 @@ Inga återbruksannonser på Palats matchar denna komponent just nu, så listan b
             "Ranking omitted Palats listing %s (%r) for %s; appending with "
             "fallback reasoning", listing.id, listing.title, proj_comp.name,
         )
-        results.append(_reuse_alternative(
+        results.append(_with_guidelines(_reuse_alternative(
             listing, coverage, proj_comp.quantity, proj_comp.unit,
             category, _FALLBACK_REUSE_REASONING, proj_comp.name,
-        ))
+        ), riktlinjekrav.rad_fran_annons(listing), lage))
 
     return results
+
+
+def _with_guidelines(alt: Alternative, rad, lage) -> Alternative:
+    """The row with what Karlstad's byggriktlinjer say about it.
+
+    The caller filtered out rows that break a requirement before the ranking,
+    so a break here means a row reached the list some other way. It is kept
+    and marked unclear rather than silently dropped after the model argued
+    for it, and logged: the filter and the marking read the same rules, so
+    it should not happen.
+    """
+    if lage is None:
+        return alt
+    utfall = riktlinjekrav.bedom_rad(rad, lage)
+    if riktlinjekrav.bryter(utfall):
+        logger.warning("Row %r breaks a guideline after the filter: %s", alt.name, utfall)
+        utfall = [dict(u, utfall=riktlinjekrav.OKLART) if u["utfall"] == riktlinjekrav.BRYTER else u
+                  for u in utfall]
+    alt.riktlinjer = utfall
+    return alt
 
 
 COMMENTARY_PROMPT = """Du är Aida — en byggnadsexpert som hjälper förvaltare och byggledare att hitta renoveringslösningar med kraftigt minskad klimatpåverkan.

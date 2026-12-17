@@ -113,6 +113,16 @@ En ny produkt visas bara som alternativ när den har lägre klimatpåverkan än 
 
 När katalogen har jämförbara deklarationer men ingen av dem blir kvar som alternativ, säger raden varför: hur många det var, och om de låg över baslinjen (med siffrorna), var en del av en byggdel snarare än en hel byggdel, eller inte kom med i analysen. "Inga alternativ" står bara när katalogen inte hade något att jämföra med.
 
+### Karlstads byggriktlinjer
+
+Sedan 17 december 2026 läses förslagen mot Karlstads byggriktlinjer, utgåva 8. Aida har en granskad regeluppsättning med 70 krav ur riktlinjerna, och varje krav har dokument, utgåva, avsnitt och kravets egen text ordagrant. Aida tillskriver aldrig riktlinjerna ett krav som inte står där. Baslinjen räknas utan riktlinjerna, eftersom den beskriver det konventionella valet.
+
+Redan i planeringen tar Aida fram vilka krav som gäller vilka byggdelar och visar dem med citat, i chatten och på fliken Projekt. Ett krav som beror på något projektet inte säger, till exempel om golvet ligger på en platta på mark, står som att det beror på förutsättningarna.
+
+Varje alternativ får ett av tre utfall för de krav som gäller byggdelen: uppfyller, bryter eller oklart. Utfallet avgörs av alternativets egna uppgifter, namnet, tillverkaren och det deklarerade värdet, med vanliga regler och inte av en språkmodell. Ett alternativ som tydligt bryter mot ett krav visas inte, men listas under byggdelen och i rapporten med kravet det bryter mot. Ett alternativ där uppgifterna inte räcker visas med märkningen oklart och skälet. Det gäller de flesta, eftersom en deklaration sällan anger till exempel en plastmattas tjocklek eller om en WC-stols cistern är utanpåliggande. 25 av kraven går att pröva på en enskild produkt på det sättet. De övriga, till exempel betongens klimatförbättrade nivå, Byggvarubedömningen, U-värden, vattensnål utrustning, LED-armaturers livslängd och färgåtergivning, Eurovent-certifiering, köldmedier och halogenfritt elmateriel, kan inte avgöras ur katalogen. De står med citat på fliken Projekt och i rapportens avsnitt om vad som ska kontrolleras i upphandlingen. Att bevara och laga det som finns lämnas aldrig bort för ett krav, eftersom kraven gäller det som köps, men raden märks när ett krav berör den.
+
+Riktlinjerna kräver i våtrum att golvets tätskikt dras upp minst 100 mm på väggarna. De säger ingenting om tätskikt på väggar eller om duschkabiner, så målade väggar där det duschas märks oklart, med det som faktiskt står, och får avgöras med beställaren.
+
 ### Bevara och laga
 
 Det klimatmässigt bästa med en byggdel som fungerar är att låta den sitta kvar. Därför kommer raden Bevara först, före återbruk och nytt, när byggdelen går att laga. Siffran är det lagningen tillför: mängden material gånger Boverkets värde per kg, till exempel färg och en ny isolerruta i en befintlig båge. Mängderna är typiska och märkta som uppskattning. Arbetet och rivningen av det gamla ingår inte. Boverket saknar inomhusfärg och golvbehandling, så där räknas utomhusfärg, och raden säger vilken post som använts.

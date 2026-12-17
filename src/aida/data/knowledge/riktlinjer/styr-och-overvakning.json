@@ -101,10 +101,10 @@
    "text": "Styrutrustning ska vara av fabrikat enligt nedan eller likvärdigt:\n• SAIA\n• Siemens Building Automation\nFör specifika krav, se rubrik ”enheter i programmerbara styrsystem”."
   },
   {
-   "id": "styr-och-overvakning/styr-och-overvakningssystem/styrutrustning-2",
+   "id": "styr-och-overvakning/styr-och-overvakningssystem/uppkoppling-av-utrustning-med-prefabricerad-styrutrustning",
    "path": [
     "STYR OCH ÖVERVAKNINGSSYSTEM",
-    "STYRUTRUSTNING"
+    "UPPKOPPLING AV UTRUSTNING MED PREFABRICERAD STYRUTRUSTNING"
    ],
    "text": "Innan beställning av prefab-styr ska samråd med beställare hållas.\nPrefab-styr ska kopplas upp direkt mot överordnat system ej via DDC/PLC.\nSignalutbyte mellan centralutrustningar för tredjeparts styrsystem, till exempel prefabricerade centralutrustningar för värmepump, luftbehandlingsaggregat och DDC/PLC, ska utformas med uppläsning av:\n• Mätvärden för samtliga givare\n• Manövrar och indikeringar för ingående motorer\n• Styrsignaler för styr- och ställdon\n• Larmsignaler\nDubbelriktat signalutbyte ska gälla för:\n• Enskilda börvärden samt brytpunkter i börvärdeskurvor\n• Larmgränser\n• Signal för tidsfunktioner\nAngivna parametrar ska presenteras grafiskt i driftbild för respektive system i DDC/PLC alternativt i överordnat styrsystem/SCADA.\nDriftbilder i DDC/PLC för värmepump och luftbehandlingsaggregat ska förses med hyperlänkar eller motsvarande till värmepumpens och luftbehandlingsaggregatets interna webserver."
   },
@@ -133,16 +133,7 @@
     "ÖVERGRIPANDE SYSTEMKRAV",
     "Mätinsamlingssystem"
    ],
-   "text": "• Mätinsamlingssystemet för M-Bus-mätare ska vara helt fristående från styrsystemet"
-  },
-  {
-   "id": "styr-och-overvakning/styr-och-overvakningssystem/overgripande-systemkrav/ddc",
-   "path": [
-    "STYR OCH ÖVERVAKNINGSSYSTEM",
-    "ÖVERGRIPANDE SYSTEMKRAV",
-    "(DDC)."
-   ],
-   "text": "• Samtliga mediamätare ska kommunicera direkt med Karlstads kommuns energiuppföljningssystem via det tekniska LAN-nätet.\n• M-Bus-gateway ska levereras, installeras och konfigureras som en del av installationen.\n• I samband med driftsättningen ska M-Bus-nätverket etableras och verifieras. Det ska säkerställas att samtliga mätvärden är korrekta genom hela signalkedjan – från fysisk mätare till visualiseringsbild i överordnat system.\n• Samtliga M-Bus-mätare ska konfigureras så att de är fullt förberedda för integration till det överordnade systemet (SCADA), inklusive komplett och korrekt datapunktslista. Datapunktslista ska överlämnas till systemintegratören för det överordnade systemet"
+   "text": "• Mätinsamlingssystemet för M-Bus-mätare ska vara helt fristående från styrsystemet (DDC).\n• Samtliga mediamätare ska kommunicera direkt med Karlstads kommuns energiuppföljningssystem via det tekniska LAN-nätet.\n• M-Bus-gateway ska levereras, installeras och konfigureras som en del av installationen.\n• I samband med driftsättningen ska M-Bus-nätverket etableras och verifieras. Det ska säkerställas att samtliga mätvärden är korrekta genom hela signalkedjan – från fysisk mätare till visualiseringsbild i överordnat system.\n• Samtliga M-Bus-mätare ska konfigureras så att de är fullt förberedda för integration till det överordnade systemet (SCADA), inklusive komplett och korrekt datapunktslista. Datapunktslista ska överlämnas till systemintegratören för det överordnade systemet (SCADA)."
   },
   {
    "id": "styr-och-overvakning/funktioner/allmant/utgangar",
@@ -346,44 +337,35 @@
    "text": "• Alla spänningsförande delar ska vara beröringsskyddade.\n• Manöverspänningskretsar ska sektioneras så att ett system avsäkras separat. Övriga funktioner avsäkras på lämpligt sätt.\n• Interna förbindningsledningar i apparatskåp förläggs i ledningskanaler. Fri längd utanför kanal max 100 millimeter.\n• Samtliga in- och utgående ledare ska kopplas över plint.\n• Huvudledning ska anslutas direkt på huvudelkopplare.\n• Säkerhetsbrytare för motorer över 2kW som är installerad med kontaktorstyrning ska vara försedd med hjälpkontakt som förreglar kontaktor för motor."
   },
   {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare",
+   "id": "styr-och-overvakning/givare-vakter-och-larm-i-elsystem/ljusgivare",
    "path": [
-    "APPARATSKÅP",
+    "GIVARE, VAKTER OCH LARM I ELSYSTEM",
     "LJUSGIVARE"
    ],
    "text": "• Givare ska användas för ”ljusreläfunktion” och ha mätområde 5–2000 lux, noggrannhet ±10.\n• Givare ska vara av typ ingångsignal 0–10V."
   },
   {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare/rorelsedetektor-i-elsystem",
+   "id": "styr-och-overvakning/givare-vakter-och-larm-i-elsystem/ljusgivare/rorelsedetektor-i-elsystem",
    "path": [
-    "APPARATSKÅP",
+    "GIVARE, VAKTER OCH LARM I ELSYSTEM",
     "LJUSGIVARE",
     "RÖRELSEDETEKTOR I ELSYSTEM"
    ],
-   "text": "• Signal från detektor till respektive styrning ska kunna behandlas oberoende av varandra för till exempel tidsfördröjning av frånslag. Till- och frånslagsfördröjning ska var inställbar i"
+   "text": "• Signal från detektor till respektive styrning ska kunna behandlas oberoende av varandra för till exempel tidsfördröjning av frånslag. Till- och frånslagsfördröjning ska var inställbar i DDC.\n• Där det behövs ska detektor vandalskyddas. Beslut tas i samråd med beställare."
   },
   {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare/ddc",
+   "id": "styr-och-overvakning/givare-vakter-och-larm-i-elsystem/ljusgivare/apparater-i-brandlarmsystem",
    "path": [
-    "APPARATSKÅP",
-    "LJUSGIVARE",
-    "DDC."
-   ],
-   "text": "• Där det behövs ska detektor vandalskyddas. Beslut tas i samråd med beställare."
-  },
-  {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare/apparater-i-brandlarmsystem",
-   "path": [
-    "APPARATSKÅP",
+    "GIVARE, VAKTER OCH LARM I ELSYSTEM",
     "LJUSGIVARE",
     "APPARATER I BRANDLARMSYSTEM"
    ],
    "text": "• Brandskyddsdokumentationen avgör driftfall på fläktar via signal från centralt brandlarm. Dock ska signalen vara förberedd i apparatskåp och DDC. Vid ej använd funktion sätts en bygel på ovansidan plint.\n• Noggrann samordning ska ske mellan elentreprenör och kommunens säkerhetssamordnare."
   },
   {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare/apparater-i-brandlarmsystem/rokdetektorer",
+   "id": "styr-och-overvakning/givare-vakter-och-larm-i-elsystem/ljusgivare/apparater-i-brandlarmsystem/rokdetektorer",
    "path": [
-    "APPARATSKÅP",
+    "GIVARE, VAKTER OCH LARM I ELSYSTEM",
     "LJUSGIVARE",
     "APPARATER I BRANDLARMSYSTEM",
     "Rökdetektorer"
@@ -391,20 +373,18 @@
    "text": "• Rökdetektor i ventilationskanal ska vara av typ som avleder en kontrollerad mängd luft ur ventilationskanalen.\n• Rökdetektor ansluts till kontrollenhet monterad i apparatskåp.\n• Kontrollenhet ska ge larm och servicelarm samt stoppa ventilationsaggregat. Larm återställs manuellt på kontrollenhet.\n• Ej dubbelt montage av rökdetektorer (centralt/lokalt). Se i brandskyddsdokumentationen vad som gäller för aktuell anläggning."
   },
   {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare/larm-fran-elsystem",
+   "id": "styr-och-overvakning/givare-vakter-och-larm-i-elsystem/ljusgivare/larm-fran-elsystem",
    "path": [
-    "APPARATSKÅP",
+    "GIVARE, VAKTER OCH LARM I ELSYSTEM",
     "LJUSGIVARE",
     "LARM FRÅN ELSYSTEM"
    ],
    "text": "Larm från jordfelsbrytare, överspänningsskydd, nödbelysningsutrustning och solpaneler/växelriktare med flera ska indikeras. Omfattningen är projektspecifikt och stäms av med beställaren."
   },
   {
-   "id": "styr-och-overvakning/apparatskap/ljusgivare/overvakning",
+   "id": "styr-och-overvakning/apparater-for-styrning-och-overvakning",
    "path": [
-    "APPARATSKÅP",
-    "LJUSGIVARE",
-    "ÖVERVAKNING"
+    "APPARATER FÖR STYRNING OCH ÖVERVAKNING"
    ],
    "text": "• Elektrisk styrutrustning som monteras utomhus ska ha lägsta kapslingsklass (IP) för omgivande miljö.\n• Komponenter ska vara i halogenfritt utförande."
   },
@@ -529,131 +509,120 @@
    "text": "• Ventilställdon ska vara försett med handmanöverdon och lägesindikering, om separat verktyg krävs ska detta kedjas fast vid ställdonet.\n• Handmanöver av ställdonet får inte påverka injustering av ändlägen.\n• Manuell manöver av ställdon ska vara överordnad styrning och reglering från DDC.\n• Ventilställdon ska vara anpassade för montage på installerade ventiler."
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC"
    ],
    "text": "• DDC ska monteras i apparatskåp."
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/ddc-ska-besta-av",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc/ddc-ska-besta-av",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC",
     "DDC ska bestå av"
    ],
    "text": "• Datorenhet med centralprocessor.\n• Primärminnet ska ha erforderlig storlek med hänsyn till anläggningens funktion inklusive 30% i reserv för framtida utbyggnad."
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/ddc-ska-ha-foljande-egenskaper",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc/ddc-ska-ha-foljande-egenskaper",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC",
     "DDC ska ha följande egenskaper"
    ],
    "text": "• DDC ska kunna kommunicera med andra DDC:er via datanät LAN.\n• Alla DDC:er ska vara åtkomliga från ÖS via datanät LAN.\n• DDC ska byggas upp med behovsanpassade utbytbara moduler. Där inte annat är överenskommet med beställaren.\n• DDC inklusive in och utgångar ska ha tålighet mot ledningsbundna elektriska störningar enligt SS 436 15 03 klass ML2.\n• Batteri för klocka och primärminne ska ha en livslängd på minst 5 år och vara lätt utbytbart.\n• Batteriets funktion ska övervakas av automatiska testrutiner.\n• Larm ska gå ut vid låg batterinivå."
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/ddc-ska-inneha-foljande-funktioner",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc/ddc-ska-inneha-foljande-funktioner",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC",
     "DDC ska inneha följande funktioner"
    ],
    "text": "• Efter spänningsbortfall ska utrustningen automatiskt återstartas samt realtid uppdateras.\n• Funktion för automatisk omställning sommar - vintertid ska finnas och vara inställningsbar för minst 1 år framåt i tiden.\n• Om fel uppstår på någon DDC ska larm i display aktiveras med hjälp av övriga DDC (watchdogfunktion). Om system är uppkopplat till ÖS utgår lokal funktion och funktion för watchdog läggs i ÖS."
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/tidkanaler",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc/tidkanaler",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC",
     "Tidkanaler"
    ],
-   "text": "• Tidkanaler ska ligga i DDC och ska kunna påverkas från displaypanel och ha funktion för helgdagsstyrning.\n• Alla tidkanaler ska konstrueras för att möjliggöra att tidkanalprogram skriver direkt till"
+   "text": "• Tidkanaler ska ligga i DDC och ska kunna påverkas från displaypanel och ha funktion för helgdagsstyrning.\n• Alla tidkanaler ska konstrueras för att möjliggöra att tidkanalprogram skriver direkt till DDC.\n• Program i DDC behöver anpassas för att uppfylla dessa krav."
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/ddc",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc/ddc-ska-kunna-arbeta-oberoende-av-os-med-foljande-funktioner",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC",
-    "DDC."
-   ],
-   "text": "• Program i DDC behöver anpassas för att uppfylla dessa krav."
-  },
-  {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/ddc/ddc-ska-kunna-arbeta-oberoende-av-os-med-foljande-funktioner",
-   "path": [
-    "STÄLLDON",
-    "DATORUNDERCENTRAL – DUC/DDC",
-    "DDC.",
     "DDC ska kunna arbeta oberoende av ÖS med följande funktioner"
    ],
    "text": "• Styrning\n• Reglering\n• Övervakning via displaypanel\n• Larmhantering via displaypanel"
   },
   {
-   "id": "styr-och-overvakning/stalldon/datorundercentral-duc-ddc/ddc/ddc-ska-stodja-foljande-protokoll",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/datorundercentral-duc-ddc/ddc-ska-stodja-foljande-protokoll",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DATORUNDERCENTRAL – DUC/DDC",
-    "DDC.",
     "DDC ska stödja följande protokoll"
    ],
    "text": "• Modbus\n• LON\n• KNX (EIB)\n• BACnet\n• S-bus"
   },
   {
-   "id": "styr-och-overvakning/stalldon/displaypanel",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/displaypanel",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DISPLAYPANEL"
    ],
    "text": "• Driftpersonal ska ha möjlighet att påverka och övervaka styrsystemet lokalt via displaypanel.\n• Om displaypanelen har funktion för tydlig visuell larmindikering kan denna användas. Annars ska en separat summalarmslampa monteras i apparatskåpsfront. Den här indikeringen visas vid larm som är aktiva men ej kvitterade.\n• Blinkande lampa = okvitterat larm, Fast sken = kvitterat larm\n• Larm av mindre viktig karaktär (exempelvis larm för serviceomkopplare) ska inte lagras i displaypanel då larmet kvitterats och återgått i ÖS.\n• Text som visas i display ska vara på svenska.\n• Via display ska information finnas för att kunna påverka och läsa av betjänade system i en sådan omfattning att drift kan upprätthållas utan ett fungerande ÖS.\n• Om flera DDC är placerade i samma apparatskåp ska man kunna nå värden i respektive DDC från samma panel utan att göra någon fysisk omkoppling.\n• Klockfunktionen ska kunna läsas och justeras, år, månad, dag, veckodag, timmar, minuter och sekunder. Timmar ska visas som 24-timmarsvisning.\n• Om flera DDC är placerade i fastigheten ska man kunna nå värden samt kunna påverka börvärden och lokala tidkanaler från samtliga displayer. Projektspecifikt kan detta undantas i samråd med beställaren.\n• Återställning av systemstopp exempelvis utlöst frysvakt ska ske via displaypanel. Återställning ska vara enkel att komma åt via få knapptryckningar."
   },
   {
-   "id": "styr-och-overvakning/stalldon/displaypanel/panel-ska-presentera-foljande-parametrar",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/displaypanel/panel-ska-presentera-foljande-parametrar",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "DISPLAYPANEL",
     "Panel ska presentera följande parametrar"
    ],
    "text": "• Avläsning av analoga och digitala insignaler.\n• Avläsning samt påverkan av analoga och digitala utsignaler.\n• Avläsning samt kvittering av larm.\n• Avläsning samt påverkan av börvärden och lokala tidkanaler."
   },
   {
-   "id": "styr-och-overvakning/stalldon/kommunikationsenheter-i-datorenhet",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/kommunikationsenheter-i-datorenhet",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "KOMMUNIKATIONSENHETER I DATORENHET"
    ],
    "text": "• DDC ska vara försedd med erforderliga kommunikationskort och ha inbyggd Ethernet (RJ45) gränssnitt för kommunikation med övriga DDC samt ÖS."
   },
   {
-   "id": "styr-och-overvakning/stalldon/enheter-med-digitala-ingangar",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/enheter-med-digitala-ingangar",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "ENHETER MED DIGITALA INGÅNGAR"
    ],
    "text": "• Digitala ingångar ska vara avsedda för potentialfria kontakter och för 24 V matning. Ingångsström ska uppgå till minst 5 mA.\n• Varje ingång ska vara försedd med visuell indikering som visar insignalens status.\n• Avbrott eller kortslutning får inte skada ingången."
   },
   {
-   "id": "styr-och-overvakning/stalldon/enheter-med-analoga-ingangar",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/enheter-med-analoga-ingangar",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "ENHETER MED ANALOGA INGÅNGAR"
    ],
    "text": "• Avbrott eller kortslutning får inte skada ingången. Larm ska avges vid avbrott/kortslutning."
   },
   {
-   "id": "styr-och-overvakning/stalldon/enheter-med-digitala-utgangar",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/enheter-med-digitala-utgangar",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "ENHETER MED DIGITALA UTGÅNGAR"
    ],
    "text": "• Digitala utgångar ska ha utgångsspänning och utgångsström anpassad till ansluten belastning. Utgångar ska vara galvaniskt skilda från övrig elektronik i DDC.\n• Manuell inställning av utgångar ska vara möjlig via displaypanel.\n• Utgångar ska vara försedda med visuell indikering som visar utsignalens status.\n• Avbrott eller kortslutning får inte skada utgången."
   },
   {
-   "id": "styr-och-overvakning/stalldon/enheter-med-analoga-utgangar",
+   "id": "styr-och-overvakning/enheter-i-programmerbara-styrsystem/enheter-med-analoga-utgangar",
    "path": [
-    "STÄLLDON",
+    "ENHETER I PROGRAMMERBARA STYRSYSTEM",
     "ENHETER MED ANALOGA UTGÅNGAR"
    ],
    "text": "• Analoga utgångar ska ha utgångsspänning och utgångsström anpassad till anslutna ställdon. Förstahandsvalet ska vara 0–10V.\n• Utgångars status indikeras via display. Manuell styrning av anslutna objekt sker antingen via displaypanel eller via omställare på analog utgångsenhet.\n• Avbrott eller kortslutning får inte skada utgången."

@@ -22,15 +22,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 
 import anthropic
 
-from aida import knowledge
+from aida import knowledge, riktlinjekrav
 from aida.agents.aggregate import compute_aggregate
 from aida.agents.alternatives import find_alternatives
 from aida.agents.baseline import calculate_baseline
 from aida.agents.intake import run_intake
 from aida.agents.report import generate_report_markdown
-from aida.data.gwp_ghg import ghg_for
 from aida.anlaggning import flag as anlaggning_flag
 from aida.anlaggning import web as anlaggning_web
+from aida.data.gwp_ghg import ghg_for
 from aida.errors import UserFacingError
 from aida.llm_json import ModelOutputError
 from aida.models import Baseline, Project, Selections
@@ -671,8 +671,10 @@ def api_report():
         # every total is the one on screen, and once as a list, so the report can
         # say which numbers are not Aida's own. Word gets nothing but the
         # markdown, so a marking that is not in the text does not exist.
+        alternatives = data.get('alternatives') if isinstance(data.get('alternatives'), dict) else None
         markdown = generate_report_markdown(
             project, selections, overrides=data.get('overrides'), baseline=baseline,
+            alternatives=alternatives,
         )
         return jsonify({'markdown': markdown})
     except _TIMEOUT_ERRORS:
@@ -1470,7 +1472,20 @@ def get_analysis(analysis_id):
     result = supabase_request('GET', 'analyses', token=token, params=params)
     if not result:
         return jsonify({'error': 'Ej hittad'}), 404
-    return jsonify(result[0])
+    row = result[0]
+    # An analysis saved before the guideline plan existed, or under an older
+    # rule set, gets the current one on opening (DECISIONS 30). Only in the
+    # response: the row is saved again by the client like any other change.
+    pd = row.get('project_data')
+    if isinstance(pd, dict) and pd.get('components') and (
+            (pd.get('riktlinjer') or {}).get('version') != riktlinjekrav.VERSION):
+        # Never in the way of opening the analysis: without a plan the
+        # Projekt tab simply shows none.
+        try:
+            pd['riktlinjer'] = riktlinjekrav.planering(pd)
+        except Exception:  # noqa: BLE001
+            logger.exception('Guideline plan failed for analysis %s', analysis_id)
+    return jsonify(row)
 
 
 @app.route('/api/analyses/<analysis_id>', methods=['PUT'])
@@ -1779,6 +1794,33 @@ body { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; hei
 /* Per-component usage_context — subtle callout under component name in tables */
 .usage-context { margin-top: 6px; padding: 8px 12px 8px 14px; background: var(--kk-gray-50); border-left: 2px solid var(--kk-gray-300); border-radius: 0 3px 3px 0; font-size: 14px; line-height: 1.5; color: var(--kk-gray-500); font-style: normal; }
 .usage-context-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--kk-gray-500); margin: 0 0 3px; }
+/* Karlstads byggriktlinjer (DECISIONS 30). The guideline's own words carry the
+   gold stripe, a third voice beside the user's grey and Aida's red. */
+.rl-card-body { padding: 0 16px 4px; }
+.rl-group { border-top: 1px solid var(--kk-gray-200); }
+.rl-group:first-child { border-top: 0; }
+.rl-group > summary, .rl-block > summary { cursor: pointer; color: var(--kk-charcoal); }
+.rl-group > summary { padding: 12px 0; font-size: 14px; font-weight: 600; }
+.rl-group > summary:focus-visible, .rl-block > summary:focus-visible { outline: 2px solid var(--kk-dark-red); outline-offset: 2px; border-radius: 2px; }
+.rl-count { font-weight: 400; color: var(--kk-gray-500); }
+.rl-item { padding: 0 0 14px; }
+.rl-item + .rl-item { border-top: 1px dashed var(--kk-gray-200); padding-top: 12px; }
+.rl-subject { font-size: 14px; font-weight: 600; color: var(--kk-charcoal); }
+.rl-applies { font-size: 12px; color: var(--kk-gray-500); margin-top: 2px; font-weight: 400; }
+.rl-quote { margin: 8px 0 4px; padding: 2px 0 2px 12px; border-left: 3px solid var(--kk-gold); font-size: 14px; line-height: 1.55; color: var(--kk-charcoal); max-width: 72ch; }
+.rl-source { font-size: 12px; color: var(--kk-gray-500); }
+.rl-note { font-size: 12px; line-height: 1.5; color: var(--kk-text); margin-top: 6px; padding: 6px 10px; background: var(--kk-cream); border-radius: 3px; max-width: 72ch; }
+.rl-breaks { margin: 12px 0 4px; padding: 8px 12px; border-left: 3px solid var(--kk-dark-red); background: rgba(181,32,31,0.04); }
+.rl-breaks .rl-subject { color: var(--kk-dark-red); }
+.rl-breaks ul { margin: 4px 0 0 18px; font-size: 14px; }
+.rl-block { margin-top: 8px; font-size: 12px; }
+.rl-block > summary { font-size: 12px; font-weight: 600; padding: 2px 0; }
+.rl-block-body { margin-top: 10px; padding-left: 12px; border-left: 1px solid var(--kk-gray-300); }
+.rl-left { list-style: none; margin: 0 0 8px; }
+.rl-left li { padding: 4px 0; font-size: 12px; }
+.rl-left-name { font-weight: 600; color: var(--kk-charcoal); }
+.rl-mark { font-size: 12px; font-weight: 400; color: var(--kk-gray-500); margin-top: 2px; }
+.rl-mark-oklart { padding-left: 8px; border-left: 3px solid var(--kk-gold); color: var(--kk-text); }
 
 /* === Needs analysis card (editorial pairing) === */
 .needs-card { background: white; border: 1px solid var(--kk-gray-200); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
@@ -2927,6 +2969,134 @@ function shownQuestions(project) {
   return (Array.isArray(na.would_clarify) ? na.would_clarify : [])
     .map(q => String(q || '').trim()).filter(Boolean).slice(0, INTAKE_CLARIFY_MAX);
 }
+// === Karlstads byggriktlinjer (DECISIONS 30) ===
+//
+// Everything here is read from what the server computed out of the reviewed
+// rule set (riktlinjekrav.py): project.riktlinjer for the plan, a component's
+// `riktlinjer` block and each alternative's `riktlinjer` outcomes. The quotes
+// are verbatim from the guidelines, and the browser never adds a requirement
+// of its own. The guideline's words get a gold stripe: a third voice beside
+// the user's grey and Aida's red.
+function rlQuote(post) { return (post && Array.isArray(post.citat)) ? post.citat.join(' ') : ''; }
+
+// The plan's requirements in the intake reply: the few that matter most with
+// their quote, the rest counted and left to the Projekt tab. A requirement
+// with a note first (the note is often the answer, as for a shower cabin
+// instead of a wall membrane), then those Aida checks row by row.
+function riktlinjerChatText(rl) {
+  if (!rl || !Array.isArray(rl.krav) || !rl.krav.length) return '';
+  const atgard = rl.krav.filter(k => k.sort !== 'projekt' && k.tillampning === 'ja');
+  const rank = k => (k.not ? 0 : 2) + (k.radkontroll ? 0 : 1);
+  const visa = atgard.map((k, i) => ({k, i})).sort((a, b) => rank(a.k) - rank(b.k) || a.i - b.i)
+    .slice(0, 6).sort((a, b) => a.i - b.i).map(e => e.k);
+  const projekt = rl.krav.filter(k => k.sort === 'projekt');
+  let text = '';
+  if (visa.length) {
+    text += '\n\n**Karlstads byggriktlinjer som berör åtgärderna:**\n' + visa.map(k =>
+      '- **' + k.amne + '**' + (k.komponenter && k.komponenter.length ? ' (' + k.komponenter.join(', ') + ')' : '')
+      + ': ”' + rlQuote(k) + '” *' + k.kalla + '*' + (k.not ? ' ' + k.not : '')).join('\n');
+    const fler = atgard.length - visa.length;
+    if (fler > 0) text += '\n\n' + fler + ' krav till berör åtgärderna. Alla står med citat på fliken Projekt.';
+  }
+  if (projekt.length) {
+    text += '\n\nFör hela projektet gäller också: ' + projekt.map(k => k.amne).join('; ') + '.';
+  }
+  if (Array.isArray(rl.bryter) && rl.bryter.length) {
+    text += '\n\n**Det här i planen bryter mot ett krav:**\n' + rl.bryter.map(b =>
+      '- ' + b.komponent + ': ' + b.amne + (b.not ? '. ' + b.not : '')).join('\n');
+  }
+  if (atgard.length) {
+    text += '\n\nAlternativ som tydligt bryter mot ett krav visar jag inte, och de jag inte kan avgöra märker jag. Baslinjen räknas utan riktlinjerna.';
+  }
+  return text;
+}
+
+function rlItemHtml(k, opts) {
+  const comps = (k.komponenter && k.komponenter.length) ? '<div class="rl-applies">Berör ' + esc(k.komponenter.join(', ')) + '</div>' : '';
+  const note = k.not
+    ? '<div class="rl-note">' + (k.tillampning === 'oklart' ? 'Beror på förutsättningarna: ' : '') + esc(k.not) + '</div>'
+    : '';
+  const check = (opts && opts.kontroll && k.kontroll) ? '<div class="rl-applies">Kontrolleras i upphandlingen: ' + esc(k.kontroll) + '</div>' : '';
+  return '<div class="rl-item"><div class="rl-subject">' + esc(k.amne) + '</div>' + comps
+    + '<blockquote class="rl-quote">' + esc(rlQuote(k)) + '</blockquote>'
+    + '<div class="rl-source">' + esc(k.kalla) + '</div>' + note + check + '</div>';
+}
+
+function rlGroupHtml(title, poster, open, opts) {
+  if (!poster.length) return '';
+  return '<details class="rl-group"' + (open ? ' open' : '') + '><summary>' + esc(title)
+    + ' <span class="rl-count">(' + poster.length + ')</span></summary>'
+    + poster.map(k => rlItemHtml(k, opts)).join('') + '</details>';
+}
+
+// The Projekt tab's card: every requirement the plan touches, grouped by
+// whether it surely applies, depends on facts not given, or covers the whole
+// project.
+function riktlinjerCardHtml(rl) {
+  if (!rl || !Array.isArray(rl.krav) || !rl.krav.length) return '';
+  const atgard = rl.krav.filter(k => k.sort !== 'projekt' && k.tillampning === 'ja');
+  const beror = rl.krav.filter(k => k.sort !== 'projekt' && k.tillampning !== 'ja');
+  const projekt = rl.krav.filter(k => k.sort === 'projekt');
+  let html = '<div class="comp-card rl-card" style="margin-top:12px"><div class="comp-card-header"><h3>Karlstads byggriktlinjer</h3>'
+    + '<div class="alt-qty-line">Utgåva ' + esc(rl.utgava) + ', regeluppsättning ' + esc(rl.version)
+    + '. Citaten är ordagranna ur riktlinjerna. Baslinjen räknas utan dem.</div></div><div class="rl-card-body">';
+  if (Array.isArray(rl.bryter) && rl.bryter.length) {
+    html += '<div class="rl-breaks"><div class="rl-subject">Det här i planen bryter mot ett krav</div><ul>'
+      + rl.bryter.map(b => '<li>' + esc(b.komponent) + ': ' + esc(b.amne) + (b.not ? '. ' + esc(b.not) : '') + '</li>').join('')
+      + '</ul></div>';
+  }
+  html += rlGroupHtml('Gäller åtgärderna', atgard, true, {kontroll: true})
+    + rlGroupHtml('Beror på förutsättningarna', beror, false, {kontroll: true})
+    + rlGroupHtml('Gäller hela projektet', projekt, false, {kontroll: true});
+  return html + '</div></div>';
+}
+
+// The per-component block on the alternatives card: which requirements were
+// checked, and which alternatives were left out for breaking one.
+function riktlinjeBlockHtml(block) {
+  if (!block) return '';
+  const krav = Array.isArray(block.krav) ? block.krav : [];
+  const bort = Array.isArray(block.bortvalda) ? block.bortvalda : [];
+  const antal = typeof block.bortvalda_antal === 'number' ? block.bortvalda_antal : bort.length;
+  if (!krav.length && !antal) return '';
+  const byId = {};
+  krav.forEach(k => { byId[k.id] = k; });
+  let summary = 'Karlstads byggriktlinjer: ' + krav.length + ' krav';
+  if (antal) summary += ', ' + antal + (antal === 1 ? ' alternativ utelämnat' : ' alternativ utelämnade');
+  let html = '<details class="rl-block"><summary>' + esc(summary) + '</summary><div class="rl-block-body">';
+  html += krav.map(k => rlItemHtml(k)).join('');
+  if (antal) {
+    html += '<div class="rl-subject" style="margin-top:4px">Utelämnade alternativ</div>'
+      + '<div class="rl-applies" style="margin-bottom:6px">De bryter mot ett krav enligt sina egna uppgifter. Återbruk står först, sedan nya produkter med lägst klimatpåverkan först.</div><ul class="rl-left">'
+      + bort.map(b => {
+        const amnen = (b.krav || []).map(id => byId[id] ? byId[id].amne : id).join('; ');
+        return '<li><span class="rl-left-name">' + esc(b.namn) + '</span>' + (b.agare ? ' (' + esc(b.agare) + ')' : '')
+          + (b.kalla === 'Palats' ? ', återbruk på Palats' : '')
+          + '<div class="rl-applies">Bryter mot ' + esc(amnen) + (b.not ? '. ' + esc(b.not) : '') + '</div></li>';
+      }).join('') + '</ul>';
+    if (antal > bort.length) html += '<div class="rl-applies">Och ' + (antal - bort.length) + ' till av samma skäl.</div>';
+  }
+  return html + '</div></details>';
+}
+
+// One alternative's outcome against the component's requirements, under its
+// name. Unclear is said in words, with the reason; a pass is a quiet line.
+function riktlinjeMarkHtml(alt, block) {
+  const utfall = (alt && Array.isArray(alt.riktlinjer)) ? alt.riktlinjer : [];
+  if (!utfall.length) return '';
+  const byId = {};
+  ((block && block.krav) || []).forEach(k => { byId[k.id] = k; });
+  const amne = u => byId[u.krav] ? byId[u.krav].amne : u.krav;
+  const oklara = utfall.filter(u => u.utfall === 'oklart' || u.utfall === 'bryter');
+  if (oklara.length) {
+    return oklara.map(u => '<div class="rl-mark rl-mark-oklart">Oklart mot riktlinjerna (' + esc(amne(u)) + ').'
+      + (u.not ? ' ' + esc(u.not) : '') + '</div>').join('');
+  }
+  const ok = utfall.filter(u => u.utfall === 'uppfyller');
+  if (!ok.length) return '';
+  return '<div class="rl-mark">Uppfyller riktlinjerna (' + esc(ok.map(amne).join('; ')) + ').</div>';
+}
+
 function intakeSummary(project) {
   // "behålls" next to a part the user keeps, so it shows already here that it
   // was heard (Daniel had to say it three times, 2026-12-14).
@@ -2935,6 +3105,7 @@ function intakeSummary(project) {
   let text = '**' + project.building_type + '**, ' + project.area_bta + ' m²'
     + (project.construction_year ? ', byggår ' + project.construction_year : '')
     + '\n\n**Komponenter:**\n' + compList;
+  text += riktlinjerChatText(project.riktlinjer);
   const asks = shownQuestions(project);
   let hint;
   if (asks.length) {
@@ -4539,7 +4710,7 @@ async function generateReport() {
     // disagree about which numbers were replaced. The baseline goes along so
     // the server can fill in a component the browser had no alternatives for,
     // and the report can name the material each default stands on.
-    const r = await authFetch('/api/report', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({project: state.project, selections: sels, overrides: state.overrides, baseline: state.baseline})});
+    const r = await authFetch('/api/report', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({project: state.project, selections: sels, overrides: state.overrides, baseline: state.baseline, alternatives: state.alternatives})});
     const d = await r.json();
     if (lateReply(epoch)) return;
     if (d.error) {
@@ -5561,6 +5732,7 @@ function projektHtml(st, cfg) {
     html += '<div class="cell-add"><button id="addCompBtn" type="button">L\u00e4gg till komponent</button></div>';
   }
   html += '</div>';
+  html += riktlinjerCardHtml(d.riktlinjer);
   if (d.description) {
     html += '<div class="comp-card" style="margin-top:12px"><div class="comp-card-header"><h3>Beskrivning</h3></div><div style="padding:12px 16px;font-size:14px;color:var(--kk-gray-500);line-height:1.5">' + esc(d.description) + '</div></div>';
   }
@@ -6314,7 +6486,7 @@ function altProductRowHtml(entry, ctx, gattr, open) {
   let html = '<tr class="alt-row group-item' + (isSel ? ' selected' : '') + '" data-alt="' + i + '"' + gattr + hidden + '>' +
     '<td><input type="radio" name="' + cid + '"' + (isSel && pickIdx < 0 ? ' checked' : '') + '></td>' +
     '<td>' + getTypeBadge(alt) + '</td>' +
-    '<td style="font-weight:500;padding-left:22px">' + esc(alt.name) + stockNote(alt, pc) + pickControls(cid, i, alt, pickable, pickIdx, ctx.curPicks, pc) + '</td>' +
+    '<td style="font-weight:500;padding-left:22px">' + esc(alt.name) + stockNote(alt, pc) + riktlinjeMarkHtml(alt, comp.riktlinjer) + pickControls(cid, i, alt, pickable, pickIdx, ctx.curPicks, pc) + '</td>' +
     '<td style="font-size:12px">' + gwpBasisBadge(alt) + formatSource(alt.source, alt.url) + '</td>' +
     '<td style="text-align:right">' + Math.round(alt.co2e_kg) + ' <span style="color:' + (saving >= 0 ? 'var(--kk-saving)' : 'var(--kk-dark-red)') + ';font-size:12px">' + (saving >= 0 ? '↓' : '↑') + Math.abs(saving) + '%</span></td>' +
     '<td style="text-align:right">' + costCell + '</td>' +
@@ -6463,7 +6635,8 @@ function alternativHtml(st, cfg) {
     // Whether the component has a choice, and the way back from one. No choice
     // is a state of its own, not a gap: the component counts as conventional.
     const choiceStatus = '<div class="choice-status" data-comp="' + esc(comp.component_id) + '">' + choiceStatusHtml(st, comp.component_id) + '</div>';
-    const header = '<h3>' + esc(comp.component_name) + '</h3>' + (qtyLabel ? '<div class="alt-qty-line">Antal: ' + qtyLabel + '</div>' : '') + choiceStatus + usageBlock;
+    const header = '<h3>' + esc(comp.component_name) + '</h3>' + (qtyLabel ? '<div class="alt-qty-line">Antal: ' + qtyLabel + '</div>' : '') + choiceStatus + usageBlock
+      + riktlinjeBlockHtml(comp.riktlinjer);
     const curSel = st.selections[comp.component_id];
     const curPicks = (curSel && curSel.selected_alternative && Array.isArray(curSel.selected_alternative.picks))
       ? curSel.selected_alternative.picks : [];

@@ -52,11 +52,10 @@
    "text": "Grundprincipen är att följande fraktioner ska kunna lämnas i ett och samma källsorteringshus/utrymme. OBS! Grovsopor, typ lastpallar och möbler, ska inte lämnas i huset/utrymmet, utan hanteras av verksamheten på annat sätt.\n• Matavfall (biologiskt avfall)\n• Restavfall (osorterat brännbart)\n• Wellpapp\n• Pappersförpackningar\n• Tidningar/broschyrer/kontorspapper\n• Plastförpackningar\n• Metallförpackningar\n• Glasförpackningar (färgat och ofärgat)\n• Ljuskällor, småbatterier och småelektronik\n• Deponi (dricksglas, spegelglas, fönsterglas, keramik, porslin, proppar och liknande)\n• Mindre metallskrot (bestick, spikar, kastrullar och liknande)."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/foljande-fraktioner-ska-sorteras/och-underjordsbehallare",
+   "id": "avfall-och-kallsortering/systemutformning/placering-av-kallsorteringshus-och-underjordsbehallare",
    "path": [
     "SYSTEMUTFORMNING",
-    "FÖLJANDE FRAKTIONER SKA SORTERAS",
-    "OCH UNDERJORDSBEHÅLLARE"
+    "PLACERING AV KÄLLSORTERINGSHUS OCH UNDERJORDSBEHÅLLARE"
    ],
    "text": "• Av sanitära skäl bör källsorteringshuset och underjordsbehållare inte placeras i närhet av huvudentré.\n• Källsorteringshuset och underjordsbehållare ska placeras på ett för verksamheten acceptabelt avstånd enligt principen ”lika nära för alla”.\n• Underjordsbehållare ska inte placeras närmare än 1,5 meter från närmaste byggnad, takutsprång, skärmtak staket eller liknande. Fri höjd ska råda för att den ska kunna tömmas av kranbil. Marken, ca 0,5 meter, runt underjordsbehållaren ska vara hårdbelagd.\n• Av säkerhetsskäl ska källsorteringshus och underjordsbehållare placeras utanför ”staketet”, framför allt när det gäller skolor. Sopbilens angöringsplats ska kunna nås utan backmoment och endast via tillåtna tillfartsvägar.\n• Källsorteringshuset ska placeras på en något förhöjd marknivå för att undvika att dagvatten rinner in och blir stående. Om detta inte är möjligt ska dagvattenbrunn installeras eller annan funktion som leder bort dagvatten. Beslutas i samråd med beställaren."
   },
@@ -77,83 +76,83 @@
    "text": "• Källsorteringshus/utrymme och underjordsbehållare ska vara tillgängligt för leverantör oavsett dag och tid på dygnet oberoende av verksamhetens arbetstider."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/storlek",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/storlek",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "STORLEK"
    ],
    "text": "• Storleken på källsorteringshuset/utrymmet ska anpassas till den verksamhet som ska bedrivas men bör invändigt inte understiga 20 kvadratmeter eller överstiga 30 kvadratmeter."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/mark",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/mark",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "MARK"
    ],
    "text": "• De markytor, både invändigt och utvändigt, som används av verksamhet och leverantör ska vara hårdbelagda.\n• Invändigt kan betongplattor eller redan befintlig hårdbelagd yta med fördel användas.\n• Trottoarkanter i anslutning till källsorteringen ska undvikas av arbetsmiljöskäl. Likaså ska lutningar undvikas där så är möjligt. Detta gäller både vid renovering/ombyggnad och vid nybyggnad."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/bygg",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/bygg",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "BYGG"
    ],
    "text": "• Plintgrund\n• Trästomme\n• Häng- och stuprännor i belagd förzinkad plåt.\n• Plåt- eller papptak. Minst 4 mm tjockt, mekaniskt fastsatt och skarvsvetsad.\n• Plåtdörr (Bredd K10.) med en tröskelfri dörröppning. Om inte detta är möjligt ska nivåskillnaden utjämnas med exempelvis en plåt.\n• Endast en dörr ska leda till källsorteringshuset/utrymmet.\n• Dörrstopp i form av ett ”ben” som fälls ner.\n• Snörasskydd (om nödvändigt).\n• Invändig beklädnad ej nödvändig. Träbeklädning är att föredra.\n• Hyllor ska ej sättas upp.\n• Luftrengörare ska INTE monteras upp."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/bygg/el",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/bygg/el",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "BYGG",
     "EL"
    ],
    "text": "• Belysning invändigt ska utgöras av två lysrörsarmaturer som tänds via rörelsesensor.\n• En utvändig armatur ska monteras intill dörr och styras av ett skymningsrelä."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/ventilation",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/ventilation",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "VENTILATION"
    ],
    "text": "• Självdrag."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/ventilation/vatten",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/ventilation/vatten",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "VENTILATION",
     "VATTEN"
    ],
    "text": "• Inget vatten."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/varme",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/varme",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "VÄRME"
    ],
    "text": "• Ingen uppvärmning."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/kyla",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/kyla",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "KYLA"
    ],
    "text": "• Ingen kyla."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/beslagning",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/beslagning",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "BESLAGNING"
    ],
    "text": "• Husen bör i första hand anslutas till passersystem, i andra hand till fastighetens låsschema."
   },
   {
-   "id": "avfall-och-kallsortering/systemutformning/skylt",
+   "id": "avfall-och-kallsortering/utformning-av-kallsorteringshus/skylt",
    "path": [
-    "SYSTEMUTFORMNING",
+    "UTFORMNING AV KÄLLSORTERINGSHUS",
     "SKYLT"
    ],
    "text": "• Skylt med texten ”KÄLLSORTERINGSHUS” monteras antingen vid sidan av dörren eller på dörren.\n• Där källsorteringen placeras i andra utrymmen används texten ”KÄLLSORTERING” på dörr som leder till utrymmet.\n• Skyltens utformning ska anpassas till byggnadernas skyltsystem.\n• Skylt, ”Parkera ej framför dörren”, ska monteras på dörren.\nKarlstads kommun, teknik- och fastighetsförvaltningen, 651 84 Karlstad. Tel: 054-540 00 00. E-post: karlstadskommun@karlstad.se Webbplats: karlstad.se"

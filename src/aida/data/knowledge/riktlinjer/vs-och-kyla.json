@@ -329,10 +329,9 @@
    "text": "• Vid nöddusch ska det finnas golvbrunn.\n• Golvbrunn får inte placeras under fläktaggregat eller dylikt.\n• I rum med golvbrunn ska tappställe finnas.\n• I driftutrymme ska tappställe med utslagsback samt slanghylla monteras.\n• Golvbrunnar som inte nyttjas veckovis ska utföras med luktstopp.\n• Fläktrum och UC ska alltid förses med NOOD-golvbrunn.\n• Alla golvbrunnar i produktionskök utförs i rostfritt."
   },
   {
-   "id": "vs-och-kyla/brunnar-och-rannor/klammer",
+   "id": "vs-och-kyla/rorupphangningar-och-klammer",
    "path": [
-    "BRUNNAR OCH RÄNNOR",
-    "KLAMMER"
+    "RÖRUPPHÄNGNINGAR OCH KLAMMER"
    ],
    "text": "• Vid rörgenomföring i vägg eller bjälklag ska godkänd täckbricka monteras."
   },
@@ -344,98 +343,97 @@
    "text": "• Tappvatten- och värmesystem ska förses med avstängningsventiler i sådan omfattning att service av installationer kan ske utan att hela anläggningen berörs.\n• Före varje sanitär apparat, blandare och dylikt, alternativt badrum/WC, ska föravstängningsventiler monteras.\n• Ventilställdon ska vara försett med handmanöverdon och lägesindikering som samordnas med styrentreprenör, om separat verktyg krävs ska detta kedjas fast vid ställdonet.\n• VVS-system ska förses med injusteringsventiler i sådan omfattning att injustering av samtliga delar kan ske.\n• Injusteringsventiler ska vara försedda med mätuttag.\n• Värmegrupper förses med tillopp samt returgivare."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/expansionskarl",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/expansionskarl",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "EXPANSIONSKÄRL"
    ],
    "text": "• Före expansionskärl ska avstängningsventil samt avtappningsventil monteras för avtappning av kärlet.\n• Expansionskärl ska förses med manometer samt en tryckgivare som levereras av styrentreprenören.\n• Mindre expansionskärl ska anslutas med löpande mutter och i demonteringsvänlig höjd.\n• Ett protokoll med inställt förtryck och drifttryck bifogas i drift- och skötseldokumenten.\n• Expansionskärl ska märkas med projekterat förtryck."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/avluftare",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/avluftare",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "AVLUFTARE"
    ],
    "text": "• Automatiska undertrycksavgasare och magnetitfilter monteras på huvudledningen. Undertrycksavgasaren ska förses med summalarmsutgång.\n• Luftningar ska utföras med rörförstoringar och neddragen ledning på vägg med lättåtkomlig kulventil ”manuella klockor”.\n• Luftningar ska vara placerade så att de är åtkomliga ifrån en stege som är max 2 meter hög.\n• Automatiska klockor får inte placeras ovan undertak.\n• Före automatisk avluftare ska avstängningsventil monteras.\n• Avsättningar för möjlighet till delflödesavgasning eller annan rengöringsutrustning ska göras på returledning före cirkulationspump i UC då det inte blir någon undertrycksavgasare i anläggningen. Två avstängningsventiler DN25 med minsta avstånd på c/c 500 millimeter monteras.\n• Automatisk avluftning utförs med backventil."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/smutsfilter",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/smutsfilter",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "SMUTSFILTER"
    ],
    "text": "• Smutsfilter med magnetitfälla ska monteras före apparater såsom växlare, värmepump och liknande.\n• Smutsfilter ska monteras servicevänligt i huvudledningar i värme- och kylsystem.\n• Smutsfilter ska förses med manometer och avtappningsledning med avstängningsventil."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/blandingskarl",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/blandingskarl",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "BLANDINGSKÄRL"
    ],
    "text": "• Blandningskärl ska märkas med medietyp och koncentration."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/radiatorer",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/radiatorer",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "RADIATORER"
    ],
    "text": "• I skolor, idrottshallar, trapphus, gruppboenden/särskilda boenden och liknande lokaler ska radiatorer vara försedda med vandalsäker termostat och förstärkt upphängning. Gäller dock inte lokaler där endast lärare och personal vistas.\n• Radiatorer och konvektorer monteras med hänsyn till åtkomst för till exempel städning.\n• Radiatorer i storkök ska vara av hygien typ."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/tvattstall-och-tvattrannor",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/tvattstall-och-tvattrannor",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "TVÄTTSTÄLL OCH TVÄTTRÄNNOR"
    ],
    "text": "• Tvättställsavlopp ansluts i vägg där så är möjligt.\n• I elevtoaletter monteras beröringsfria blandare efter samråd med beställare.\n• Vid montering av beröringsfria blandare ska de anslutas med fast (ej stickpropp och ej batteri) elanslutning."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/klosetter",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/klosetter",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "KLOSETTER"
    ],
    "text": "• Vid befintliga/äldre avloppsstammar ska spolning från WC-stol vara minst 6 liter per spolning.\n• Vattenklosett utförs med dolt vattenlås.\n• Om vägghängd modell används ska modellen vara av utanpåliggande cistern.\n• Ej limmade klosetter på plastmatta."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/klosetter/utslagsbackar",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/diskbankar-tvattbankar-och-utslagsbackar",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
-    "KLOSETTER",
-    "UTSLAGSBACKAR"
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
+    "DISKBÄNKAR, TVÄTTBÄNKAR OCH UTSLAGSBACKAR"
    ],
    "text": "• Utslagsback förses med stänkskydd.\n• Utslagsback i allmänna utrymmen ska monteras på förstärkta konsoler."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/blandare-och-tappventiler",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/blandare-och-tappventiler",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "BLANDARE OCH TAPPVENTILER"
    ],
    "text": "• Köksblandare med diskmaskinsavstängning monteras endast där tillhörande apparatur ska installeras och fram till att installation sker ska ledning förses med metallpropp.\n• I skolor och idrottshallar eller andra utsatta platser ska duscharna vara elektroniskt styrda med förblandat vatten och endast tryckknapp eller rörelsevakt och duschhuvud synliga.\n• En tappvattenventil monteras för städ på kallvattnet i duschutrymmen (ej blandat vatten).\n• Vid äldreboende ska duschslangar vara dränerade (legionellasäkrade).\n• Skyddsblandare ska monteras på nöd-och ögonduschar.\n• Vid utanpåliggande rördragning ska vattenanslutning till duschblandare ske ovanifrån."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/provning",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/provning",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "PROVNING"
    ],
    "text": "• Samtliga system ska provas och dokumenteras i provningsprotokoll.\n• Samordnad provning ska utföras.\n• Vid enskilt vatten ska alltid vattenprov genomföras innan anläggningen tas i drift."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/injustering",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/injustering",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "INJUSTERING"
    ],
    "text": "• Metod och omfattning av injustering avgörs vid projektering och anges i förfrågningsunderlag och bygghandling.\n• Injusteringsvärden anges i protokoll och på ritning.\n• Tappvattensystem i utrymmen för förskolor, LSS, demensboende etcetera ska blandare temperaturbegränsas till 38°C."
   },
   {
-   "id": "vs-och-kyla/ventiler-och-shuntgrupper/demontering-och-rivning",
+   "id": "vs-och-kyla/avluftare-och-smutsavskiljare/demontering-och-rivning",
    "path": [
-    "VENTILER OCH SHUNTGRUPPER",
+    "AVLUFTARE OCH SMUTSAVSKILJARE",
     "DEMONTERING OCH RIVNING"
    ],
    "text": "• Vid demontering av tappvattenrörledningar ska stick ersättas med ett rakstycke.\n• Vid rivning av avlopp i golv ska tätning utföras på så sätt att fukt och luktsäkerhet erhålls.\n• Utred i projektet vilka rörinstallationer som ska demonteras och återanvändas. Återanvändning av material ska ske i samråd med beställaren.\n• Miljöfarligt avfall ska om möjligt återvinnas.\nKarlstads kommun, teknik- och fastighetsförvaltningen, 651 84 Karlstad. Tel: 054-540 00 00. E-post: karlstadskommun@karlstad.se Webbplats: karlstad.se"

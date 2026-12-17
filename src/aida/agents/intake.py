@@ -19,6 +19,7 @@ from aida.api_client import (
     get_client,
     remaining_budget,
 )
+from aida import riktlinjekrav
 from aida.data.byggdelsrecept import expand as expand_recipes
 from aida.data.climate_data import canonical_category
 from aida.llm_json import ModelOutputError, extract_json_object
@@ -534,7 +535,17 @@ def run_intake(description: str, attachments: list[dict] | None = None) -> dict:
     data = _extract(client, description, attachments or [], started_at)
     if data.get("clarification_needed"):
         return data
-    return expand_recipes(add_usage_context(data, description, started_at))
+    data = expand_recipes(add_usage_context(data, description, started_at))
+    # Karlstad's byggriktlinjer for the plan (DECISIONS 30): which
+    # requirements apply to which component, quoted with their source. Rides
+    # on the project dict; recomputed wherever the project changes
+    # (mutations.build_state_updates). Deterministic, no model call.
+    try:
+        data["riktlinjer"] = riktlinjekrav.planering(data)
+    except Exception:  # noqa: BLE001
+        # The plan is an addition to the intake, never a reason it fails.
+        logger.exception("Guideline plan failed in intake")
+    return data
 
 
 def main():

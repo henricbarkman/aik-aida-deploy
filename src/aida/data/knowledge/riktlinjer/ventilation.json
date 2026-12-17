@@ -88,45 +88,45 @@
    "text": "• OVK ska alltid utföras efter en nyinstallation och/eller en systemförändring i ett befintligt system.\n• Intyg om godkänd OVK besiktning ska anslås av entreprenören på en av beställaren angiven plats i byggnaden inför slutbesiktning."
   },
   {
-   "id": "ventilation/luftbehandlingssystem/allmanventilationssystem/emissionsventilation",
+   "id": "ventilation/systemutformning-luftbehandlingssystem/allmanventilationssystem/emissionsventilation",
    "path": [
-    "LUFTBEHANDLINGSSYSTEM",
+    "SYSTEMUTFORMNING LUFTBEHANDLINGSSYSTEM",
     "ALLMÄNVENTILATIONSSYSTEM",
     "Emissionsventilation"
    ],
    "text": "• Första driftåret ska ventilationsaggregaten köras 24/7 för att ventilera bort emissioner. Tider utöver vanlig tidkanal ska aggregatet gå på minflöde. Luftentreprenören ska lämna minflöden till styr- och övervakningsentreprenören som skapar en tidkanal för emissionsventilation."
   },
   {
-   "id": "ventilation/luftbehandlingssystem/allmanventilationssystem/omblandande-system",
+   "id": "ventilation/systemutformning-luftbehandlingssystem/allmanventilationssystem/omblandande-system",
    "path": [
-    "LUFTBEHANDLINGSSYSTEM",
+    "SYSTEMUTFORMNING LUFTBEHANDLINGSSYSTEM",
     "ALLMÄNVENTILATIONSSYSTEM",
     "Omblandande system"
    ],
    "text": "• Ventilationssystem ska i första hand utföras som omblandande system."
   },
   {
-   "id": "ventilation/luftbehandlingssystem/allmanventilationssystem/behovsstyrt-system",
+   "id": "ventilation/systemutformning-luftbehandlingssystem/allmanventilationssystem/behovsstyrt-system",
    "path": [
-    "LUFTBEHANDLINGSSYSTEM",
+    "SYSTEMUTFORMNING LUFTBEHANDLINGSSYSTEM",
     "ALLMÄNVENTILATIONSSYSTEM",
     "Behovsstyrt system"
    ],
    "text": "• Ventilationssystem ska utföras behovsstyrd där så är lämpligt, till exempel VAV, sektionering med tidkanaler eller närvaro. Beslut tas i samråd med beställaren. Beakta systemuppbyggnad med hänsyn till verksamheternas användningstider.\n• Vid behovsstyrning av luftflöden ska anläggningen dimensioneras så att alla projekterade luftflöden kan erhållas samtidigt."
   },
   {
-   "id": "ventilation/luftbehandlingssystem/allmanventilationssystem/status-pa-befintlig-anlaggning",
+   "id": "ventilation/systemutformning-luftbehandlingssystem/allmanventilationssystem/status-pa-befintlig-anlaggning",
    "path": [
-    "LUFTBEHANDLINGSSYSTEM",
+    "SYSTEMUTFORMNING LUFTBEHANDLINGSSYSTEM",
     "ALLMÄNVENTILATIONSSYSTEM",
     "Status på befintlig anläggning"
    ],
    "text": "• Befintliga anläggningars status ska undersökas innan ombyggnad eller åtgärd. I undersökningen ska verksamheternas nuvarande personbelastning beaktas.\n• Undersökningen ska ligga till grund för projekteringsåtgärder.\n• Mätning av flöden och tryck ska göras innan ingrepp i befintliga system sker."
   },
   {
-   "id": "ventilation/luftbehandlingssystem/allmanventilationssystem/kyla",
+   "id": "ventilation/systemutformning-luftbehandlingssystem/allmanventilationssystem/kyla",
    "path": [
-    "LUFTBEHANDLINGSSYSTEM",
+    "SYSTEMUTFORMNING LUFTBEHANDLINGSSYSTEM",
     "ALLMÄNVENTILATIONSSYSTEM",
     "Kyla"
    ],
@@ -325,11 +325,10 @@
    "text": "• Flöde, tryck, och spjällbladets läge ska märkas på injusteringsspjäll.\n• Flöde ska anges på ritning.\n• Pil med luftriktning samt text ”frånluft/tilluft” monteras vid injusteringsspjäll."
   },
   {
-   "id": "ventilation/luftbehandlings-aggregat/luftspjall/brandgasspjall",
+   "id": "ventilation/luftbehandlings-aggregat/motorspjall-och-brandgasspjall",
    "path": [
     "LUFTBEHANDLINGS-AGGREGAT",
-    "LUFTSPJÄLL",
-    "BRANDGASSPJÄLL"
+    "MOTORSPJÄLL OCH BRANDGASSPJÄLL"
    ],
    "text": "• Spjäll med brandfunktion ska vara typgodkända med påmonterade ställdon.\n• Spjäll med motorställdon forcering, brandspjäll med mera ska monteras så att spjällets läge enkelt kan avläsas."
   },

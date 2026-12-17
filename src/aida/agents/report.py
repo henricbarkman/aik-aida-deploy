@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import sys
 from datetime import date
 
@@ -76,9 +77,12 @@ REGLER:
 
 def generate_report_markdown(
     project: Project, selections: Selections, overrides: dict | None = None,
-    baseline: dict | None = None,
+    baseline: dict | None = None, alternatives: dict | None = None,
 ) -> str:
     """Generate a markdown report from project and selections.
+
+    ``alternatives`` (the alternatives step's result as the client holds it)
+    lets the guideline section say which alternatives were left out and why.
 
     Reuse figures cover the full component quantity even when Palats holds
     fewer units. Henric settled that on 2026-08-15: Aida plans early and stock
@@ -163,6 +167,13 @@ Skriv en komplett rapport i markdown. Inkludera disclaimer om att detta är upps
         markdown = markdown.rstrip() + "\n\n" + render_estimated_price_caveats(estimated_prices)
     if override_rows:
         markdown = markdown.rstrip() + "\n\n" + render_override_caveats(override_rows)
+    try:
+        markdown = markdown.rstrip() + "\n\n" + render_riktlinjer(project, selections, alternatives)
+    except Exception:  # noqa: BLE001
+        # A report without the guideline section, said so, rather than no report.
+        logging.getLogger(__name__).exception("Guideline section failed")
+        markdown = markdown.rstrip() + ("\n\n## Karlstads byggriktlinjer\n\nAvsnittet kunde inte "
+                                        "tas fram den här gången. Generera rapporten igen.\n")
     return markdown
 
 
@@ -805,6 +816,116 @@ def render_override_caveats(rows: list[dict]) -> str:
         "| Komponent | Fält | Angivet värde | Anteckning |\n|---|---|---|---|\n"
         f"{body}\n"
     )
+
+
+_UTFALL_TEXT = {"uppfyller": "Uppfyller", "oklart": "Oklart", "bryter": "Bryter"}
+
+
+def render_riktlinjer(project: Project, selections: Selections,
+                      alternatives: dict | None = None) -> str:
+    """Karlstads byggriktlinjer in the report (DECISIONS 30): what each chosen
+    alternative's own data says, what was left out and against which
+    requirement, what has to be checked in the procurement, and the
+    requirements for the whole project. Every requirement is quoted word for
+    word with document, edition and section.
+
+    Deterministic, like the caveats: a requirement the document attributes
+    to the guidelines must be one that is there, so the model does not write
+    this part. The left-out rows come from the alternatives step
+    (``alternatives``); a client that does not send it gets the rest.
+    """
+    from aida import riktlinjekrav as rk
+
+    plan = rk.planering(project)
+    by_comp_alt = {}
+    for comp in (alternatives or {}).get("components", []) or []:
+        if isinstance(comp, dict) and isinstance(comp.get("riktlinjer"), dict):
+            by_comp_alt[comp.get("component_id")] = comp
+
+    lines = [
+        "## Karlstads byggriktlinjer",
+        "",
+        f"Förslagen är lästa mot Karlstads byggriktlinjer, utgåva {rk.UTGAVA} (Aidas "
+        f"regeluppsättning {rk.VERSION}, {rk.VERSION_DATUM}). Baslinjen räknas utan "
+        "riktlinjerna. Ett alternativ som enligt sina egna uppgifter bryter mot ett krav "
+        "visas inte; ett där uppgifterna inte räcker är märkt oklart. Citaten är ordagranna.",
+    ]
+
+    comps_by_id = {getattr(c, "id", None): c for c in (getattr(project, "components", None) or [])}
+    rows = []
+    for sel in selections.components:
+        alt = sel.selected_alternative or {}
+        utfall = alt.get("riktlinjer")
+        fore = False
+        if utfall is None and alt.get("name") and alt.get("name") != "Baslinje" \
+                and sel.id in comps_by_id:
+            # A choice made before the alternatives carried their outcomes
+            # (an analysis from before DECISIONS 30) is read here, by name,
+            # with the same rules. It was never filtered, so it can break one.
+            utfall = rk.bedom_rad(rk.rad_fran_alternativ(alt),
+                                  rk.lage_for(comps_by_id[sel.id], project))
+            fore = True
+        utfall = utfall or []
+        status = rk.samlat(utfall)
+        if not status:
+            continue
+        notes = " ".join(dict.fromkeys(u.get("not", "") for u in utfall if u.get("not")))
+        if fore:
+            notes = ("Valt innan förslagen lästes mot riktlinjerna, bedömt på namnet. " + notes).strip()
+        rows.append(f"| {cell(sel.name)} | {cell(alt.get('name', ''))} | "
+                    f"{_UTFALL_TEXT.get(status, status)} | {cell(notes)} |")
+    if rows:
+        lines += ["", "### Valda alternativ mot kraven", "",
+                  "| Komponent | Valt alternativ | Utfall | Vad raden säger |",
+                  "|---|---|---|---|", *rows]
+
+    left_out = []
+    for comp in by_comp_alt.values():
+        block = comp["riktlinjer"]
+        n = block.get("bortvalda_antal") or len(block.get("bortvalda") or [])
+        if not n:
+            continue
+        per_krav: dict[str, list[str]] = {}
+        for post in block.get("bortvalda") or []:
+            for kid in post.get("krav", []):
+                per_krav.setdefault(kid, []).append(post.get("namn", ""))
+        delar = []
+        for kid, namn in per_krav.items():
+            krav = rk.KRAV_BY_ID.get(kid)
+            if krav is None:
+                continue
+            delar.append(f"{krav.amne} (\u201d{' '.join(krav.citat)}\u201d, {krav.kalla}), "
+                         f"bland dem {', '.join(dict.fromkeys(namn))}")
+        left_out.append(f"- **{comp.get('component_name', '')}**: {n} alternativ utelämnade. "
+                        + " ".join(d + "." for d in delar))
+    if left_out:
+        lines += ["", "### Utelämnade alternativ", "", *left_out]
+
+    check, project_wide, apply = [], [], []
+    for p in plan["krav"]:
+        citat = " ".join(p["citat"])
+        komp = f" Gäller: {', '.join(p['komponenter'])}." if p["komponenter"] else ""
+        oklart = f" Oklart om det gäller: {p['not']}" if p["tillampning"] == rk.OKLART and p["not"] else (
+            f" {p['not']}" if p["not"] else "")
+        entry = f"- **{p['amne']}**: \u201d{citat}\u201d ({p['kalla']}).{komp}{oklart}"
+        if p["sort"] == rk.PROJEKT:
+            project_wide.append(entry)
+        elif p["kontroll"]:
+            check.append(entry + f" Kontroll: {p['kontroll']}")
+        else:
+            apply.append(entry)
+    if apply:
+        lines += ["", "### Krav som gäller åtgärderna", "", *apply]
+    if check:
+        lines += ["", "### Krav att kontrollera i upphandlingen",
+                  "", "Katalogens uppgifter räcker inte för att avgöra de här kraven.", "", *check]
+    if project_wide:
+        lines += ["", "### Krav för hela projektet", "", *project_wide]
+    if plan["bryter"]:
+        lines += ["", "### Planerade åtgärder som bryter mot ett krav", ""]
+        for b in plan["bryter"]:
+            lines.append(f"- **{b['komponent']}**: {b['amne']}. {b['not']}")
+    return "\n".join(lines) + "\n"
 
 
 def _override_prompt_block(rows: list[dict]) -> str:

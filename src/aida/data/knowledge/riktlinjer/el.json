@@ -123,25 +123,25 @@
    "text": "• Jordfelsbrytare/personskyddsbrytare ska vara försedda med automatisk återstart (självåterställning) efter tillfälligt fel samt avbrottsfri motionering (självtestfunktion).\n• Jordfelsbrytare ska vara försedda med signalkontakt för felindikering.\n• Larm från jordfelsbrytare kopplas upp mot överordnat system (kopplas i serie per central och som B-larm).\n• Jordfelsbrytare ska vara stötströmssäkra och av typ A.\n• Jordfelsbrytare som kopplas i serie ska vara selektiva.\n• Vägguttag som matar apparater ingående i säkerhetsanläggningar ska ej föregås av jordfelsbrytare.\n• Vägguttag och CEE-uttag som ej matas via jordfelsbrytare (speciella undantag) ska märkas upp med texten ”Ej kopplat via jordfelsbrytare” och dokumenterad riskanalys ska utföras.\n• Kyl respektive frys ska föregås av egna jordfelsbrytare i produktionskök och mottagningskök i övrigt samordnas det med projektet och berörd verksamhet\n• Lämplig sektionering ska alltid beaktas för att undvika ofrivillig frånkoppling.\n• I vissa utrymmen (till exempel produktionskök och mottagningskök) kan det vara aktuellt att förutom uttag även skydda fast anslutna apparater via jordfelsbrytare. Samordnas med projektet, berörd verksamhet och tillverkarens rekommendationer."
   },
   {
-   "id": "el/relaer-och-skydd/kopplingsutrustningar",
+   "id": "el/kopplingsutrustningar-och-elkopplare/kopplingsutrustningar",
    "path": [
-    "RELÄER OCH SKYDD",
+    "KOPPLINGSUTRUSTNINGAR OCH ELKOPPLARE",
     "KOPPLINGSUTRUSTNINGAR"
    ],
    "text": "• Vid avsäkring > 63A ska effektbrytare av pluggintyp användas. Undantag för till exempel överspänningsskydd och markskåp utomhus.\n• Effektbrytare ska vara försedda med elektroniskt reläskydd (LSI).\n• Effektbrytare ska vara försedda med utdragbar låsanordning på vredet/vippa.\n• Effektbrytare ska förses med skylt med Kabeltyp, area, längd, inställt värde och matande objekt.\n• Varje elcentral ska ha en huvudbrytare.\n• Varje grupp med diazedsäkringar typ GIII ska föregås av brytare.\n• Grupper inklusive N och PE ska anslutas till radplint med skruvanslutning och skärm ansluts till jordskena med skruvanslutning.\n• Reservutrymme ska vara minst 25% vid färdig anläggning både vid nybyggnad och utbyte av utrustning.\n• Elcentraler ska vara i plåtkapslat utförande. Kabelfläns ska ha minst 25% reservutrymme.\n• För utgående grupper ska det finnas minst 20% reservsäkringar i kopplingsutrustning, dock minst tre säkringar av varje levererad storlek.\n• Elcentraler förses med proppskåp för reservsäkringar (Diazed), dock minst tre av varje levererad storlek.\n• Kabelfack ska ha bredden minst 600 mm.\n• Ställverk ska vara försedda med ljusbågsvakter. Ljusbågsvakt ska kunna ställas av manuellt med omkopplare.\n• Driftrum med anslutning 400 A. och större ska förses med ljusbågsvakt om riskanalysen kräver det. Ljusbågsvakten ska kunna ställas av manuellt med omkopplare.\n• Ställverk ska vara försedda med förreglade jordningskopplare.\n• I ställverksrum ska det finnas nödbrytare monterad vid utgångarna.\n• I ställverksrum ska larm kopplas upp från apparater i ställverk (effektbrytare, ljusbågsvakter, nödbrytning, hjälpkraft, överspänningsskydd, avställd ljusbågsvakt med mera) till larmtablå. Från larmtablå ska A- och B-larm kopplas upp till överordnat system.\n• Apparater i ställverk och larmtablå ska matas med hjälpkraft. Hjälpkraft ska fungera i minst åtta timmar vid strömavbrott. Batterier ska ha minst tio års livslängd.\n• Ställverk ska vara försedda med multiinstrument (TRMS) för indikering av ström, spänning, frekvens, effekt för respektive fas och nolla.\n• Märkström på N-skena i ställverk ska vara 100% av fasskenorna.\n• Vid utlöst inkommande effektbrytare (huvudbrytare) i ställverk på grund av fel i anläggningen ska överliggande effektbrytare i matande ställverk lösa.\n• Reläskydd i effektbrytare ska ha egen hjälpspänning (får ej strömförsörjas via egen strömtransformator)."
   },
   {
-   "id": "el/relaer-och-skydd/sakerhetsbrytare-for-hogst-1-kv",
+   "id": "el/kopplingsutrustningar-och-elkopplare/sakerhetsbrytare-for-hogst-1-kv",
    "path": [
-    "RELÄER OCH SKYDD",
+    "KOPPLINGSUTRUSTNINGAR OCH ELKOPPLARE",
     "SÄKERHETSBRYTARE FÖR HÖGST 1 KV"
    ],
    "text": "• Säkerhetsbrytare ska vara försedd med hjälpkontakt där behov av larm finns.\n• Säkerhetsbrytare monterad utomhus ska förses med kabelförskruvning och vid behov väderskydd."
   },
   {
-   "id": "el/relaer-och-skydd/kabelmarkskap",
+   "id": "el/kopplingsutrustningar-och-elkopplare/kabelmarkskap",
    "path": [
-    "RELÄER OCH SKYDD",
+    "KOPPLINGSUTRUSTNINGAR OCH ELKOPPLARE",
     "KABELMARKSKÅP"
    ],
    "text": "• Elservis/central utförande som markmonterat kabelskåp med tillhörande mätfack. Kabelskåp förses med säkringslastfrånskiljare.\n• Reservutrymme ska vara minst 30% vid färdig anläggning.\n• Kabelskåp ska vara utfört med cylindriskt lås typ SDC-LSE/LTC."
@@ -216,16 +216,7 @@
     "BELYSNING",
     "GENERELLT"
    ],
-   "text": "• Belysningsanläggningar ska projekteras och utformas enligt Ljus och Rum samt"
-  },
-  {
-   "id": "el/belysning/generellt/ss-en-12464-1",
-   "path": [
-    "BELYSNING",
-    "GENERELLT",
-    "SS-EN 12464-1."
-   ],
-   "text": "• Armaturer ska vara bestyckade med LED-ljuskällor.\n• LED-armaturer ska ha en livslängd L80 på minst 70 000 timmar\n• LED-armaturer ska ha en färgåtergivning Ra på minst 80.\n• I första hand ska armaturer med utbytbara LED -ljuskällor och drivdon användas.\n• Belysningsarmaturer ska lätt kunna bytas ut vid fel."
+   "text": "• Belysningsanläggningar ska projekteras och utformas enligt Ljus och Rum samt SS-EN 12464-1.\n• Armaturer ska vara bestyckade med LED-ljuskällor.\n• LED-armaturer ska ha en livslängd L80 på minst 70 000 timmar\n• LED-armaturer ska ha en färgåtergivning Ra på minst 80.\n• I första hand ska armaturer med utbytbara LED -ljuskällor och drivdon användas.\n• Belysningsarmaturer ska lätt kunna bytas ut vid fel."
   },
   {
    "id": "el/belysning/belysningsstyrning",
@@ -244,11 +235,9 @@
    "text": "• Utomhusbelysning ska sektioneras som fasadbelysning, parkbelysning, skyltbelysning och lekplatsbelysning för att kunna ljusregleras eller släckas ner var för sig.\n• Utomhusbelysning ska styras via ljusreläsignal och tidkanal via DUC. Omkopplare H-0-A placeras på samma plats."
   },
   {
-   "id": "el/belysning/utomhusbelysning/nodbelysning",
+   "id": "el/vagledande-skyltning-och-nodbelysning",
    "path": [
-    "BELYSNING",
-    "UTOMHUSBELYSNING",
-    "NÖDBELYSNING"
+    "VÄGLEDANDE SKYLTNING OCH NÖDBELYSNING"
    ],
    "text": "• Installeras med omfattning enligt brandskyddsbeskrivning.\n• Armaturer ska vara bestyckade med LED-ljuskälla.\n• Centralmatat system ska användas.\n• Växelriktare/centralapparat ska vara försedd med larmutgång som kopplas upp mot överordnat system.\n• Adresserade armaturer ska undvikas.\n• Batterier och kondensatorer i armaturerna ska undvikas i större anläggningar med fler än tio skyltar.\n• Armaturer av plast som utsätts för direkt sol och regn ska ha väderskydd.\n• Samtliga armaturer ID-märks och kontrolljournal, OR-ritning och identitetslista monteras vid det centralmatande aggregatet."
   },

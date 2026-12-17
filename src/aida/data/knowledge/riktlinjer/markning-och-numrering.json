@@ -13,153 +13,150 @@
    "text": "• Vid ombyggnader kan hänsyn behöva tas till befintliga system. Mer information finns\n• Löpnummer för system är normalt alltid tvåsiffriga. på karlstad.se\n• Vid angivelse av byggnadsnummer ska alltid huvudsystemets placering vara styrande.\n• Samma beteckningar ska användas vid märkning ute i byggnader som vid kommunikation mellan datorundercentral och datorhuvudcentral.\n• Denna riktlinje innefattar främst märkning och skyltning avseende Karlstads kommuns teknik. Information om skyltar, orienteringstavlor, informationstavlor Grafiska handbok och liknande presenteras i Karlstads kommun Grafisk handbok, finns tillgänglig på senaste version. karlstad.se"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/principer",
+   "id": "markning-och-numrering/beteckningssystemets-principer",
    "path": [
-    "ATT TÄNKA PÅ",
-    "PRINCIPER"
+    "BETECKNINGSSYSTEMETS PRINCIPER"
    ],
    "text": "Märkning av system, komponenter med mera är uppbyggt utifrån följande grundprincip:\nObjektnummer Byggnad (A–Ö) - System Löpnummer (01–99) - Komponent Löpnummer/beskrivning\nExempel: 1601A-LA01-GT4 Märkning utförs för identifiering, 1601 Frödingskolan därför krävs en A Byggnad A ändamålsenlig, samordnad och LA01 Luftbehandlingsaggregat LA01 enhetlig märkning. GT4 Temperaturgivare\nOm en komponent, utrustning eller liknande inte tillhör ett system utesluts systembeteckning enligt nedanstående exempel:\nExempel: 1601A-DS1\n1601 Frödingskolan A Byggnad A DS1 Dragskåp 1"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/objekt",
+   "id": "markning-och-numrering/beteckning-av-byggnad-och-utrymmen/objekt",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV BYGGNAD OCH UTRYMMEN",
     "OBJEKT"
    ],
    "text": "Objekten betecknas med ett fyrsiffrigt objektsnummer.\n• Information om vilket objektsnummer respektive fastighet har, fås av teknik- och fastighetsförvaltningens informationsförvaltare."
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/byggnad",
+   "id": "markning-och-numrering/beteckning-av-byggnad-och-utrymmen/byggnad",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV BYGGNAD OCH UTRYMMEN",
     "BYGGNAD"
    ],
    "text": "Varje byggnad betecknas med en bokstav. Huvudbyggnaden betecknas A, därefter B, C, och så vidare, medsols. Mark och information som är gemensam för objektet betecknas 0 (noll) där det krävs, till exempel i filnamn. Byggnadsdelar numreras 1, 2, 3, och så vidare inom en byggnad.\nÄldre byggnadsindelning får inte ändras vid ombyggnation.\nExempel på numrering:"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/plan",
+   "id": "markning-och-numrering/beteckning-av-byggnad-och-utrymmen/plan",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV BYGGNAD OCH UTRYMMEN",
     "PLAN"
    ],
    "text": "Vid nybyggnation numreras våningsplan enligt ISO 4157-1. Våningsplan 1 är första användbara våning. Takplan används då det finns installationer på taket. I befintliga byggnader ändras inte våningsplanens numrering.\nPlannamn utgörs av Plan och numret på planet, som till exempel ”Plan 01” och ”Plan 02”."
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/utrymme",
+   "id": "markning-och-numrering/beteckning-av-byggnad-och-utrymmen/utrymme",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV BYGGNAD OCH UTRYMMEN",
     "UTRYMME"
    ],
    "text": "Nybyggnation\nVid nybyggnation numreras utrymme (rum/lägenhet) medurs med början vid huvudentrén med tre siffror där första siffran motsvarar våningsplan enligt ISO 4157-2.\nRum n00 reserveras för exteriören på planet. Trappor, hissar, schakt och andra utrymmen som är vertikalt genomgående i byggnaden tilldelas samma nummer (som 199, 299, 399.) på varje plan. Företrädesvis används serie n99, n98, n97, och så vidare för att underlätta numreringen på övriga plan. Rumsnummer får utelämnas för framtida bruk eller där det är logiskt.\nLägenheter\nLägenheter numreras med prefix L och enligt formen Ln01 (där n är våningsplan).\nStörre byggnader\nVid större byggnader kan rums- och lägenhetsnummer utökas med ett tecken, som n001 och n002. Byggnadsdelar får inte användas i vid numrering av utrymmen, men kan förekomma i befintliga byggnader. I befintliga byggnader ändras normalt inte numrering av utrymmen.\nNamnsättning av utrymme\nFör information om vilka rumsnamn teknik- och fastighetsförvaltningen använder för respektive utrymme, se förteckning längst bak i denna riktlinje.\nExempel på numrering och namnsättning:\nNummer Namn Förklaring 302 Korridor Stagnellska, Stjärnhuset, korridor, plan 3 399 Hiss Stagnellska, Stjärnhuset, hiss, plan 3 L302 Lägenhet Stagnellska, Stjärnhuset, lägenhet 2, plan 3\nVid om- och tillbyggnader ska numrering av utrymmen och lägenheter alltid ske i samråd med Karlstads kommun. Generellt gäller att tillkommande rum, exempelvis vid tillbyggnad, ges första lediga nummer efter det sista i serien. Vid delning av rum tilldelas normalt det nya rummet samma rumsnummer som det ursprungliga rummet följt av en bokstav som tilläggsbeteckning (A, B, och så vidare). Nummerserien bör inte brytas eftersom allmänheten ofta besöker våra lokaler."
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/utrymme/komponenter-och-utrustning",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning",
    "path": [
-    "ATT TÄNKA PÅ",
-    "UTRYMME",
-    "KOMPONENTER OCH UTRUSTNING"
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING"
    ],
    "text": "System, komponenter och utrustning ska märkas upp och betecknas enligt denna riktlinje. Detta avsnitt redogör för de respektive beteckningar som ska användas vid uppmärkning."
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/brand",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/brand",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "BRAND"
    ],
    "text": "Beteckningar\nSystem Komponent Förklaring Kommentar BS Brandlarmsystem BD Branddörr BFT Brandförsvarstablå CA Centralapparat BL Brandgasevakueringslucka IT Informationstablå LS Larmsändare KFA Kontrollenhet och fördröjningsanordning"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/el-sakerhet",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/el-sakerhet",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "EL-SÄKERHET"
    ],
    "text": "Beteckningar\nSystem Komponent Förklaring Kommentar ILS Inbrottslarmsystem CA Inbrottslarmcentral LS Larmsändare MAP Manöverpanel PKS Passerkontrollsystem UC Undercentral DC Dörrcentral ÖK Öppnaknapp LS Larmsändare\nEL"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/el-sakerhet/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/el-sakerhet/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "EL-SÄKERHET",
     "Principer"
    ],
    "text": "• Mätare namnges enligt principer under rubriken ”MÄTARE”.\n• Märkning självtestande JFB exempelvis: T1SB1B1-SJFB1, T1SB1B1-SJFB2 och så vidare.\nBeteckningar\nSystem Komponent Förklaring Kommentar EKS Elkraftssystem HSS Högspänningsställverk Driftrum HSB Högspänningsbrytare Driftrum T Transformator Driftrum LSS Lågspänningsställverk Driftrum UPS Hjälpkraft UPS HKB Hjälpkraft batterier HKE Hjälpkraft elverk ELC Elcentral El-rum, El-nisch JFB Jordfelsbrytare SJFB Självtestandejordfelsbrytare ÖSP Överspänningsskydd ELVS Elvärmesystem ELV Elvärmebatteri BELS Belysningssystem BA Belysningsarmatur NBEL Nöd- och hänvisningssystem Inbyggt batteri/kondensator CNBEL Centralmatat Centralt batteri och laddare. nödbelysningssystem ANBEL Adresserat nödbelysningssystem NA Nödbelysningsarmatur HA Hänvisningsarmatur HAR Hänvisningsarmatur med rullstol NHA Nöd- och hänvisningsarmatur"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/hiss-och-maskin/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/hiss-och-maskin/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "HISS OCH MASKIN",
     "Principer"
    ],
    "text": "• Hissar, portar, dörrautomatik och roterande dörrar märks som system.\n• Exempel: 1606A-HISS01, 1606A-PORT01.\n• Lingångar, lyftbord med flera märks som del av ett lyftsystem.\n• Exempel: 1606A-LS01-RV1.\nBeteckningar\nSystem Komponent Förklaring Kommentar HISS Hissystem PORT Portsystem DA Dörrautomatiksystem RD Roterande dörrsystem LS Lyftsystem MPL Mobil arbetsplattform RV Ridåvägg RT Rulltrappa LG Lingång LB Lyftbord TLF Telfer TRH Trapphiss TRV Travers SPL Stationär arbetsplattform"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/kok/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/kok/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "KÖK",
     "Principer"
    ],
    "text": "• Med kök menar vi utrymme med utrustning av storkökskaraktär.\n• Varje kök hanteras som en enhet där köket i sig likställs med ett system.\n• Flera olika kök i samma fastighet ger märkning 1606A-KÖK01, 1606A-KÖK02.\n• Köksutrustning märks 1606A-KÖK01-KG1 vilket ger Kokgryta 1 tillhörande Kök01 som är placerad i Byggnad A på objektet 1606 Frödingskolan.\nBeteckningar\nSystem Komponent Förklaring Kommentar"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/kok",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/kok",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "KÖK"
    ],
    "text": "Storkök BM Blandningsmaskin DM Diskmaskin DMH Huvdiskmaskin DMT Tunneldiskmaskin FR Frysrum FS Frysskåp KB Kylbänk KD Kyldisk KFS Kyl och frysskåp Kombinerat KG Kokgryta KR Kylrum KS Kylskåp NS Nedkylningsskåp SB Stekbord SP Spis SPH Spishäll UGN Ugn"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/mark/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/mark/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "MARK",
     "Principer"
    ],
    "text": "• Varje lekplats hanteras som en enhet där lekplatsen i sig likställs med ett system.\n• Flera olika lekplatser på samma fastighet ger märkning 16060-LEK01, 16060-LEK02.\n• Lekutrustning märks 16060-LEK01-GB1 vilket ger gungbräda 1 tillhörande lekplats 01 som är placerad på marken på 1606 Frödingskolan.\nBeteckningar\nSystem Komponent Förklaring Kommentar LEK Lekplats BR Balansredskap FG Fjädergunga GB Gungbräda G Gunga HB Hinderbana KA Karusell Redskap som snurrar KL Klätterlek KS Klätterställning LB Lekbord LH Lekhus LB Linbana RL Rollek Bil, båt, isbjörn med mera RB Rutschbana SL Sandlåda"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/styr-och-overvakning",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/styr-och-overvakning",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "STYR OCH ÖVERVAKNING"
    ],
    "text": "Beteckningar System Komponent Förklaring Kommentar AS Apparatskåp DHC Datahuvudcentral DUC/DDC Dataundercentral RC Reglercentral"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/ventilation/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/ventilation/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "VENTILATION",
     "Principer"
    ],
    "text": "• Givare, ställdon, styrventiler har egen märkning enligt följande exempel:\n− Givare i tilluften i LA01 ska heta A-LA01-GT1.\n− Om en temperaturgivare används i ett rum heter givaren A-LA01-GT4. Om flera temperaturgivare används i ett rum namnges givarna A-LA01-GT4:1, A-LA01-GT4:2 och så vidare.\n− Desamma gäller tryckgivare, flödesgivare, spjällmotorer och liknande.\n• Enhetsaggregat som kopplas upp mot överordnat system ska märkas enligt Karlstads kommuns standard. Aggregat som ej kopplas upp kan använda leverantörens märkning. Stäms av med beställaren.\nBeteckningar\nSystem Komponent Förklaring Kommentar BG Brandgas-/evakueringssystem CS Cirkulationssystem FA Frånluftsaggregat Ej kopplade till system FS Frånluftssystem LA Luftbehandlingssystem LK Luftkylare Ej kopplade till system LV Luftvärmare Ej kopplade till system LR Luftreningsaggregat TS Tilluftssystem TA Tilluftsaggregat Ej kopplade till system ÅV Återvinningssystem ÖA Överluftsaggregat Ej kopplade till system BBGS Brand/Brandgasspjäll BGS Brandgasspjäll BBSS Brandbackströmningsspjäll CA Cirkulationsaggregat CF Cirkulationsfläkt DS Dragskåp EXP Expansionskärl FA Frånluftsaggregat FD Frånluftsdon FF Frånluftsfläkt FLK Fläktluftkylare\nSystem Komponent Förklaring Kommentar FLV Fläktluftvärmare FLK/V Fläktluftkylare/värmare GF_ Flödesgivare 1 Tilluft 2 Frånluft GL_ Läge-, nivågivare 3 Påfrostning GM_ Fuktgivare 4 Rum 5 Avluft GN_ Närvarogivare 6– GP_ Tryckgivare 7 Uteluft 8 Frysvakt GS_ Hastighetsgivare 9 Ute GT_ Temperaturgivare GX_ Koncentrationsgivare KÅPA Kåpa LD Ljuddämpare LF Luftfuktare LK Luftkylare LR Luftreningsaggregat LV Luftvärmare NL Nödlarm PU Punktutsug P Pump RD Rökdetektor SHG Shuntgrupp ST_ Ställdon för spjäll 1 Tilluft 2 Frånluft 3 ByPass 4 Övrigt SV_ Styrventil alternativ ställdon för 1 Värme ventil 2 Kyla SPA Spånsugsaggregat TA Tilluftsaggregat TD Tilluftdon TF Tilluftsfläkt TH Takhuv TM Timer Funktion ska anges på skylt vid komponent, t.ex. ”förlängd drift ventilation”,”forcerad ventilation” TAS Tryckavlastningsspjäll VVX Värmeväxlare YG Ytterväggsgaller ÖD Överluftdon"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/vs-gas-och-kyla/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/vs-gas-och-kyla/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "VS, GAS OCH KYLA",
     "Principer"
    ],
    "text": "• Pumpar namnges med hjälp av löpnummer: P1, P2, P3 och så vidare.\n• Tvillingpumpar namnges VP01-P1:1, VP-P1:2.\n• Mätare namnges enligt principer under rubriken ”MÄTARE”.\n• Om flera givare används på samma system namnges givarna A-VV01-GT1:1, A-VV01- GT1:2 och så vidare.\n• Värme-/kylsystem, system som inte har några undersystem benämns VS01/KB01.\nSystem med underliggande system så benämns huvudsystemet VP01/KP01 och därefter underliggande shuntade system VS01, VS02/KB01, KB02 osv.\nBeteckningar\nSystem Komponent Förklaring Kommentar BA Bevattningsanläggning D Dagvattensystem DR Dräneringssystem FR Frysrum GA Gas, Gasol KA Kylaggregat Sammansatta KB Köldbärarsystem KM Kylmediesystem KP Kylsystem primär KV Kallvattensystem KY Kylanläggning LT Luft, tryckluftssystem PG Pumpgropssystem S Spillvattensystem SPR Sprinkleranläggning VA Varmluftsaggregat VMP Värmepumpsystem VP Värmesystem primär VR Vattenreningssystem VS Värmesystem sekundär VV Varmvattensystem VVC Varmvattensystem cirkulation AB Avloppsbrunn\nSystem Komponent Förklaring Kommentar AVG Undertrycksavgasare EXP Expansionskärl FA Fettavskiljare FJV Fjärrvärmecentral FJK Fjärrkylecentral GF_ Flödesgivare Givarna löpnummerhanteras enligt nedan: GL_ Läge-, nivågivare GT1, GT2, GT3 och så vidare. GM_ Fuktgivare Givarbeteckningarna ger ingen information om funktion såsom GN_ Närvarogivare kontinuerligt reglerande eller GP_ Tryckgivare liknande.\nGS_ Hastighetsgivare GT_ Temperaturgivare GX_ Koncentrationsgivare KK Kylkompressor KMK Kylmedelskylare LK Luftkompressor P Pump RF Ridåfläktar SHG Shuntgrupp SV_ Styrventil alternativ ställdon för 1 Värme ventil 2 Kyla VKA Vatten/vätskekylaggregat VMP Värmepump Del av system VVÄ Vattenvärmare"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/matare/principer",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/matare/principer",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "MÄTARE",
     "Principer"
    ],
    "text": "• Samtliga mätare har i början av mätarnamnet sitt förvaltningsobjektsnummer samt byggnadsspecifika bokstav. Bokstaven relaterar till i vilken byggnad som mätaren sitter.\n• Elmätare (ELM) döps efter i vilken elcentral mätaren är placerad samt löpnummer utifrån antalet mätare i aktuell elcentral. Där en elmätare finns till för att mäta specifika delar så som solel, värmepump, elpanna, huskroppar, apparatskåp och så vidare så läggs en förkortning/ett mindre antal tecken till för att efter bästa förmåga beskriva detta. Exempel: Sol, VMP, HusA, ELP, AS01, KÖK och så vidare. Saknas ett tydligt betjäningsområde för installerad mätare kan dessa tecken/förkortningar utlämnas. När mätare inte är placerade i elcentral anges endast betjäningsområde, placering utlämnas. Vid behov kan mer detaljerade namn behöva tas fram. I byggprojekt görs detta lämpligast i samband med att mätplan för fastigheten upprättas. I övriga fall i samråd med beställare. Exempel: 1159B-A1-Kök-ELM1\n• Energi och vatten döps efter vad de mäter (värmeenergi, kylenergi, varmvatten, kallvatten), vad de betjänar samt löpnummer utifrån antalet mätare av samma mättyp per system. Mätartyper: VMM (värmmängdsmätare energi), KMM (Kylmängdsmätare energi), VVM (varmvattenmätare m³), KVM (Kallvattenmätare m³). Exempel: 1159H-VP01-VMM1,"
   },
   {
-   "id": "markning-och-numrering/att-tanka-pa/matare/1159b-vv01-vvm1",
+   "id": "markning-och-numrering/beteckning-av-system-komponenter-och-utrustning/matare/1159b-vv01-vvm1",
    "path": [
-    "ATT TÄNKA PÅ",
+    "BETECKNING AV SYSTEM, KOMPONENTER OCH UTRUSTNING",
     "MÄTARE",
     "1159B-VV01-VVM1"
    ],
@@ -261,16 +258,7 @@
     "MÄRKNING AV UTRYMMEN",
     "SKYLT FÖR DÖRR I BRANDCELLSGRÄNS"
    ],
-   "text": "Dörr i brandcellsgräns ska märkas med skylt ”Branddörr”\nExempel på märkskylt:\nPlacering\nSkylten placeras på dörrbladet."
-  },
-  {
-   "id": "markning-och-numrering/markning-av-utrymmen/skylt-for-dorr-i-brandcellsgrans/och-komponenter",
-   "path": [
-    "MÄRKNING AV UTRYMMEN",
-    "SKYLT FÖR DÖRR I BRANDCELLSGRÄNS",
-    "OCH KOMPONENTER"
-   ],
-   "text": "• Hela installationen ska märkas.\n• Märkning ska lämna all nödvändig information för entydig och säker driftorientering.\n• Märkning och skyltning ska utföras med permanent och varaktigt märk- och skyltsystem avsett för ändamålet.\n• Märkning ska göras så att märkskylt inte kan förväxlas genom bland annat skifte av hölje eller lock.\n• Märkning ska samordnas med övriga installationer så att en enhetlig märkning bevaras."
+   "text": "Dörr i brandcellsgräns ska märkas med skylt ”Branddörr”\nExempel på märkskylt:\nPlacering\nSkylten placeras på dörrbladet.\nMÄRKNING AV SYSTEM OCH KOMPONENTER\n• Hela installationen ska märkas.\n• Märkning ska lämna all nödvändig information för entydig och säker driftorientering.\n• Märkning och skyltning ska utföras med permanent och varaktigt märk- och skyltsystem avsett för ändamålet.\n• Märkning ska göras så att märkskylt inte kan förväxlas genom bland annat skifte av hölje eller lock.\n• Märkning ska samordnas med övriga installationer så att en enhetlig märkning bevaras."
   },
   {
    "id": "markning-och-numrering/markning-av-utrymmen/utformning-av-markskyltar",

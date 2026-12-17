@@ -67,11 +67,10 @@
    "text": "På teknik- och fastighetsförvaltningen i Karlstads kommun finns informationsförvaltare som tillhandahåller de underlag som finns i form av gamla ritningar, modellfiler och annan digital information."
   },
   {
-   "id": "bim-cad-och-dokumentation/samordning/underlag-startpaket/kvalitet",
+   "id": "bim-cad-och-dokumentation/samordning/ansvar-for-utlamnade-handlingars-aktualitet-och-kvalitet",
    "path": [
     "SAMORDNING",
-    "UNDERLAG – STARTPAKET",
-    "KVALITET"
+    "ANSVAR FÖR UTLÄMNADE HANDLINGARS AKTUALITET OCH KVALITET"
    ],
    "text": "I de fall som ett startpaket har lämnats ut i samband med en utredning ska informationssamordnaren begära att nya underlag lämnas ut innan projektering påbörjas.\nKonsulten ska, innan uppdraget påbörjas, förvissa sig om ritningarnas måttriktighet."
   },
@@ -279,11 +278,10 @@
    "text": "När en bygghandling justeras till status relationshandling ska följande ändringar och kontroller utföras:\n• Ritningsstatus ska ändras till ”Relationshandling”.\n• Ritningsdatum ska ändras till det bestämda relationshandlingsdatumet.\n• Alla revideringsnoteringar ska tas bort, ändringstabell ska tömmas.\n• Revideringsmoln och revideringspilar ska tas bort.\n• Filerna ska rensas från inaktuella externa referenser.\n• ”Purgekommandot” (Purge all) ska köras för att rensa bort lager, block och texter som inte används.\n• Kör även ”AUDIT” kommandot för att hitta eventuella fel.\n• Kontrollera att externa referenser är relativa och inlagda med overlay.\n• Alla externa referenser förutom till A och egen modell ska bindas.\n• Filen ska vara fullt utzoomad (zoom extents) i modelläget vid leverans.\n• Kontrollera att inga refererade filer saknas.\n• Vid leverans ska alltid lager 0 vara aktivt.\n• Lager för måttsättning och undertak ska vara släckta."
   },
   {
-   "id": "bim-cad-och-dokumentation/modeller-och-ritningar/cad-filer/relationshandlingar",
+   "id": "bim-cad-och-dokumentation/modeller-och-ritningar/leverans-av-relationshandlingar",
    "path": [
     "MODELLER OCH RITNINGAR",
-    "CAD-FILER",
-    "RELATIONSHANDLINGAR"
+    "LEVERANS AV RELATIONSHANDLINGAR"
    ],
    "text": "Handlingar ska alltid levereras som relationshandlingar enligt ”Specifikation handlingar”.\n• Informationssamordnaren ansvarar för att samtliga handlingar ingående i leveransspecifikationen levereras till projektplatsen (eller annat överenskommet leveranssätt) innan slutbesiktning.\n• Alla handlingar ska vara uppdaterade efter slutligt utförande.\n• Dokument ska dateras enligt det datum som överenskommit i uppdraget.\n• Vid revidering ska revideringsdatum, version och den upprättande konsultens namn anges.\n• På samtliga handlingar ska det tydligt framgå vem och vilket företag som är ansvarig för upprättande och/eller ändring av handlingarna.\n• När allt är kvalitetsmässigt godkänt meddelas (eller skickas leveransen till) projektledaren. Leveranstiden är en del i uppdraget.\n• Uppdraget avslutas först efter att alla relationshandlingar kontrollerats och godkänts av kommunens projektledare och informationsförvaltare.\n• Så snart slutleverans av relationshandlingar skett ska entreprenören vidta åtgärder som säkerställer att eventuella senare revisioner av relationshandlingar levereras till kommunen. Leverans av nya revisioner och nya dokument ska ske via mejl till adressen: fastighetsdokumentation@karlstad.se.\n• Entreprenörens projektplats ska stängas för uppdateringar. Kommunen har inte möjlighet att bevaka externa projektportaler efter överenskommen slutleverans.\nKarlstads kommun, teknik- och fastighetsförvaltningen, 651 84 Karlstad. Tel: 054-540 00 00. E-post: karlstadskommun@karlstad.se Webbplats: karlstad.se"
   }

@@ -291,6 +291,12 @@ class Alternative:
     # product, which the view shows under "Övrigt", and for rows saved before
     # 2026-10-12.
     material_type: str = ""
+    # What Karlstad's byggriktlinjer say about this row, from its own data:
+    # [{"krav": id, "utfall": "uppfyller"|"oklart", "not": "..."}]
+    # (riktlinjekrav.bedom_rad). A row that breaks a requirement is never
+    # here; it was left out and listed on the component. [] when no
+    # requirement says anything, and for rows saved before 2026-12-17.
+    riktlinjer: list = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -317,6 +323,12 @@ class ComponentAlternatives:
     # (Henric 2026-10-12). Set means no alternatives were chosen. The answer is
     # written onto the component (see ASKED_MARK) and the component is rerun.
     question: str = ""
+    # Karlstad's byggriktlinjer for this component (riktlinjekrav.komponentblock):
+    # the requirements that apply, with verbatim quote and source, and the
+    # catalog rows and listings left out because they break one. None when
+    # nothing was assessed (accessories, a component waiting for an answer,
+    # analyses saved before 2026-12-17).
+    riktlinjer: dict | None = None
 
     def to_dict(self) -> dict:
         d = {
@@ -328,6 +340,8 @@ class ComponentAlternatives:
         }
         if self.question:
             d["question"] = self.question
+        if self.riktlinjer is not None:
+            d["riktlinjer"] = self.riktlinjer
         return d
 
 

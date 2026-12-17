@@ -101,39 +101,30 @@
    "text": "• Mängden formaldehyd i inomhusluften ska understiga 0,06 mg/m³.\n• Risken för hög kvävedioxidhalt i inomhusluften på grund av närhet till trafik ska beaktas."
   },
   {
-   "id": "energi-miljo-och-material/ventilation/produktval-och-dokumentation/del-1",
+   "id": "energi-miljo-och-material/dokumentation-och-bedomning-av-material-och-byggvaror/produktval-och-dokumentation/del-1",
    "path": [
-    "VENTILATION",
+    "DOKUMENTATION OCH BEDÖMNING AV MATERIAL OCH BYGGVAROR",
     "PRODUKTVAL OCH DOKUMENTATION"
    ],
    "part": 1,
    "text": "• Vid val av material i lokaler och anslutande mark ska stor vikt läggas vid materialens påverkan på människor och miljö. Försiktighetsprincipen gäller, är ett material inte beprövat ska materialet utredas innan det får användas.\n• Byggvaror och material ska bedömas och dokumenteras. Detta ska göras digitalt genom användandet av Byggvarubedömningens loggboksverktyg. Kravet gäller för utvalda produktkategorier, se sida 8. Byggvaror som tillhör verksamheten ska inte ingå.\n• Genom att i ett tidigt skede arbeta med produktval via loggboken ökar möjligheten till att göra kloka avväganden och hållbara materialval.\n• Loggbok med mappstruktur skapas av beställaren. Entreprenören är ansvariga för att projektets loggbok blir korrekt och komplett ifylld. Efter utfört projekt ansvarar projektansvarig hos beställaren för att tillgängliggöra och informera de förvaltningsansvariga om loggboken och dess innehåll.\n• Varor som uppfyller nivån ”Rekommenderas” eller ”Accepteras” är godkända för användning. Rekommenderad byggvara ska prioriteras före accepterad.\n• Observera att träråvaror har speciella krav under rubriken ”Trä”.\n• Byggvaror i kategorin ”Undviks” får endast användas/köpas in efter upprättande av avvikelserapport och godkännande från beställaren. Avvikelserapporten hanteras via loggbokens avvikelsehantering. Motivering om varför produkten behöver användas och vilka åtgärder som har gjorts för att hitta alternativa produkter med bättre miljö- och/eller hälsoaspekter ska finnas. Även mängd och produktens placering ska anges.\n• Utfasningsämnen enligt Kemikalieinspektionens kriterier får endast användas om särskilda skäl föreligger. Byggvaran får endast användas/köpas in efter upprättande av avvikelserapport samt efter godkännande från beställaren."
   },
   {
-   "id": "energi-miljo-och-material/ventilation/produktval-och-dokumentation/del-2",
+   "id": "energi-miljo-och-material/dokumentation-och-bedomning-av-material-och-byggvaror/produktval-och-dokumentation/del-2",
    "path": [
-    "VENTILATION",
+    "DOKUMENTATION OCH BEDÖMNING AV MATERIAL OCH BYGGVAROR",
     "PRODUKTVAL OCH DOKUMENTATION"
    ],
    "part": 2,
    "text": "• I första hand ska endast bedömda produkter användas. Om produkten inte finns bedömd i Byggvarubedömningen ska entreprenören kontakta leverantören för att uppmana till bedömning. Leverantören ska stå för kostnaden för bedömningen. Om leverantören ej bedömer produkten ska entreprenören i första hand söka likvärdig bedömd produkt. I andra hand söka likvärdig bedömd produkt i annat likvärdigt byggvarubedömningssystem. Exempelvis BASTA, SundaHus eller Svanen. Produkt vald i annat system ska som utgångspunkt klara krav motsvarande nivån ”accepteras” eller ”rekommenderas” i Byggvarubedömningen. Om inte något bedömt alternativ finns eller om val av produkt gjorts med hänvisning till annat byggvarubedömningssystem ska detta hanteras via loggbokens avvikelsehantering samt godkännas av beställaren. I avvikelsehanteringen ska det framgå hur miljö- och hälsoaspekter har beaktats. Produkten läggs till som en ”egen produkt”.\n• Även återbrukade byggvaror ska dokumenteras i loggboken. Byggvara taggas som ”återbrukad” via funktion i loggboksverktyget. Om inte någon bedömning av den återbrukade byggvaran finns i Byggvarubedömningen eller om val av byggvaran gjorts med hänvisning till annat byggvarubedömningssystem ska byggvaran hanteras via loggbokens avvikelsehantering samt godkännas av beställaren. I avvikelsehanteringen ska det framgå hur miljö- och hälsoaspekter har beaktats. Produkten läggs till som en ”egen produkt”. Mängd och byggvarans placering ska anges.\n• Observera att i vissa fall innebär Miljöbyggnads kriterier ytterligare och/eller högre krav jämfört med anvisningarna i riktlinjen. Kraven beror på vilken betygsnivå (BRONS, SILVER, GULD) som valts för respektive indikator och vilken kriterieversion man arbetar med. I loggboksverktyget visas vilken betygsnivå som byggprodukten uppfyller.\n• Teknik- och fastighetsförvaltningens ambition är att byggvaror ska vara fria från såväl utfasningsämnen inkl. hormonstörande ämnen på SIN-listan samt prioriterade riskminskningsämnen och nanomaterial. Ett aktivt arbete med att fasa ut dessa ämnen ska finnas i alla projekt men ska vara extra prioriterat i projekt rörande förskolor och skolor."
   },
   {
-   "id": "energi-miljo-och-material/ventilation/utvalda-produktkategorier",
+   "id": "energi-miljo-och-material/dokumentation-och-bedomning-av-material-och-byggvaror/utvalda-produktkategorier",
    "path": [
-    "VENTILATION",
+    "DOKUMENTATION OCH BEDÖMNING AV MATERIAL OCH BYGGVAROR",
     "UTVALDA PRODUKTKATEGORIER"
    ],
-   "text": "• Kraven för dokumentation och bedömning gäller för utvalda produktkategorier enligt BSAB-koder*. Aktuella produktkategorier: C, D, E, F, G, H, I, J, K, L, M, N, P, Q, R, S, X, Z.\n• Observera nedanstående exkluderade produkter i produktkategorierna:"
-  },
-  {
-   "id": "energi-miljo-och-material/ventilation/utvalda-produktkategorier/c-n-p-q-s-x",
-   "path": [
-    "VENTILATION",
-    "UTVALDA PRODUKTKATEGORIER",
-    "C, N, P, Q, S, X."
-   ],
-   "text": "C: Exkludera sten och grus.\nN: Exkludera mindre beslag (knoppar, kläd- och/eller handdukshängare, etcetera).\nP: Exkludera tekniskt komplicerade sammansatta produkter som till exempel pumpanläggningar och pannor under koderna PF, PH, PJ, PK, PL, PM.\nQ: Exkludera tekniskt komplicerade sammansatta produkter som till exempel fläktar under koderna QA, QB, QE, QF.\nS: Endast el-installationer ur koderna SC (El- och telekablar), SD (elkanalisation) och SN (ljusarmaturer, ljuskällor). Exkludera övriga koder.\nX: Endast produkter ur koderna XB: Inredningar i undervisningslokaler med mera. Exkludera övriga koder.\nÄven produkter som till exempel vitvaror, ventilationsaggregat, hissar, solcellsanläggningar samt spik, skruv, mutter, plåtband, hålband, plaststrips etcetera exkluderas.\n• Kravet gäller också utemiljöprodukter som finns under flera BSAB-koder: Utemöbler,lekutrustning, gummibeläggningar, konstgräs, stängsel, plank, pergola etcetera.\n*BSAB är en katalogstruktur som tillhandahålls av Byggtjänst. Läs mer här: https://byggkatalogen.byggtjanst.se/bsab"
+   "text": "• Kraven för dokumentation och bedömning gäller för utvalda produktkategorier enligt BSAB-koder*. Aktuella produktkategorier: C, D, E, F, G, H, I, J, K, L, M, N, P, Q, R, S, X, Z.\n• Observera nedanstående exkluderade produkter i produktkategorierna: C, N, P, Q, S, X.\nC: Exkludera sten och grus.\nN: Exkludera mindre beslag (knoppar, kläd- och/eller handdukshängare, etcetera).\nP: Exkludera tekniskt komplicerade sammansatta produkter som till exempel pumpanläggningar och pannor under koderna PF, PH, PJ, PK, PL, PM.\nQ: Exkludera tekniskt komplicerade sammansatta produkter som till exempel fläktar under koderna QA, QB, QE, QF.\nS: Endast el-installationer ur koderna SC (El- och telekablar), SD (elkanalisation) och SN (ljusarmaturer, ljuskällor). Exkludera övriga koder.\nX: Endast produkter ur koderna XB: Inredningar i undervisningslokaler med mera. Exkludera övriga koder.\nÄven produkter som till exempel vitvaror, ventilationsaggregat, hissar, solcellsanläggningar samt spik, skruv, mutter, plåtband, hålband, plaststrips etcetera exkluderas.\n• Kravet gäller också utemiljöprodukter som finns under flera BSAB-koder: Utemöbler,lekutrustning, gummibeläggningar, konstgräs, stängsel, plank, pergola etcetera.\n*BSAB är en katalogstruktur som tillhandahålls av Byggtjänst. Läs mer här: https://byggkatalogen.byggtjanst.se/bsab"
   },
   {
    "id": "energi-miljo-och-material/tra",

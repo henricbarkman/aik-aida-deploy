@@ -28,6 +28,7 @@ import math
 from aida import followup as followup_mod
 from aida import overrides as overrides_mod
 from aida.agents.aggregate import _number, article_price, baseline_rows, baseline_source
+from aida.data import bevara
 from aida.data.climate_data import canonical_category
 from aida.models import ANSWERED_MARK, ASKED_MARK
 
@@ -209,6 +210,14 @@ def _apply_update_component(inp, project, baseline, alternatives, selections, pe
         if quantity != quantity or quantity <= 0:
             return f"Mängden för {name} måste vara större än noll.", False, set()
 
+    condition = inp.get("existing_condition")
+    if condition is not None:
+        condition = str(condition).strip().lower()
+        if condition not in ("", *bevara.CONDITIONS):
+            name = target.get("name") or cid
+            return (f"Skicket för {name} måste vara ett av: "
+                    f"{', '.join(bevara.CONDITIONS)}."), False, set()
+
     changed = {}
     old_quantity = target.get("quantity")
     old_identity = {key: target.get(key) for key in ("name", "unit", "category")}
@@ -217,6 +226,9 @@ def _apply_update_component(inp, project, baseline, alternatives, selections, pe
             value = canonical_category(inp[key]) if key == "category" else inp[key]
             target[key] = value
             changed[key] = value
+    if condition is not None and (target.get("existing_condition") or "") != condition:
+        target["existing_condition"] = condition
+        changed["existing_condition"] = condition
     if not changed:
         return f"Ingen ändring angiven för {cid}.", False, set()
 
@@ -239,6 +251,23 @@ def _apply_update_component(inp, project, baseline, alternatives, selections, pe
         target["recipe_bundle"] = ""
 
     touched: set[str] = {"project"}
+
+    if "existing_condition" in changed:
+        # The keep row comes and goes with the condition, so the alternatives are
+        # asked for again here, on both doors (chat and cell). The baseline is
+        # what a new part gives and stays as it is (DECISIONS 29).
+        if not _already_requested(pending_actions, "rerun_alternatives", [cid]):
+            pending_actions.append({
+                "type": "rerun_alternatives", "component_ids": [cid],
+                "reason": "Ändrat befintligt skick ger en annan rad för att behålla delen.",
+                "answers": True,
+            })
+        if set(changed.keys()) == {"existing_condition"}:
+            # Sent back unchanged with the project: a project alone is read by
+            # the browser as "the figures are stale" (as answer_question).
+            return (f"Uppdaterade {cid}: befintligt skick är nu "
+                    f"\"{condition or 'inte angivet'}\". Alternativen för komponenten tas "
+                    f"fram på nytt."), True, {"project", "baseline", "alternatives"}
 
     quantity_only = set(changed.keys()) == {"quantity"}
     if quantity_only:

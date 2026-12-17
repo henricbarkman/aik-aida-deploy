@@ -44,7 +44,7 @@ Svara ALLTID med giltig JSON i detta format:
   "construction_year": number eller null,
   "name": "projektnamn om nämnt",
   "components": [
-    {"id": "c1", "name": "komponentnamn", "quantity": number, "unit": "m2|st|lm|kg", "category": "kategori", "quantity_source": "user_specified" eller "estimated", "existing_condition": "går att laga", "måste bytas", "finns inte" eller ""}
+    {"id": "c1", "name": "komponentnamn", "quantity": number, "unit": "m2|st|lm|kg", "category": "kategori", "quantity_source": "user_specified" eller "estimated", "existing_condition": "går att laga", "behålls", "måste bytas", "finns inte" eller ""}
   ],
   "needs_analysis": {
     "from_user": "Parafras av användarens input — bara det användaren faktiskt sagt om byggnaden, användningen, kraven. Ingen agent-tolkning.",
@@ -86,7 +86,8 @@ QUANTITY_SOURCE — sätt per komponent:
 - Vid tvekan: "estimated".
 
 EXISTING_CONDITION — det användaren sagt om det som redan sitter där, per komponent:
-- "går att laga": användaren säger att delen är hel, i gott skick, eller går att renovera eller laga.
+- "behålls": användaren har bestämt att delen sitter kvar eller monteras tillbaka, till exempel "ska återmonteras", "sitter kvar", "behålls". Det gäller även när delen först ska renoveras eller rengöras. Komponenten står kvar i listan (baslinjen visar vad en ny hade gett), men Aida räknar den som behållen.
+- "går att laga": användaren säger att delen är hel, i gott skick, eller går att renovera eller laga, men inte att den ska behållas.
 - "måste bytas": användaren säger att delen är trasig, utdömd, fuktskadad, uttjänt eller av annat skäl måste bort.
 - "finns inte": komponenten är ny och ersätter inget, till exempel en ny vägg, en tillbyggnad eller allt i en nybyggnad.
 - "": inget av det är sagt. Gissa inte; då är tomt rätt svar.
@@ -333,15 +334,23 @@ def _finish(data: dict, description: str) -> dict:
 
     usage_context is dropped if the model wrote one anyway: it is the second
     step's, and the facade guard below writes its note into the same field."""
-    from aida.data.bevara import CONDITIONS
+    from aida.data.bevara import CAN_BE_REPAIRED, CONDITIONS, KEPT, kept_by_user
 
-    for component in data.get("components") or []:
-        if isinstance(component, dict):
-            component.pop("usage_context", None)
-            # Anything but the three words is nothing said: it decides whether a
-            # keep-and-repair row is offered, and a free phrasing must not hide one.
-            condition = str(component.get("existing_condition") or "").strip().lower()
-            component["existing_condition"] = condition if condition in CONDITIONS else ""
+    components = [c for c in data.get("components") or [] if isinstance(c, dict)]
+    for component in components:
+        component.pop("usage_context", None)
+        # Anything but the four words is nothing said: it decides whether a
+        # keep-and-repair row is offered, and a free phrasing must not hide one.
+        condition = str(component.get("existing_condition") or "").strip().lower()
+        component["existing_condition"] = condition if condition in CONDITIONS else ""
+    # What the user's own words say stays, in code: Daniel's "Ska återmonteras
+    # alltså" came back as "går att laga" (2026-12-14). Only ever raises an
+    # unstated or repairable part to kept, never overrides "måste bytas".
+    kept = set(kept_by_user(components, description))
+    for component in components:
+        if (str(component.get("id") or component.get("name")) in kept
+                and component["existing_condition"] in ("", CAN_BE_REPAIRED)):
+            component["existing_condition"] = KEPT
     # Not asked of the model: copying the input back cost a thousand tokens of
     # answer per round on the gruppboende. The browser replaces it with the
     # user's own words (intake_log); this is the fallback for other callers.

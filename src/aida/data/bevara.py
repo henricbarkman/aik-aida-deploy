@@ -255,9 +255,26 @@ def repair_for(category: str, name: str, unit: str) -> Repair | None:
 
 # existing_condition on a Component, as intake reads it from the user's words.
 CAN_BE_REPAIRED = "går att laga"
+# Decided, not just possible: the user says the part stays or goes back up
+# ("ska återmonteras", "sitter kvar"). Daniel's four duschrum, 2026-12-14: his
+# washbasins and toilets "ska återmonteras" were read as "går att laga", a toilet
+# has no repair row, and the report counted them as new until he had said it
+# three times. A kept part gets a row even with nothing to repair, and that row
+# is what the part stands on until the user chooses otherwise (DECISIONS 29).
+KEPT = "behålls"
 MUST_BE_REPLACED = "måste bytas"
 DOES_NOT_EXIST = "finns inte"
-CONDITIONS = (CAN_BE_REPAIRED, MUST_BE_REPLACED, DOES_NOT_EXIST)
+CONDITIONS = (CAN_BE_REPAIRED, KEPT, MUST_BE_REPLACED, DOES_NOT_EXIST)
+# The source key of the row for a kept part with no repair to put material on.
+REMOUNT = "atermontera"
+
+
+def is_kept(condition: str) -> bool:
+    return (condition or "").strip().lower() == KEPT
+
+
+def is_remount(source: str) -> bool:
+    return (source or "").strip() == f"{SOURCE_PREFIX} {REMOUNT}"
 
 
 def offered(condition: str) -> bool:
@@ -267,12 +284,193 @@ def offered(condition: str) -> bool:
     return (condition or "").strip().lower() not in (MUST_BE_REPLACED, DOES_NOT_EXIST)
 
 
+def remount_reasoning() -> str:
+    """The text of the row for a kept part with nothing to repair."""
+    return ("Du har sagt att den befintliga delen behålls, så ingen ny produkt köps och "
+            "baslinjens klimatpåverkan undviks. Siffran är noll eftersom inget nytt "
+            "material räknas: små delar vid återmonteringen (fästen, packningar, en "
+            "spolmekanism) och arbetet ingår inte. Priset för demontering och "
+            "återmontering är okänt; skriv det om du vet det.")
+
+
+# What the user says when a part stays or goes back up. Not "återbrukas" alone:
+# that is as often reuse somewhere else, and an unsure match must not mark a part
+# kept. Matched in the user's own words only, never in Aida's questions, which
+# ask exactly this ("kan de sitta kvar eller återmonteras?").
+_KEEP_RE = re.compile(
+    r"\b(?:återmonter\w*|behålls|behållas|behålla|behåller|bevaras|"
+    r"sitt(?:a|er) kvar|vara kvar|står kvar|stå kvar|lämnas kvar|"
+    r"återanvänd\w* på plats|återbruka\w* på plats)\b")
+# "nya tvättställ" says new as plainly as "tvättställen byts" (review, 2026-12-17).
+_REPLACE_RE = re.compile(
+    r"\b(?:byt\w*|ersätt\w*|riv\w*|utdöm\w*|kasser\w*|slängs|tas bort|ny|nya|nytt)\b")
+# A keep clause about "everything else" names no part, and reaching back from it
+# would keep the very parts the sentence before called new.
+_GENERIC_RE = re.compile(r"\b(?:allt annat|resten|övrig\w*|annat|andra delar)\b")
+_NEGATION = re.compile(r"\b(?:inte|ej|icke|aldrig|inga|ingen|inget)\b")
+_CLAUSE_SPLIT = re.compile(r"(?<=[.!?;:])\s+|,?\s+(?:men|medan)\s+")
+_PARAGRAPH_SPLIT = re.compile(r"\n\s*\n|\n\s*[-•*]\s+")
+_STOPWORDS = {"befintlig", "befintliga", "befintligt", "ny", "nya", "nytt", "byte",
+              "utbyte", "av", "och", "med", "i", "på", "för", "till", "st"}
+_INFLECTION = r"(?:en|et|n|t|ar|arna|er|erna|na|or|orna)?"
+
+# Sections of the intake text that are Aida's or the browser's, not the user's.
+_NOT_USER_HEADERS = ("Aidas frågor:", "Komponenter som redan identifierats:",
+                     "Tidigare diskussion i sessionen:", "Svar på Aidas frågor:",
+                     "Projektnamn:")
+_USER_HEADERS = ("Korrigering från användaren:", "Projektbeskrivning:")
+
+
+def user_words(description: str) -> list[str]:
+    """The user's own text in an intake description, one string per answer.
+
+    The intake text is the description, then "Svar på Aidas frågor" with Aida's
+    question and the user's answer on lines of their own, and on a correction a
+    longer context (app.py buildCorrectionContext). The browser scrubs these
+    headers out of anything the user typed, so they mark real sections.
+    """
+    out: list[str] = []
+    current: list[str] = []
+    mode = "user"
+
+    def flush():
+        if current:
+            out.append("\n".join(current).strip())
+            current.clear()
+
+    for line in (description or "").splitlines():
+        stripped = line.strip()
+        header = next((h for h in _NOT_USER_HEADERS + _USER_HEADERS
+                       if stripped.startswith(h)), None)
+        role = re.match(r"(Användaren?|Aida)\u200b?:\s?(.*)", stripped)
+        if header:
+            flush()
+            rest = stripped[len(header):].strip()
+            if header in _USER_HEADERS:
+                mode = "user"
+                if rest:
+                    current.append(rest)
+            else:
+                mode = "other"
+            continue
+        if role:
+            flush()
+            mode = "user" if role.group(1).startswith("Användar") else "other"
+            if mode == "user" and role.group(2):
+                current.append(role.group(2))
+            continue
+        if mode == "user":
+            current.append(line)
+    flush()
+    return [t for t in out if t]
+
+
+def _tokens(name: str) -> list[str]:
+    return [t for t in re.split(r"[^\wåäöÅÄÖ]+", (name or "").lower())
+            if len(t) >= 2 and t not in _STOPWORDS and not t.isdigit()]
+
+
+def _mentions(clause: str, tokens: list[str], need_second: bool) -> tuple[int, int] | None:
+    """Where in the clause the component is named, or None."""
+    head = re.search(rf"\b{re.escape(tokens[0])}{_INFLECTION}\b(?:-\w+)?", clause)
+    if head is None:
+        return None
+    if need_second and not any(re.search(rf"\b{re.escape(t)}", clause) for t in tokens[1:]):
+        return None
+    return head.span()
+
+
+def _gap(a: tuple[int, int], b: tuple[int, int]) -> int:
+    """Characters between two spans."""
+    return b[0] - a[1] if b[0] >= a[1] else a[0] - b[1]
+
+
+def _is_open(clause: str) -> bool:
+    """A question or an either-or is not a decision: "Ska tvättställen behållas
+    eller bytas?" keeps nothing."""
+    return clause.rstrip().endswith("?") or re.search(r"\beller\b", clause) is not None
+
+
+def _keep_spans(clause: str) -> list[tuple[int, int]]:
+    if _is_open(clause):
+        return []
+    spans = []
+    for m in _KEEP_RE.finditer(clause):
+        before = clause[max(0, m.start() - 25):m.start()]
+        after = clause[m.end():m.end() + 8]
+        if _NEGATION.search(before) or re.match(r"\s*(?:inte|ej)\b", after):
+            continue
+        spans.append((m.start(), m.end()))
+    return spans
+
+
+def kept_by_user(components: list[dict], description: str) -> list[str]:
+    """Ids of the components the user's own words say stay or go back up.
+
+    A safety net under the model, not a replacement for it: the model reads the
+    condition too, and this only ever adds "behålls". Conservative on purpose. A
+    clause with a keep verb that names the part marks it, unless a replace verb
+    sits nearer the name ("tvättställen byts och WC-stolarna återmonteras"). A
+    keep clause that names nothing ("Ska återmonteras alltså.") reaches back in
+    the same paragraph to the nearest clause that names parts, and stops there if
+    that clause replaces something or calls it new; one about "allt annat" or
+    "resten" reaches nowhere. A question or an either-or keeps nothing. A name
+    two components share ("Plastmatta
+    golv", "Plastmatta vägg") needs a second word of the name in the text too.
+    """
+    named = [(c, _tokens(str(c.get("name") or ""))) for c in components
+             if isinstance(c, dict)]
+    named = [(c, t) for c, t in named if t]
+    heads = [t[0] for _, t in named]
+    kept: list[str] = []
+
+    def mark(clause: str, keep: list[tuple[int, int]], replace: list[tuple[int, int]]) -> None:
+        for comp, toks in named:
+            pos = _mentions(clause, toks, heads.count(toks[0]) > 1)
+            if pos is None:
+                continue
+            near_keep = min(_gap(pos, k) for k in keep)
+            near_replace = min((_gap(pos, r) for r in replace), default=None)
+            if near_replace is None or near_keep < near_replace:
+                cid = str(comp.get("id") or comp.get("name"))
+                if cid not in kept:
+                    kept.append(cid)
+
+    for text in user_words(description):
+        for paragraph in _PARAGRAPH_SPLIT.split(text):
+            clauses = [c for c in _CLAUSE_SPLIT.split(paragraph.lower()) if c.strip()]
+            for i, clause in enumerate(clauses):
+                keep = _keep_spans(clause)
+                if not keep:
+                    continue
+                replace = [m.span() for m in _REPLACE_RE.finditer(clause)]
+                if any(_mentions(clause, t, heads.count(t[0]) > 1) is not None
+                       for _, t in named):
+                    mark(clause, keep, replace)
+                    continue
+                if _GENERIC_RE.search(clause):
+                    continue
+                for earlier in reversed(clauses[:i]):
+                    if not any(_mentions(earlier, t, heads.count(t[0]) > 1) is not None
+                               for _, t in named):
+                        continue
+                    if not (_REPLACE_RE.search(earlier) or _KEEP_RE.search(earlier)
+                            or _is_open(earlier)):
+                        # The parts are named here and kept by the later verb:
+                        # measure as if the verb stood right after the clause.
+                        mark(earlier, [(len(earlier), len(earlier))], [])
+                    break
+    return kept
+
+
 def reasoning(repair: Repair, condition: str, unit: str) -> str:
     """The row's text: what is done, the arithmetic, and what it assumes."""
     parts = "; ".join(
         f"{a.how} × {_sv(a.a1a3)} kg CO2e/kg ({a.record})" for a in repair.added)
-    told = (condition or "").strip().lower() == CAN_BE_REPAIRED
-    assume = (f"Du har sagt att det går att laga. Det förutsätter att {repair.assumes}."
+    said = (condition or "").strip().lower()
+    told = said in (CAN_BE_REPAIRED, KEPT)
+    how = "att delen behålls" if said == KEPT else "att det går att laga"
+    assume = (f"Du har sagt {how}. Det förutsätter att {repair.assumes}."
               if told else
               f"Förutsätter att delen finns kvar och att {repair.assumes}. Skicket är "
               f"inte angivet, så kontrollera det innan siffran används.")

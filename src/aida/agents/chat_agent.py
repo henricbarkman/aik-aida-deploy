@@ -62,6 +62,9 @@ Står det "Aida väntar på svar" vid en komponent under ALTERNATIV, har alterna
 OBLIGATORISKT RERUN-MÖNSTER VID MATERIAL- ELLER KATEGORIBYTE:
 När du anropar update_component och ändringen rör name, category eller unit (alltså inte ENBART quantity), ska du i SAMMA tur också anropa rerun_baseline och rerun_alternatives med component_ids=[id på komponenten]. Användaren ska aldrig behöva klicka en knapp eller säga "räkna om" för att få ut nya värdet. Skala-tricket (linjär skalning vid quantity-only) gäller bara mängd, inte material.
 
+BEFINTLIG DEL SOM BEHÅLLS:
+Säger användaren att en befintlig del sitter kvar, behålls eller återmonteras ("tvättställen och WC-stolarna ska återmonteras"): anropa update_component med existing_condition "behålls" för varje sådan komponent. Ta inte bort komponenten och ändra inte baslinjen: baslinjen visar vad en ny del hade gett, och delen räknas som behållen så länge användaren inte väljer något annat. Verktyget begär själv nya alternativ för komponenten, så anropa inte rerun_alternatives också.
+
 OBLIGATORISKT MÖNSTER NÄR EN KOMPONENT LÄGGS TILL:
 En ny komponent har varken baslinje eller alternativ förrän de körts. Anropa därför i SAMMA tur add_component, sedan rerun_baseline och rerun_alternatives med component_ids=[nya id:t]. Aldrig tom lista: en full omkörning skulle räkna om allt annat i onödan och kräva en extra bekräftelse av användaren. Övriga komponenters val överlever en sådan scopad omkörning, så det finns ingen anledning att börja om.
 
@@ -140,8 +143,9 @@ TOOLS = [
     {
         "name": "update_component",
         "description": (
-            "Uppdatera en komponents egenskaper (namn, mängd, enhet, kategori). "
-            "Använd när användaren korrigerar ett material eller en mängd. "
+            "Uppdatera en komponents egenskaper (namn, mängd, enhet, kategori, "
+            "befintligt skick). Använd när användaren korrigerar ett material eller "
+            "en mängd, eller säger vad som gäller för den del som sitter där i dag. "
             "Inkludera bara de fält som faktiskt ska ändras."
         ),
         "input_schema": {
@@ -155,6 +159,13 @@ TOOLS = [
                 "quantity": {"type": "number"},
                 "unit": {"type": "string", "enum": ["m2", "st", "lm", "kg"]},
                 "category": {"type": "string", "enum": _CATEGORY_ENUM},
+                "existing_condition": {
+                    "type": "string",
+                    "enum": ["behålls", "går att laga", "måste bytas", "finns inte", ""],
+                    "description": (
+                        "Det användaren sagt om den befintliga delen. 'behålls' när "
+                        "delen sitter kvar eller återmonteras."),
+                },
             },
             "required": ["component_id"],
         },
@@ -372,6 +383,9 @@ def _sek(row: dict) -> str:
     return f"{round(n)} SEK" if n is not None and n > 0 else "pris saknas"
 
 
+_DESCRIPTION_MAX = 3000
+
+
 def _format_state(project, baseline, alternatives, selections) -> str:
     """Compact, LLM-readable snapshot of current state."""
     lines = []
@@ -381,10 +395,20 @@ def _format_state(project, baseline, alternatives, selections) -> str:
             lines.append(f"Namn: {project['name']}")
         if project.get("construction_year"):
             lines.append(f"Byggår: {project['construction_year']}")
+        # The user's own words, so "skrev inte jag det initialt?" can be checked.
+        # Daniel asked it twice and was told the text was not visible (2026-12-17).
+        described = str(project.get("description") or "").strip()
+        if described:
+            if len(described) > _DESCRIPTION_MAX:
+                described = described[:_DESCRIPTION_MAX].rstrip() + " [...]"
+            lines.append("PROJEKTBESKRIVNING (användarens text och svar vid intaget):")
+            lines.extend(f"  {row}" for row in described.splitlines() if row.strip())
         lines.append("KOMPONENTER:")
         for c in project.get("components", []):
+            condition = str(c.get("existing_condition") or "").strip()
             lines.append(
                 f"  {c.get('id')}: {c.get('name')} — {c.get('quantity')} {c.get('unit')} [{c.get('category', '?')}]"
+                + (f" (befintlig del: {condition})" if condition else "")
             )
     else:
         lines.append("PROJEKT: (inget projekt än)")

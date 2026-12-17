@@ -160,7 +160,7 @@ def _stages_of_part(comp, row: dict, baseline: dict | None) -> Row:
         key = str((row.get("_selected") or {}).get("source") or "").removeprefix(
             bevara.SOURCE_PREFIX).strip()
         repair = bevara.BY_KEY.get(key)
-        if key == bevara.KEPT_LAYER:
+        if key in (bevara.KEPT_LAYER, bevara.REMOUNT):
             chosen = Stages(0.0, 0.0, 0.0, 0.0)
         elif repair:
             chosen = Stages(repair.a4_per_unit * quantity, repair.a5_per_unit * quantity, 0.0, 0.0)

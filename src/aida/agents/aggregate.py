@@ -97,6 +97,26 @@ def baseline_rows(baseline: dict | None) -> dict:
     return out
 
 
+def _kept_without_repair(pc) -> dict | None:
+    """The keep row for a part the user said stays and that has nothing to
+    repair, the same row the browser defaults to (keptRow, DECISIONS 29). For a
+    component the alternatives never reached: without it the report counted the
+    part as new, the bug the decision fixed. A kept part WITH a repair needs the
+    repair's figure, which comes with the alternatives; it stays on the baseline
+    here, labelled as such."""
+    from aida.data import bevara
+    from aida.data.climate_data import canonical_category
+
+    if not bevara.is_kept(getattr(pc, "existing_condition", "")):
+        return None
+    category = canonical_category(getattr(pc, "category", "") or "") or ""
+    if bevara.repair_for(category, pc.name, pc.unit) is not None:
+        return None
+    return {"name": "Behåll och återmontera befintlig", "co2e_kg": 0, "cost_sek": 0,
+            "source": f"{bevara.SOURCE_PREFIX} {bevara.REMOUNT}",
+            "alternative_type": "preserve", "kept_by_user": True}
+
+
 def fill_default_selections(payload: dict | None, project: Project,
                             baseline: dict | None) -> dict:
     """The selections payload with the baseline standing in for every project
@@ -119,14 +139,15 @@ def fill_default_selections(payload: dict | None, project: Project,
         if pc.id in chosen or b is None or _number(b.get("co2e_kg")) is None:
             continue
         cost = _number(b.get("cost_sek")) or 0
+        chosen = _kept_without_repair(pc) or {
+            "name": "Baslinje", "co2e_kg": b["co2e_kg"], "cost_sek": cost,
+            "source": baseline_source(None, b), "alternative_type": "baseline",
+            "by_default": True,
+        }
         comps.append({
             "id": pc.id,
             "name": pc.name,
-            "selected_alternative": {
-                "name": "Baslinje", "co2e_kg": b["co2e_kg"], "cost_sek": cost,
-                "source": baseline_source(None, b), "alternative_type": "baseline",
-                "by_default": True,
-            },
+            "selected_alternative": chosen,
             "baseline_co2e_kg": b["co2e_kg"],
             "baseline_cost_sek": cost,
         })
@@ -255,6 +276,9 @@ def compute_aggregate(project: Project, selections: Selections,
             # was chosen (fill_default_selections, the browser's
             # selectionsWithDefaults), so the report can name those.
             "standardval": bool(alt.get("by_default")),
+            # True when the component stands on its keep row because the user
+            # said it stays (DECISIONS 29), not because a row was clicked.
+            "behalls_enligt_anvandaren": bool(alt.get("kept_by_user")),
         })
 
     # Project order, so the report lists the gaps the way the table shows them.

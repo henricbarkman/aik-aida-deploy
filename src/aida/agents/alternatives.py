@@ -2306,6 +2306,44 @@ _FALLBACK_REUSE_REASONING = (
 )
 
 
+# Where a mixer sits, read from the compound ("tvättställsblandare"). Only the
+# words that name a place: a plain "Blandare" or "Kran" names none and passes.
+# A set, so "Badkars-/duschblandare" fits a shower as well as a bath.
+_MIXER_PLACES = {
+    "kök": ("köksblandare", "diskbänksblandare", "köksarmatur", "diskbänksarmatur"),
+    "badkar": ("badkarsblandare", "badkarsarmatur", "badkars-"),
+    "dusch": ("duschblandare", "duscharmatur", "duschset", "takdusch"),
+    "tvättställ": ("tvättställsblandare", "tvättställsarmatur", "handfatsblandare",
+                   "handfatsarmatur"),
+}
+# Lighting made for a kitchen bench, not a room: "Spotlightbräda kök". A plain
+# "Taklampa hall/kök" is a ceiling lamp and stays (review, 2026-12-17).
+_KITCHEN_FITTING_RE = re.compile(r"bräda|bänkbelysning|underskåp|köksbelysning")
+
+
+def _mixer_places(text: str) -> set[str]:
+    low = (text or "").lower()
+    return {place for place, words in _MIXER_PLACES.items() if any(w in low for w in words)}
+
+
+def _contradicting_kind(component_name: str, title: str, category: str | None) -> bool:
+    """A listing that names another kind of product than the component.
+
+    Narrow on purpose: only the cases a title can settle. A mixer for no place
+    the component's could be, and a light made for a kitchen bench for a part
+    that is not one. A requirement the title cannot show (a presence sensor, an
+    IP class) is not read here: listings seldom state it, and the row's text
+    asks to check it.
+    """
+    name, low = (component_name or "").lower(), (title or "").lower()
+    if category == "sanitet":
+        want, got = _mixer_places(name), _mixer_places(low)
+        return bool(want and got and not want & got)
+    if category == "belysning":
+        return bool(_KITCHEN_FITTING_RE.search(low)) and "kök" not in name
+    return False
+
+
 def _palats_candidates(
     component_name: str,
     quantity: float,
@@ -2392,6 +2430,18 @@ def _palats_candidates(
                 alternative_type="info",
             )
         matched = subcat_matches
+
+    # A mixer for another place, or a kitchen product for a bathroom part: the
+    # subcategory is the same ("blandare", "taklampa"), the thing is not.
+    # Daniel's tvättställsblandare was offered a Köksblandare and a
+    # Badkarsblandare, and his takarmatur a "Spotlightbräda kök" (2026-12-14).
+    kept_kind = [m for m in matched
+                 if not _contradicting_kind(component_name, m.title, category)]
+    for m in matched:
+        if m not in kept_kind:
+            logger.info("Palats: %r dropped for %r, another kind of product",
+                        m.title, component_name)
+    matched = kept_kind
 
     if not matched:
         return [], None
@@ -2634,6 +2684,24 @@ def _kept_layer_alternative(proj_comp) -> Alternative | None:
     )
 
 
+def _remount_alternative() -> Alternative:
+    """The row for a part the user keeps that has no repair to count (DECISIONS 29).
+
+    Unpriced on purpose: demounting and putting back is work with no catalogue
+    price, and the price search would answer with the price of a new one."""
+    from aida.data import bevara
+
+    return Alternative(
+        name="Behåll och återmontera befintlig",
+        co2e_kg=0,
+        cost_sek=0,
+        source=f"{bevara.SOURCE_PREFIX} {bevara.REMOUNT}",
+        reasoning=bevara.remount_reasoning(),
+        alternative_type="preserve",
+        material_type="Bevara och laga",
+    )
+
+
 def _preserve_alternative(proj_comp, bl_comp, category: str, baseline_co2e: float
                           ) -> Alternative | None:
     """The keep-and-repair row for a component, or None (DECISIONS 20).
@@ -2655,7 +2723,10 @@ def _preserve_alternative(proj_comp, bl_comp, category: str, baseline_co2e: floa
                                     getattr(bl_comp, "boverket_product", "")) if p)
     repair = bevara.repair_for(category, f"{proj_comp.name} {material}", proj_comp.unit)
     if repair is None:
-        return None
+        # A toilet or a lamp has no repair to put material on, and an unasked
+        # zero would read as a figure. Once the user has said the part stays,
+        # the zero is theirs: nothing new is bought (DECISIONS 29).
+        return _remount_alternative() if bevara.is_kept(condition) else None
     total = repair.per_unit * proj_comp.quantity
     if total <= 0 or (baseline_co2e and total >= baseline_co2e):
         return None
@@ -3474,6 +3545,7 @@ def _enrich_alternative_prices(
     import time
 
     from aida.api_client import remaining_budget
+    from aida.data import bevara
     from aida.data.price_validation import check_total_price
     from aida.data.pricing_provider import (
         BASIS_ADJUSTED,
@@ -3504,7 +3576,8 @@ def _enrich_alternative_prices(
             # item, so a generic market price for the material would not be its
             # price. Those keep whatever the listing said.
             if alt.cost_sek <= 0 and alt.alternative_type not in ("baseline", "info", "reuse") \
-                    and alt.price_basis != BASIS_NONE_NEEDED:
+                    and alt.price_basis != BASIS_NONE_NEEDED \
+                    and not bevara.is_remount(alt.source):
                 # The component's unit goes into the question ("enhet: m2"),
                 # so the answer comes back in the unit the quantity is counted
                 # in, and is checked against it in apply() below.

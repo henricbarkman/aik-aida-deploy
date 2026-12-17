@@ -140,7 +140,7 @@ Komponenttabell:
 | Komponent | Valt alternativ | CO2e (kg) | Baslinje (kg) | Besparing | Kostnad (SEK) | Källa |
 |-----------|----------------|-----------|---------------|-----------|---------------|-------|
 {component_table}
-{_data_sources_prompt_block(aggregate)}{_default_choice_prompt_block(defaults)}{_missing_selection_prompt_block(no_choice)}{_caveat_prompt_block(stock_caveats)}{_price_gap_prompt_block(price_gap)}{_estimated_price_prompt_block(estimated_prices)}{_override_prompt_block(override_rows)}
+{_data_sources_prompt_block(aggregate)}{_kept_prompt_block(aggregate)}{_default_choice_prompt_block(defaults)}{_missing_selection_prompt_block(no_choice)}{_caveat_prompt_block(stock_caveats)}{_price_gap_prompt_block(price_gap)}{_estimated_price_prompt_block(estimated_prices)}{_override_prompt_block(override_rows)}
 Skriv en komplett rapport i markdown. Inkludera disclaimer om att detta är uppskattningar för beslutsstöd."""
         }],
     )
@@ -326,6 +326,21 @@ def build_default_choices(aggregate, baseline: dict | None) -> list[dict]:
     by_id = _baseline_by_id(baseline)
     return [{"komponent": c.get("name", ""), "material": _assumed_material(by_id.get(c.get("id")))}
             for c in aggregate.components if c.get("standardval")]
+
+
+def _kept_prompt_block(aggregate) -> str:
+    """Parts the user said stay, counted on their keep row (DECISIONS 29)."""
+    names = [c.get("name", "") for c in aggregate.components
+             if c.get("behalls_enligt_anvandaren")]
+    if not names:
+        return ""
+    return (
+        "\nBehålls enligt användaren (sagt i projektbeskrivningen, inte valt i tabellen):\n"
+        + "\n".join(f"- {n}" for n in names)
+        + "\nSkriv att de behålls som användaren bestämt. Besparingen är baslinjen för "
+        "en ny del, eftersom inget nytt köps. Nytt småmaterial vid återmonteringen och "
+        "arbetet ingår inte, och priset för det är okänt.\n"
+    )
 
 
 def _default_choice_prompt_block(rows: list[dict]) -> str:

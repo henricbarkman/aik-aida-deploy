@@ -2928,7 +2928,10 @@ function shownQuestions(project) {
     .map(q => String(q || '').trim()).filter(Boolean).slice(0, INTAKE_CLARIFY_MAX);
 }
 function intakeSummary(project) {
-  const compList = (project.components || []).map(c => '- ' + c.name + ' (' + c.quantity + ' ' + c.unit + ')').join('\n');
+  // "behålls" next to a part the user keeps, so it shows already here that it
+  // was heard (Daniel had to say it three times, 2026-12-14).
+  const compList = (project.components || []).map(c => '- ' + c.name + ' (' + c.quantity + ' ' + c.unit + ')'
+    + (String(c.existing_condition || '').trim().toLowerCase() === 'behålls' ? ', behålls' : '')).join('\n');
   let text = '**' + project.building_type + '**, ' + project.area_bta + ' m²'
     + (project.construction_year ? ', byggår ' + project.construction_year : '')
     + '\n\n**Komponenter:**\n' + compList;
@@ -4327,6 +4330,23 @@ function altSelection(comp, alt) {
     baseline_co2e_kg: comp.baseline_co2e_kg, baseline_cost_sek: comp.baseline_cost_sek};
 }
 
+// A part the user said stays (existing_condition "behålls", DECISIONS 29) stands
+// on its keep row until something else is chosen, not on the baseline: Daniel
+// said his washbasins and toilets "ska återmonteras" and the report counted them
+// as new (2026-12-14). Still a default, never written to state, so choosing
+// another row or "Baslinje" works as before.
+function keptRow(st, comp) {
+  const pc = ((st.project && st.project.components) || []).find(p => p && p.id === comp.component_id);
+  if (!pc || String(pc.existing_condition || '').trim().toLowerCase() !== 'behålls') return null;
+  return (comp.alternatives || []).find(a => a && a.alternative_type === 'preserve'
+    && typeof a.co2e_kg === 'number' && Number.isFinite(a.co2e_kg)) || null;
+}
+function keptSelection(comp, row) {
+  const sel = altSelection(comp, row);
+  sel.selected_alternative.kept_by_user = true;
+  return sel;
+}
+
 // The selections the summary and the report count: every choice made, and the
 // baseline for every component without one. Never written back to state, so a
 // default never turns into a choice the user did not make.
@@ -4336,7 +4356,10 @@ function selectionsWithDefaults(st) {
   const isFigure = v => typeof v === 'number' && Number.isFinite(v);
   const comps = (st.alternatives && Array.isArray(st.alternatives.components)) ? st.alternatives.components : [];
   comps.forEach(c => {
-    if (!has(c.component_id) && isFigure(c.baseline_co2e_kg)) out[c.component_id] = baselineSelection(c, true, st);
+    if (has(c.component_id)) return;
+    const kept = keptRow(st, c);
+    if (kept) out[c.component_id] = keptSelection(c, kept);
+    else if (isFigure(c.baseline_co2e_kg)) out[c.component_id] = baselineSelection(c, true, st);
   });
   // A component the alternatives never reached (its step failed, or it was
   // just added in the chat) stands on its baseline too, the same rule as the
@@ -6529,7 +6552,14 @@ function baselineMeaning(bl) {
 
 function choiceStatusHtml(st, compId) {
   const has = st.selections && Object.prototype.hasOwnProperty.call(st.selections, compId);
-  if (!has) return '<span class="choice-default">Inget val: r\u00e4knas som konventionellt i summering och rapport</span>';
+  if (!has) {
+    const ac = (st.alternatives && Array.isArray(st.alternatives.components))
+      ? st.alternatives.components.find(c => String(c.component_id) === String(compId)) : null;
+    if (ac && keptRow(st, ac)) {
+      return '<span class="choice-default">Du har sagt att delen beh\u00e5lls: r\u00e4knas som beh\u00e5llen i summering och rapport</span>';
+    }
+    return '<span class="choice-default">Inget val: r\u00e4knas som konventionellt i summering och rapport</span>';
+  }
   return '<button type="button" class="undo-choice" data-comp="' + esc(compId) + '">\u00c5ngra val</button>';
 }
 
@@ -7799,6 +7829,7 @@ function updateSummary() {
   const withDefaults = Object.assign({}, state, {selections: selectionsWithDefaults(state)});
   const sels = Object.values(effectiveState(withDefaults).selections || {});
   const byDefault = sels.filter(c => c.selected_alternative && c.selected_alternative.by_default).map(c => c.name);
+  const keptByUser = sels.filter(c => c.selected_alternative && c.selected_alternative.kept_by_user).map(c => c.name);
   const t = summaryTotals(sels);
   const co2Diff = t.totalCo2 - t.blCo2;
   const co2Pct = t.blCo2 > 0 ? Math.round(Math.abs(co2Diff) / t.blCo2 * 100) : 0;
@@ -7834,6 +7865,10 @@ function updateSummary() {
     ? '<div style="grid-column:1/-1;font-size:12px;color:var(--kk-dark-red);margin-top:-4px">Saknar klimatv\u00e4rde: '
       + esc(t.noFigure.join(', '))
       + '. Komponenten r\u00e4knas inte med i summorna. V\u00e4lj alternativet igen.</div>'
+    : '')
+    + (keptByUser.length
+    ? '<div class="kept-choice-note" style="grid-column:1/-1;font-size:12px;color:var(--kk-gray-500);margin-top:-4px">Beh\u00e5lls som du sagt, r\u00e4knas utan nytt material: '
+      + esc(keptByUser.join(', ')) + '.</div>'
     : '')
     + (byDefault.length
     ? '<div class="default-choice-note" style="grid-column:1/-1;font-size:12px;color:var(--kk-gray-500);margin-top:-4px">Utan val, r\u00e4knas som konventionellt (baslinjen): '

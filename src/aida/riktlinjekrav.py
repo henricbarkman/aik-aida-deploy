@@ -25,7 +25,12 @@ Byggvarubedömningen, U-värden) står på komponenten som ett krav att
 kontrollera för alla alternativ, och listas i rapporten.
 
 Regeluppsättningen är versionerad: ``VERSION`` följer med i varje analys, så
-att en sparad analys går att läsa mot de regler den räknades med.
+att en sparad analys går att läsa mot de regler den räknades med. En analys
+med en äldre version får den nya planen när den öppnas.
+
+- 1 (2026-12-17): första versionen, utgåva 8.
+- 2 (2026-12-17): det en komponent ersätter läses inte som det som planeras
+  ("Takarmatur (ersätter lysrörsarmatur)" bröt mot LED-kravet i planen).
 """
 
 from __future__ import annotations
@@ -36,7 +41,7 @@ from dataclasses import dataclass
 
 from aida import knowledge
 
-VERSION = "1"
+VERSION = "2"
 VERSION_DATUM = "2026-12-17"
 UTGAVA = 8
 
@@ -372,10 +377,38 @@ def rad_fran_alternativ(alt) -> Rad:
                underkategori=str(_get(alt, "reasoning") or "")[:300] if sort == "preserve" else "")
 
 
+# Det som byts ut eller redan finns, i ett komponentnamn. "Takarmatur (ersätter
+# lysrörsarmatur)" planerar en takarmatur, inte ett lysrör. Fyra former, i den
+# här ordningen:
+# - en parentes med ett sådant ord stryks hel;
+# - "byte av X till/mot Y": X stryks, Y står kvar. Utan "till/mot" står X kvar,
+#   för "Byte av fönster" planerar fönster;
+# - passiv form, "X ersätts av Y" och "X byts ut": X stryks, det efter verbet
+#   står kvar;
+# - "ersätter X", "befintlig X", "gamla X": X stryks fram till nästa
+#   skiljetecken eller "och/med/till/mot".
+_BYTS_STOPP = r"[,;:()/–]|\s-\s"
+_BYTS_FRAMAT = (r"\b(?:ersätter|ersätta|ersättning\s+för|i\s+stället\s+för|istället\s+för"
+                r"|byter\s+ut|byta\s+ut|befintlig[at]?|gamla|gammalt?|nuvarande|tidigare|dagens)\b")
+_BYTS_PASSIV = r"\b(?:ersätts|byts(?:\s+ut)?)\b"
+_BYTS_PARENTES = re.compile(r"\([^()]*(?:" + _BYTS_FRAMAT + "|" + _BYTS_PASSIV
+                            + r"|\b(?:ut)?byte\s+av\b)[^()]*\)")
+_BYTS_BYTE_AV = re.compile(r"\b(?:ut)?byte\s+av\b(?:(?!" + _BYTS_STOPP + r").)*?(?=\s+(?:till|mot)\s)")
+_BYTS_FORE_PASSIV = re.compile(r"(?:^|(?<=[,;:()/–]))(?:(?!" + _BYTS_STOPP + r").)*?" + _BYTS_PASSIV)
+_BYTS_EFTER = re.compile(r"(?:\bsom\s+)?" + _BYTS_FRAMAT + r"(?:(?!" + _BYTS_STOPP + r").)*?(?="
+                         + _BYTS_STOPP + r"|\s+(?:och|med|till|mot)\s|$)")
+
+
 def rad_fran_komponent(component) -> Rad:
     # Bara namnet: användningen beskriver ofta det som finns i dag ("befintliga
     # lysrörsarmaturer"), inte åtgärden, och skulle läsas som det som planeras.
-    return Rad(namn=_lower(_get(component, "name")), sort="planerad")
+    # Av samma skäl stryks det i namnet som säger vad som byts ut.
+    # En rad, högst 300 tecken: mönstren läser inte över radbrytningar, och
+    # "byte av" upprepat i ett mycket långt namn tar tid.
+    namn = " ".join(_lower(_get(component, "name")).split())[:300]
+    for monster in (_BYTS_PARENTES, _BYTS_BYTE_AV, _BYTS_FORE_PASSIV, _BYTS_EFTER):
+        namn = monster.sub(" ", namn)
+    return Rad(namn=namn, sort="planerad")
 
 
 _SLITSKIKT = r"wear|slit|nöt|layer|skikt"

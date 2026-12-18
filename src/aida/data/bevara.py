@@ -204,6 +204,9 @@ def repair_for(category: str, name: str, unit: str) -> Repair | None:
     text = (name or "").lower()
     unit = (unit or "").strip().lower()
     repair: Repair | None = None
+    # "Våtrumsmatta, vägg" without a category reads as a floor by its material.
+    if category == "golv" and "vägg" in text and "golv" not in text:
+        category = "innervägg"
     if category == "fönster":
         repair = _WINDOW_PAINT if _has(text, "renover", "måla") else _WINDOW_PANE_2
     elif category == "dörr":

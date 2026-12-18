@@ -3463,6 +3463,15 @@ const ADD_RE = /\b(lägg|lägga|lägger) till\b/i;
 // routing, so it may be wider than hard_choice.py, which decides.
 const HARD_REPLACE_RE = /måste\s+(?:\S+\s+){0,3}?(?:byt|ersätt|riv|bort\b|ut\b)|\b(?:alla?|allt|samtliga)\b[^.!?]{0,60}\bska\s+(?:\S+\s+){0,2}?(?:byt|ersätt|riv|bort\b)|\b(?:retrofit|renover|lagning|reparation)\S*[^.!?]{0,40}\b(?:inte|ej)\s+(?:\S+\s+)?aktuell|\b(?:inte|ej)\s+aktuellt\s+(?:med|att)\s/i;
 
+// A named replacement ("ska bytas till treglas") and "måste inte bytas" are
+// corrections, and keep the paths they had. "Till sommaren" and "till nytt" name
+// no material.
+const NAMED_REPLACEMENT_RE = /(?:byt|ersätt)\S*\s+(?:ut\s+)?(?:till|mot|med)\s+(?!ny|i\s|sommar|höst|vinter|vår|nästa)/i;
+function steersHardWords(text) {
+  const said = text.replace(/måste inte\b.*?(?=\butan\b|[.,!?]|$)/gi, '');
+  return HARD_REPLACE_RE.test(said) && !NAMED_REPLACEMENT_RE.test(said);
+}
+
 // Build the context string we feed back into intake when the user makes a
 // correction. Includes everything intake might otherwise re-ask about:
 // projektnamn, byggnadstyp, area, komponenter, plus a tail of chat history so
@@ -4035,9 +4044,7 @@ async function _sendMessage() {
   // and an answer changes nothing. Earlier steps keep their own paths.
   const wantsAdd = ADD_RE.test(text) && (state.step === 'alternatives_done' || state.step === 'report_done');
 
-  // A named replacement ("ska bytas till treglas") and "måste inte bytas" are
-  // corrections, and keep the paths they had.
-  const steersHard = HARD_REPLACE_RE.test(text) && !/\btill\b|måste inte\b/i.test(text) && text.indexOf('?') === -1 && !!state.project && !isFollowup()
+  const steersHard = steersHardWords(text) && text.indexOf('?') === -1 && !!state.project && !isFollowup()
     && ['intake_done', 'baseline_done', 'alternatives_done', 'report_done'].indexOf(state.step) !== -1;
 
   // Orchestration increment 1: route advisory questions to a server-side answer

@@ -36,6 +36,7 @@ never counted as zero.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 from aida.data import bevara, massor
@@ -205,14 +206,17 @@ def compute(project, aggregate, selections, baseline: dict | None) -> LifeCycle:
         rows.append(row)
         chosen.add(row.chosen)
         base.add(row.baseline)
-    return LifeCycle(rows, chosen, base, aggregate.total_co2e_kg,
-                     aggregate.baseline_total_co2e_kg)
+    # Unrounded where there is one: the table repeats the report's main figure.
+    total, baseline = (getattr(aggregate, "exact_kg", ()) or (
+        aggregate.total_co2e_kg, aggregate.baseline_total_co2e_kg))[:2]
+    return LifeCycle(rows, chosen, base, total, baseline)
 
 
 def _kg(value: float | None) -> str:
     if value is None:
         return "saknas"
-    text = f"{value:,.0f}" if abs(value) >= 10 else f"{value:,.1f}"
+    # Half up, as the browser and the rest of the report round (aggregate.whole).
+    text = f"{math.floor(value + 0.5):,}" if abs(value) >= 10 else f"{value:,.1f}"
     return text.replace(",", " ").replace(".", ",")
 
 

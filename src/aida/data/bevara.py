@@ -229,7 +229,7 @@ def repair_for(category: str, name: str, unit: str) -> Repair | None:
     elif category == "golv":
         if _has(text, "parkett", "trägolv", "massivgolv", "plank"):
             repair = _FLOOR_SAND
-        elif _has(text, "linoleum", "vinyl", "plastmatta", "plastgolv", "pvc", "gummi"):
+        elif _has(text, "linoleum", "vinyl", "våtrumsmatta", "plastmatta", "plastgolv", "pvc", "gummi"):
             repair = _FLOOR_CARE
         elif _has(text, "klinker"):
             repair = _TILE_REGROUT

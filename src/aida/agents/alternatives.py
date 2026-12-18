@@ -2750,6 +2750,13 @@ def _preserve_alternative(proj_comp, bl_comp, category: str, baseline_co2e: floa
     )
 
 
+def _keep_category(proj_comp, routed: str) -> str:
+    """What is kept when the router looks for waterproofing to buy: the wall or the
+    floor it sits on. Without this "Våtrumsmatta, vägg" had no keep row, while the
+    question to the user had promised one (stage walk 2026-12-18)."""
+    return resolve_category(proj_comp.name, proj_comp.category) if routed == "tätskikt" else routed
+
+
 def preserve_row(proj_comp, baseline_row: dict) -> Alternative | None:
     """The keep-and-repair row without the alternatives step: the category the
     router starts from, and the analysis' baseline row as the dict it is saved as.
@@ -3359,7 +3366,8 @@ def find_alternatives(
         # Keep and repair goes first: the question before "what should it be
         # replaced with" is whether it needs replacing (DECISIONS 20). Added last
         # so it counts for neither "nothing found" above nor the ranking.
-        preserve = _preserve_alternative(proj_comp, bl_comp, comp_key, eff_baseline_co2e)
+        preserve = _preserve_alternative(proj_comp, bl_comp, _keep_category(proj_comp, comp_key),
+                                         eff_baseline_co2e)
         if preserve is not None:
             # Keeping what is there is never left out for a guideline: the
             # requirements are about what is bought. It is marked, though

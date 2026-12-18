@@ -267,6 +267,10 @@ def expand(data: dict) -> dict:
             if same is not None:
                 same["quantity"] = (same.get("quantity") or 0) + (layer.get("quantity") or 0)
                 same["usage_context"] += f" {comp.get('name')}."
+                # One part stays and the other goes: the layer is neither, so it is
+                # not credited as kept on the first part's word.
+                if same["existing_condition"] != (comp.get("existing_condition") or ""):
+                    same["existing_condition"] = ""
                 # Several parts can share a layer, so taking one away must not take it.
                 same["recipe_parent"] = ",".join(
                     p for p in (same.get("recipe_parent"), comp.get("id")) if p)

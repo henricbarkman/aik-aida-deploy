@@ -107,7 +107,7 @@ Vägledning:
 - Om INGET projekt finns ännu och meddelandet beskriver ett bygge ("renovera matsal 100 m2, nya golv och fönster") → new_project.
 - Om INGET projekt finns och meddelandet är en fråga ("vilket golv har lägst klimatpåverkan?", "vad betyder GWP?", "vad säger byggriktlinjerna om plastmatta?") → advisory_question. Den ska INTE tolkas som en projektbeskrivning.
 - Om ett projekt finns: en fråga om resonemang, material eller metod ("varför är betong sämre?", "vilket av alternativen är bäst för fukt?") → advisory_question.
-- Om ett projekt finns: en instruktion som ändrar projektet ("ta bort fönstren", "välj Tarkett", "byt golvet till parkett", "räkna om", "kör vidare", "tänk bredare på golv") → flow_action.
+- Om ett projekt finns: en instruktion som ändrar projektet ("ta bort fönstren", "välj Tarkett", "byt golvet till parkett", "räkna om", "kör vidare", "tänk bredare på golv") → flow_action. Ett besked om vad som ska bytas eller behållas är också en instruktion, även som ett påstående ("allt måste bytas", "retrofit är inte aktuellt", "tvättställen sitter kvar").
 - Tveksamt mellan advisory och flow_action: om meddelandet ber Aida GÖRA något med projektet → flow_action. Om det ber om KUNSKAP → advisory_question.
 - Ett tack, en hälsning eller en kommentar utan ny information om projektet ("Tack", "Okej", "Bra, då förstår jag") → advisory_question. Det ändrar ingenting i projektet.
 """

@@ -27,6 +27,7 @@ import logging
 import math
 
 from aida import followup as followup_mod
+from aida import hard_choice
 from aida import overrides as overrides_mod
 from aida.agents.aggregate import _number, article_price, baseline_rows, baseline_source
 from aida.data import bevara
@@ -230,6 +231,10 @@ def _apply_update_component(inp, project, baseline, alternatives, selections, pe
     if condition is not None and (target.get("existing_condition") or "") != condition:
         target["existing_condition"] = condition
         changed["existing_condition"] = condition
+        # She came round: the mark on the row goes, and the question that was
+        # asked is not asked again (DECISIONS 33).
+        if target.get("hard_choice") and condition != bevara.MUST_BE_REPLACED:
+            target["hard_choice"] = hard_choice.CHANGED
     if not changed:
         return f"Ingen ändring angiven för {cid}.", False, set()
 

@@ -896,6 +896,7 @@ def api_chat():
             epd_resolver=resolve_epd,
             attachments=blocks,
             sheet=data.get('sheet'),
+            mode=data.get('mode'),
         )
         return jsonify(result)
     except _TIMEOUT_ERRORS:
@@ -1182,7 +1183,7 @@ def api_followup():
     and renders what it is told, and there is one implementation of the arithmetic
     instead of two that have to be kept honest about each other.
 
-    Request:  {project, baseline?, selections?, as_built?, overrides?}
+    Request:  {project, baseline?, alternatives?, selections?, as_built?, overrides?}
     Response: {rows, totals, uncertainties}
     """
     from aida import followup as followup_mod
@@ -1190,7 +1191,7 @@ def api_followup():
     data = request.json or {}
     if not isinstance(data.get('project'), dict):
         return jsonify({'error': 'project måste vara ett objekt.'}), 400
-    for bag in ('baseline', 'selections', 'as_built', 'overrides'):
+    for bag in ('baseline', 'alternatives', 'selections', 'as_built', 'overrides'):
         value = data.get(bag)
         if value is not None and not isinstance(value, dict):
             return jsonify({'error': f'{bag} måste vara ett objekt eller saknas.'}), 400
@@ -1202,6 +1203,7 @@ def api_followup():
             data.get('selections') or {},
             data.get('as_built') or {},
             overrides=data.get('overrides') or {},
+            alternatives=data.get('alternatives'),
         ))
     except Exception as e:
         return step_failed(e, 'uppföljningen')
@@ -1219,7 +1221,7 @@ def api_followup_report():
     perfectly valid, because following up a job Aida never planned is the case
     §12.6 was written for.
 
-    Request:  {project, baseline?, selections?, as_built?, overrides?, property_ref?}
+    Request:  {project, baseline?, alternatives?, selections?, as_built?, overrides?, property_ref?}
     Response: {markdown}
     """
     from aida import followup as followup_mod
@@ -1228,7 +1230,7 @@ def api_followup_report():
     data = request.json or {}
     if not isinstance(data.get('project'), dict):
         return jsonify({'error': 'project måste vara ett objekt.'}), 400
-    for bag in ('baseline', 'selections', 'as_built', 'overrides'):
+    for bag in ('baseline', 'alternatives', 'selections', 'as_built', 'overrides'):
         value = data.get(bag)
         if value is not None and not isinstance(value, dict):
             return jsonify({'error': f'{bag} måste vara ett objekt eller saknas.'}), 400
@@ -1240,6 +1242,7 @@ def api_followup_report():
             data.get('selections') or {},
             data.get('as_built') or {},
             overrides=data.get('overrides') or {},
+            alternatives=data.get('alternatives'),
         )
         markdown = render_followup_report(
             data.get('project'), result,
@@ -1265,7 +1268,7 @@ def api_followup_facts():
     this table is a claim about how far Aida's estimate was off, and one that
     arrived ready-made from a browser would be a claim nobody checked.
 
-    Request:  {analysis_id, project, baseline?, selections?, as_built?, overrides?}
+    Request:  {analysis_id, project, baseline?, alternatives?, selections?, as_built?, overrides?}
     Response: {written: n}
     """
     from aida import followup as followup_mod
@@ -1277,7 +1280,7 @@ def api_followup_facts():
         return jsonify({'error': 'analysis_id saknas.'}), 400
     if not isinstance(data.get('project'), dict):
         return jsonify({'error': 'project måste vara ett objekt.'}), 400
-    for bag in ('baseline', 'selections', 'as_built', 'overrides'):
+    for bag in ('baseline', 'alternatives', 'selections', 'as_built', 'overrides'):
         value = data.get(bag)
         if value is not None and not isinstance(value, dict):
             return jsonify({'error': f'{bag} måste vara ett objekt eller saknas.'}), 400
@@ -1289,6 +1292,7 @@ def api_followup_facts():
             data.get('selections') or {},
             data.get('as_built') or {},
             overrides=data.get('overrides') or {},
+            alternatives=data.get('alternatives'),
         )
         rows = followup_mod.facts(analysis_id, result['rows'])
         if not rows:
@@ -1782,6 +1786,9 @@ body { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; hei
 /* Gold edge: your choice is in here, even with the type folded away. */
 .alt-group.has-choice td:first-child { box-shadow: inset 3px 0 0 var(--kk-gold); }
 .group-sub { font-size: 12px; color: var(--kk-gray-500); }
+.said-replace { font-size: 12px; color: var(--kk-text); margin-top: 4px; padding-left: 8px; border-left: 3px solid var(--kk-gold); }
+/* Once the row is chosen it is her decision, and the note would contradict it. */
+.has-choice .said-replace { display: none; }
 .group-toggle { background: none; border: none; padding: 2px 6px; font: inherit; font-size: 12px; color: var(--kk-charcoal); cursor: pointer; display: inline-block; transition: transform 0.15s; }
 .group-toggle[aria-expanded="true"] { transform: rotate(90deg); }
 .group-toggle:focus-visible { outline: 2px solid var(--kk-charcoal); outline-offset: 2px; }
@@ -1897,6 +1904,22 @@ body { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; hei
 .card .value { font-size: 24px; font-weight: 700; color: var(--kk-charcoal); margin-top: 4px; }
 .card .sublabel { font-size: 12px; color: var(--kk-gray-500); }
 .card.saving .value { color: var(--kk-saving); }
+
+/* Where the saving comes from (DECISIONS 32). One panel and not two more cards:
+   the two figures are parts of one sum. Sand is the colour of the keep rows in
+   the table above (type-preserve), orange of the climate-optimised ones. */
+.saving-split { background: white; border: 1px solid var(--kk-gray-200); border-radius: 8px; padding: 16px; margin: -4px 0 16px; }
+.saving-split-head { font-size: 16px; font-weight: 700; color: var(--kk-text); margin: 0; }
+.saving-split-head span { font-weight: 400; font-size: 14px; }
+.saving-split-bar { display: flex; gap: 2px; height: 10px; margin: 12px 0 0; }
+.saving-split-bar i { flex: 1 1 0; min-width: 4px; background: var(--kk-gold); }
+.saving-split-bar i + i { background: var(--kk-orange); }
+.saving-split dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0 0; }
+.saving-split dl > div { padding-left: 12px; border-left: 4px solid var(--kk-gold); }
+.saving-split dl > .split-material { border-left-color: var(--kk-orange); }
+.saving-split dt { font-size: 14px; font-weight: 600; color: var(--kk-text); }
+.saving-split dd { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--kk-text); overflow-wrap: anywhere; }
+.saving-split dd.figure { font-size: 20px; font-weight: 700; }
 
 /* === Source badges === */
 .source-badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 3px; }
@@ -2290,6 +2313,7 @@ a.palats-link { color: inherit; text-decoration: underline; }
 }
 @media (max-width: 480px) {
   .summary { grid-template-columns: 1fr; }
+  .saving-split dl { grid-template-columns: 1fr; }
   .chat-panel { max-height: 45vh; }
   .results-tabs { overflow-x: auto; }
   .tab { padding: 10px 12px; font-size: 12px; white-space: nowrap; }
@@ -3335,7 +3359,7 @@ async function refreshFollowup() {
       const r = await authFetch('/api/followup', {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({project: state.project, baseline: state.baseline,
                               selections: state.selections, as_built: state.as_built,
-                              overrides: state.overrides})});
+                              alternatives: state.alternatives, overrides: state.overrides})});
       const d = await r.json();
       // The table belongs to the analysis it was asked for. The one now on
       // screen asks again itself (restoreUI), which sets _followupAgain.
@@ -3432,6 +3456,12 @@ const CORRECTION_RE = /\b(ändra|nej|fel|byt|korrigera|gör om|uppdatera|ta bort
 // chat agent's add_component adds it and asks for its baseline and
 // alternatives only, so the other choices stay.
 const ADD_RE = /\b(lägg|lägga|lägger) till\b/i;
+// The user steers hard towards replacing ("armaturerna måste bytas", "retrofit är
+// inte aktuellt"). Once there is a baseline it goes to the chat agent, which does as she
+// says and asks once why (DECISIONS 33): the router could take a statement for a
+// question, and a correction would rerun everything without the question. Only
+// routing, so it may be wider than hard_choice.py, which decides.
+const HARD_REPLACE_RE = /måste\s+(?:\S+\s+){0,3}?(?:byt|ersätt|riv|bort\b|ut\b)|\b(?:alla?|allt|samtliga)\b[^.!?]{0,60}\bska\s+(?:\S+\s+){0,2}?(?:byt|ersätt|riv|bort\b)|\b(?:retrofit|renover|lagning|reparation)\S*[^.!?]{0,40}\b(?:inte|ej)\s+(?:\S+\s+)?aktuell|\b(?:inte|ej)\s+aktuellt\s+(?:med|att)\s/i;
 
 // Build the context string we feed back into intake when the user makes a
 // correction. Includes everything intake might otherwise re-ask about:
@@ -3568,6 +3598,15 @@ function correctionIntake(text, questions) {
                    {log, found: foundOf(state.project && state.project.components)});
 }
 
+// The hard choices Aida has asked about, as she asked them. A correction builds
+// the components anew, and the server reads this back so that she asks once
+// (QUESTION in hard_choice.py is the same sentence).
+function askedHardChoices(project) {
+  const names = ((project && project.components) || [])
+    .filter(c => c && (c.hard_choice === 'frågat' || c.hard_choice === 'ändrat')).map(c => c.name);
+  return names.length ? 'Du har sagt att det här ska bytas: ' + names.join(', ') + '. Varför måste det bytas?' : '';
+}
+
 function buildCorrectionContext(text, questions) {
   // Guard: without core project fields we cannot build a useful ctx; pass the
   // raw correction text so intake at least sees the user's intent without
@@ -3589,6 +3628,8 @@ function buildCorrectionContext(text, questions) {
     }).join('\n');
     ctx += '\n\nTidigare diskussion i sessionen:\n' + tail;
   }
+  const askedBefore = askedHardChoices(state.project);
+  if (askedBefore) ctx += '\n\nAidas frågor: ' + _scrubCtxDelimiters(askedBefore);
   if (questions && questions.length) {
     ctx += '\n\nAidas frågor: ' + questions.map(q => _scrubCtxDelimiters(String(q))).join(' ');
   }
@@ -3994,6 +4035,11 @@ async function _sendMessage() {
   // and an answer changes nothing. Earlier steps keep their own paths.
   const wantsAdd = ADD_RE.test(text) && (state.step === 'alternatives_done' || state.step === 'report_done');
 
+  // A named replacement ("ska bytas till treglas") and "måste inte bytas" are
+  // corrections, and keep the paths they had.
+  const steersHard = HARD_REPLACE_RE.test(text) && !/\btill\b|måste inte\b/i.test(text) && text.indexOf('?') === -1 && !!state.project && !isFollowup()
+    && ['intake_done', 'baseline_done', 'alternatives_done', 'report_done'].indexOf(state.step) !== -1;
+
   // Orchestration increment 1: route advisory questions to a server-side answer
   // before the flow switch. This is the missing "question" branch — without it a
   // question in `idle` falls through to runIntake and crashes the intake parser.
@@ -4011,7 +4057,7 @@ async function _sendMessage() {
   // 2026-09-30 because the router never saw the question it answered.
   const answersIntake = !!state.pendingIntake && (state.step === 'idle' || !!state.pendingIntake.question)
     && text.indexOf('?') === -1;
-  if (!wantsAdvance && !wantsCorrection && !wantsAdd && !answersIntake && !answersAlternatives) {
+  if (!wantsAdvance && !wantsCorrection && !wantsAdd && !steersHard && !answersIntake && !answersAlternatives) {
     try {
       const routed = await routeMessage(text);
       // No setLoading: the indicator belongs to the analysis now on screen.
@@ -4071,6 +4117,8 @@ async function _sendMessage() {
       if (wantsAdvance) {
         setLoading(false);
         confirmStep();
+      } else if (steersHard) {
+        await runChat(text, userEntry);
       } else if (wantsCorrection) {
         // Re-run intake with correction, then auto-trigger baseline
         addMsg('Uppdaterar projektet och r\u00e4knar om baslinjen...', 'system');
@@ -4092,7 +4140,7 @@ async function _sendMessage() {
         // conventional, and the report says so (testgruppen 2026-10-12).
         setLoading(false);
         generateReport();
-      } else if (answersAlternatives) {
+      } else if (answersAlternatives || steersHard) {
         await runChat(text, userEntry);
       } else if (wantsCorrection) {
         // Re-run alternatives with user feedback
@@ -4103,7 +4151,7 @@ async function _sendMessage() {
       }
       break;
     case 'report_done':
-      if (wantsAdd || answersAlternatives) {
+      if (wantsAdd || answersAlternatives || steersHard) {
         await runChat(text, userEntry);
       } else if (wantsCorrection) {
         // Re-run from intake with correction
@@ -4750,7 +4798,7 @@ async function generateFollowupReport() {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({project: state.project, baseline: state.baseline,
                             selections: state.selections, as_built: state.as_built,
-                            overrides: state.overrides, property_ref: state.propertyRef || ''})});
+                            alternatives: state.alternatives, overrides: state.overrides, property_ref: state.propertyRef || ''})});
     const d = await r.json();
     if (lateReply(epoch)) return;
     if (d.error) { addMsg('Fel: ' + d.error, 'system'); setLoading(false); return; }
@@ -4786,6 +4834,7 @@ async function recordFollowupFacts() {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({analysis_id: currentAnalysisId, project: state.project,
                             baseline: state.baseline, selections: state.selections,
+                            alternatives: state.alternatives,
                             as_built: state.as_built, overrides: state.overrides})});
   } catch (e) {
     console.warn('uppföljningsfakta kunde inte sparas', e);
@@ -4862,6 +4911,7 @@ async function runChat(text, userEntry) {
       overrides: state.overrides,
       attachments: attachmentRefs(),
       sheet: isDoc() ? (state.sheet || emptySheet()) : null,
+      mode: state.mode || 'stepwise',
     };
     const r = await authFetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify(body)});
@@ -6400,6 +6450,23 @@ function savingRangeText(lo, hi) {
   return part(hi) + ' % till ' + part(lo) + ' %';
 }
 
+// The user has said the part is to be replaced (DECISIONS 33; told_to_replace in
+// hard_choice.py is the twin).
+function saidReplace(pc) {
+  if (!pc) return false;
+  return String(pc.existing_condition || '').trim().toLowerCase() === 'måste bytas'
+    || pc.hard_choice === 'sagt' || pc.hard_choice === 'frågat';
+}
+
+// On the keep row's header, so it is read without opening the row: the option is
+// there, what it would save, and that it is not what was decided.
+function saidReplaceNote(g, ctx) {
+  if (!saidReplace(ctx.pc) || !g.entries.some(e => e.alt.alternative_type === 'preserve')) return '';
+  const saved = Math.round(ctx.comp.baseline_co2e_kg - g.co2Min);
+  return '<div class="said-replace">Du har sagt att den ska bytas.'
+    + (saved > 0 ? ' Ett mindre ingrepp hade sparat ' + saved.toLocaleString('sv') + ' kg CO₂e.' : '') + '</div>';
+}
+
 function materialGroupHtml(g, ctx) {
   const key = String(ctx.comp.component_id) + '\u0001' + g.label;
   const open = _openAltGroups.has(key);
@@ -6419,7 +6486,7 @@ function materialGroupHtml(g, ctx) {
   let html = '<tr class="alt-group' + (chosen.length ? ' has-choice' : '') + '"' + gattr + ' aria-expanded="' + open + '">'
     + '<td><button type="button" class="group-toggle" aria-expanded="' + open + '" aria-label="' + (open ? 'Dölj' : 'Visa') + ' produkterna i ' + esc(g.label) + '">▸</button></td>'
     + '<td>' + badge + '</td>'
-    + '<td><div style="font-weight:600">' + esc(g.label) + '</div><div class="group-sub">' + esc(sub) + '</div></td>'
+    + '<td><div style="font-weight:600">' + esc(g.label) + '</div><div class="group-sub">' + esc(sub) + '</div>' + saidReplaceNote(g, ctx) + '</td>'
     + '<td></td>'
     + '<td style="text-align:right">' + co2 + '</td>'
     + '<td style="text-align:right">' + cost + '</td>'
@@ -7139,7 +7206,8 @@ function utfallHtml(st, cfg) {
       + '<td>' + (r.baseline_co2e_kg != null ? fmtNum(r.baseline_co2e_kg) : '—')
       + overrideBadge(r.baseline_co2e_override) + '</td>'
       + '<td>' + (r.planned_co2e_kg != null ? fmtNum(r.planned_co2e_kg) : '—')
-      + (r.planned_is_baseline ? subLine('Underlag', 'Inget alternativ valdes, så planen är baslinjen') : '') + '</td>'
+      + (r.planned_is_baseline ? subLine('Underlag', 'Inget alternativ valdes, så planen är baslinjen') : '')
+      + (r.planned_kept ? subLine('Underlag', 'Behålls, som du har sagt') : '') + '</td>'
       + '</tr>';
   });
   html += '</tbody></table></div>';
@@ -7983,13 +8051,63 @@ function summaryTotals(allSels) {
   const priced = altPriced.filter(c => priceOf(c.baseline_cost_sek) || costInPart(c.id));
   const comparableCost = priced.reduce((s,c) => s + c.selected_alternative.cost_sek, 0);
   const comparableBl = priced.reduce((s,c) => s + c.baseline_cost_sek, 0);
+  const kept = sels.filter(c => isPreserved(c.selected_alternative));
+  const preservedCo2 = kept.reduce((s,c) => s + c.baseline_co2e_kg - c.selected_alternative.co2e_kg, 0);
   return {
-    totalCo2: totalCo2, blCo2: blCo2, blCost: blCost,
+    totalCo2: totalCo2, blCo2: blCo2, blCost: blCost, preservedCo2: preservedCo2,
     blUnpricedCount: blUnpriced.length, blUnpriced: blUnpriced,
     knownCost: knownCost, comparableCost: comparableCost, comparableBl: comparableBl,
     unpriced: unpriced, costIsPartial: unpriced.length > 0 || blUnpriced.length > 0 || noFigure.length > 0,
     pricedCount: priced.length, total: allSels.length, noFigure: noFigure,
   };
+}
+
+// Kept or repaired instead of replaced, whether the row was clicked or the user
+// said so (DECISIONS 32). Twin of is_preserve_choice in Python.
+function isPreserved(alt) {
+  return !!alt && (alt.alternative_type === 'preserve' || String(alt.source || '').indexOf('[Bevara]') === 0);
+}
+
+// The saving in whole kilos that add up on the page: the difference between the
+// two totals as printed, and the kilo rounding leaves over goes to the larger
+// part. Twin of saving_split in Python.
+function savingSplit(t) {
+  const saving = Math.round(t.blCo2) - Math.round(t.totalCo2);
+  let kept = Math.round(t.preservedCo2);
+  let material = Math.round(t.blCo2 - t.totalCo2 - t.preservedCo2);
+  const left = saving - kept - material;
+  if (Math.abs(kept) >= Math.abs(material)) kept += left; else material += left;
+  return {saving: saving, kept: kept, material: material};
+}
+
+// Where the saving comes from. Two figures that make up the third, so what was
+// kept is credited as clearly as what was bought.
+function savingSplitHtml(sels, t) {
+  const isFigure = v => typeof v === 'number' && Number.isFinite(v);
+  const counted = sels.filter(c => c.selected_alternative && isFigure(c.selected_alternative.co2e_kg)
+    && isFigure(c.baseline_co2e_kg));
+  const kept = counted.filter(c => isPreserved(c.selected_alternative));
+  const said = kept.filter(c => c.selected_alternative.kept_by_user).map(c => c.name);
+  const picked = kept.filter(c => !c.selected_alternative.kept_by_user).map(c => c.name);
+  const better = counted.filter(c => !isPreserved(c.selected_alternative)
+    && Math.abs(c.baseline_co2e_kg - c.selected_alternative.co2e_kg) >= 0.05).map(c => c.name);
+  if (!kept.length && !better.length) return '';
+  const s = savingSplit(t);
+  const kg = v => (v < 0 ? '\u2212' : '') + Math.abs(v).toLocaleString('sv') + ' kg';
+  const keptText = [
+    said.length ? 'Behålls som du sagt: ' + esc(said.join(', ')) + '.' : '',
+    picked.length ? 'Valda att behålla: ' + esc(picked.join(', ')) + '.' : '',
+  ].filter(Boolean).join(' ') || 'Ingen del behålls än.';
+  const betterText = better.length ? esc(better.join(', ')) + '.' : 'Inget annat material valt än.';
+  const head = s.saving < 0 ? kg(-s.saving) + ' CO₂e mer än baslinjen' : kg(s.saving) + ' CO₂e mindre än baslinjen';
+  return '<section class="saving-split" aria-label="Varifrån besparingen kommer">'
+    + '<p class="saving-split-head">' + head + ' <span>enligt NollCO2-metoden</span></p>'
+    + (s.kept > 0 && s.material > 0
+      ? '<div class="saving-split-bar" aria-hidden="true"><i style="flex-grow:' + s.kept + '"></i><i style="flex-grow:' + s.material + '"></i></div>'
+      : '')
+    + '<dl><div class="split-kept"><dt>Bevarat</dt><dd class="figure">' + kg(s.kept) + '</dd><dd>' + keptText + '</dd></div>'
+    + '<div class="split-material"><dt>Bättre materialval</dt><dd class="figure">' + kg(s.material) + '</dd><dd>' + betterText + '</dd></div></dl>'
+    + '</section>';
 }
 
 function updateSummary() {
@@ -8002,7 +8120,6 @@ function updateSummary() {
   const withDefaults = Object.assign({}, state, {selections: selectionsWithDefaults(state)});
   const sels = Object.values(effectiveState(withDefaults).selections || {});
   const byDefault = sels.filter(c => c.selected_alternative && c.selected_alternative.by_default).map(c => c.name);
-  const keptByUser = sels.filter(c => c.selected_alternative && c.selected_alternative.kept_by_user).map(c => c.name);
   const t = summaryTotals(sels);
   const co2Diff = t.totalCo2 - t.blCo2;
   const co2Pct = t.blCo2 > 0 ? Math.round(Math.abs(co2Diff) / t.blCo2 * 100) : 0;
@@ -8039,10 +8156,6 @@ function updateSummary() {
       + esc(t.noFigure.join(', '))
       + '. Komponenten r\u00e4knas inte med i summorna. V\u00e4lj alternativet igen.</div>'
     : '')
-    + (keptByUser.length
-    ? '<div class="kept-choice-note" style="grid-column:1/-1;font-size:12px;color:var(--kk-gray-500);margin-top:-4px">Beh\u00e5lls som du sagt, r\u00e4knas utan nytt material: '
-      + esc(keptByUser.join(', ')) + '.</div>'
-    : '')
     + (byDefault.length
     ? '<div class="default-choice-note" style="grid-column:1/-1;font-size:12px;color:var(--kk-gray-500);margin-top:-4px">Utan val, r\u00e4knas som konventionellt (baslinjen): '
       + esc(byDefault.join(', ')) + '.</div>'
@@ -8053,7 +8166,7 @@ function updateSummary() {
     '<div class="card' + (costKnown && !t.costIsPartial && costDiff <= 0 ? ' saving' : '') + '"><div class="card-title">' + costTitle + '</div><div class="value">' + costValue + '</div><div class="sublabel">' + costSub + '</div></div>' +
     '<div class="card"><div class="card-title">Baslinje</div><div class="value">' + Math.round(t.blCo2).toLocaleString('sv') + '</div><div class="sublabel">kg CO\u2082e | ' + Math.round(t.blCost).toLocaleString('sv') + ' SEK' + (t.blUnpricedCount ? ' (' + t.blUnpricedCount + ' utan pris)' : '') + '</div></div>' +
     costGap +
-    '</div>';
+    '</div>' + savingSplitHtml(sels, t);
   refreshChoiceStatus();
 }
 

@@ -8,7 +8,7 @@ import sys
 from datetime import date
 
 from aida import overrides as overrides_mod
-from aida.agents.aggregate import compute_aggregate
+from aida.agents.aggregate import compute_aggregate, saving_split, whole
 from aida.api_client import (
     DEFAULT_MODEL,
     EFFORT_HIGH,
@@ -57,7 +57,7 @@ Vad baslinjen representerar (konventionella material, beräknad enligt NollCO2-m
 Komponenttabellen (använd den som ges i prompten). Kort kommentar per komponent om varför alternativet valdes, klimatvinst och eventuella praktiska fördelar.
 
 ## Klimatbesparing
-Sammanställning av total besparing. Jämförelse mot baslinjen i absoluta tal och procent.
+Sammanställning av total besparing. Jämförelse mot baslinjen i absoluta tal och procent. Säg hur mycket som kommer av att delar bevaras och hur mycket som kommer av bättre materialval, med promptens siffror.
 
 ## Kostnadsbedömning
 Totalkostnad jämfört med baslinjen, men bara om prompten anger en totalkostnad. Saknar någon komponent pris redovisas i stället delsumman för de prissatta komponenterna, och vilka som saknar pris. Notera att priser avser uppskattat installerat pris (material + arbete) exkl. moms. Kommentera om det finns Palats-alternativ med styckpris som inte är direkt jämförbara.
@@ -116,6 +116,8 @@ def generate_report_markdown(
     saving_pct_total = (
         aggregate.co2e_savings_kg / aggregate.baseline_total_co2e_kg * 100
     ) if aggregate.baseline_total_co2e_kg > 0 else 0
+    printed_total, printed_baseline = _printed_totals(aggregate)
+    saving, preserved, material = split_of(aggregate)
 
     client = get_client()
 
@@ -136,9 +138,11 @@ Area: {project.area_bta} m² BTA
 Datum: {date.today().isoformat()}
 
 Sammanställning:
-- Total klimatpåverkan (valt): {aggregate.total_co2e_kg:.0f} kg CO2e
-- Baslinje (konventionellt): {aggregate.baseline_total_co2e_kg:.0f} kg CO2e
-- Klimatbesparing: {aggregate.co2e_savings_kg:.0f} kg CO2e ({saving_pct_total:.0f}%)
+- Total klimatpåverkan (valt): {printed_total} kg CO2e
+- Baslinje (konventionellt): {printed_baseline} kg CO2e
+- Klimatbesparing: {saving} kg CO2e ({saving_pct_total:.0f}%)
+- Varav bevarat (delar som behålls eller lagas): {preserved} kg CO2e
+- Varav bättre materialval (återbruk inräknat): {material} kg CO2e
 {_coverage_prompt_line(no_choice, len(aggregate.components))}{_cost_prompt_lines(aggregate)}
 Komponenttabell:
 | Komponent | Valt alternativ | CO2e (kg) | Baslinje (kg) | Besparing | Kostnad (SEK) | Källa |
@@ -150,7 +154,8 @@ Skriv en komplett rapport i markdown. Inkludera disclaimer om att detta är upps
     )
 
     markdown = with_title(extract_text(response), project)
-    markdown = insert_after_title(markdown, render_heavy_summary(project, aggregate))
+    markdown = insert_after_title(markdown, "\n\n".join(
+        s for s in (render_saving_split(aggregate), render_heavy_summary(project, aggregate)) if s))
     if defaults:
         markdown = markdown.rstrip() + "\n\n" + render_default_choices(
             defaults, len(project.components) or len(aggregate.components))
@@ -266,13 +271,13 @@ def render_heavy_summary(project: Project, aggregate) -> str:
                 f"del av huset berörs)") if area else "BTA saknas, så siffran per m² går inte att räkna"
     baseline = ""
     if area and summary["baseline"]:
-        baseline = (f" Baslinjen är {_number_sv(summary['baseline'])} kg CO2e, "
+        baseline = (f" Baslinjen är {_number_sv(_printed_totals(aggregate)[1])} kg CO2e, "
                     f"{_number_sv(summary['baseline'] / area, 1)} kg CO2e per m² BTA.")
     n, count = len(summary["heavy"]), summary["count"]
     lines = [
         "## Tyngst i klimatkalkylen",
         "",
-        f"Valda alternativ ger {_number_sv(total)} kg CO2e i tillverkning, {per_area}.{baseline}",
+        f"Valda alternativ ger {_number_sv(_printed_totals(aggregate)[0])} kg CO2e i tillverkning, {per_area}.{baseline}",
         "",
         f"{n} av {count} byggdelar står för {_number_sv(summary['heavy_share'] * 100)} % "
         f"av siffran. Börja där.",
@@ -291,6 +296,65 @@ def render_heavy_summary(project: Project, aggregate) -> str:
         lines += [f"| {cell(label)} | {_number_sv(value)} | {_number_sv(value / total * 100)} % |"
                   for label, value in summary["groups"]]
     return "\n".join(lines)
+
+
+def split_of(aggregate) -> tuple[int, int, int]:
+    """The saving and its two parts, in the whole kilos the report prints."""
+    return saving_split(*_exact(aggregate))
+
+
+def _exact(aggregate) -> tuple[float, float, float]:
+    return aggregate.exact_kg or (aggregate.total_co2e_kg, aggregate.baseline_total_co2e_kg,
+                                  aggregate.co2e_preserved_kg)
+
+
+def _printed_totals(aggregate) -> tuple[int, int]:
+    """(total, baseline) in the whole kilos the browser shows, so that the one
+    minus the other is the saving printed next to them."""
+    total, baseline, _ = _exact(aggregate)
+    return whole(total), whole(baseline)
+
+
+def render_saving_split(aggregate) -> str:
+    """The saving, split in what is kept and what is a better material (DECISIONS 32).
+
+    Written here and not by the model, like every other figure that leaves the
+    tool on its own page. Empty when nothing separates the plan from its baseline.
+    """
+    saving, preserved, material = split_of(aggregate)
+    kept = [c for c in aggregate.components if c.get("bevarad")]
+    changed = [c for c in aggregate.components
+               if not c.get("bevarad") and round(c.get("co2e_besparing_kg") or 0, 1) != 0]
+    if not kept and not changed:
+        return ""
+    base = _number_sv(_printed_totals(aggregate)[1])
+    if saving > 0:
+        lead = (f"Planen ger {_number_sv(saving)} kg CO2e mindre än baslinjen, "
+                f"som är {base} kg enligt NollCO2-metoden.")
+    elif saving < 0:
+        lead = (f"Planen ger {_number_sv(-saving)} kg CO2e mer än baslinjen, "
+                f"som är {base} kg enligt NollCO2-metoden.")
+    else:
+        lead = f"Planen ger lika mycket som baslinjen, {base} kg CO2e enligt NollCO2-metoden."
+
+    def names(rows) -> str:
+        return cell(", ".join(str(c.get("name") or "") for c in rows)) or "Inga än"
+
+    return "\n".join([
+        "## Besparingen: bevarat och bättre materialval",
+        "",
+        lead,
+        "",
+        "| Varifrån | kg CO2e | Byggdelar |",
+        "|---|---|---|",
+        f"| Bevarat | {_number_sv(preserved)} | {names(kept)} |",
+        f"| Bättre materialval | {_number_sv(material)} | {names(changed)} |",
+        "",
+        "Bevarat är delar som behålls eller lagas: baslinjen för en ny del, minus det material "
+        "lagningen kräver. Bättre materialval är delar som byts mot något med lägre "
+        "klimatpåverkan än baslinjen, återbruk inräknat. Bara delar som står i projektet är "
+        "med. Det som får sitta kvar utan att vara listat syns alltså inte här.",
+    ])
 
 
 def insert_after_title(markdown: str, section: str) -> str:

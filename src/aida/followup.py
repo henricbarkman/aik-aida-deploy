@@ -37,7 +37,8 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from aida import overrides as overrides_mod
-from aida.agents.aggregate import article_price
+from aida.agents.aggregate import article_price, kept_row
+from aida.models import Component
 
 # Spelling variants of one unit, not classes of comparable units. Every entry
 # here means "the same physical quantity written differently"; nothing that
@@ -202,6 +203,32 @@ def _outcome_for(as_built: dict, component_unit: str) -> tuple[float | None, str
     return round(epd["gwp_per_unit"] * quantity, 1), ""
 
 
+def _kept_selections(project: dict, baseline_rows: dict, alternatives, selections: dict) -> dict:
+    """The selections, with a part the user said stays standing on its keep row
+    where nothing was chosen, as it does in the sheet and the report.
+
+    A default is never written to state, so the follow-up is sent no selection
+    for it, and until 2026-12-18 that read as "planned as its baseline": every
+    washbasin that was to go back up was planned as a new one."""
+    shown = {c.get("component_id"): c for c in (alternatives or {}).get("components") or []
+             if isinstance(c, dict)}
+    out = dict(selections)
+    for comp in project.get("components") or []:
+        if not isinstance(comp, dict) or not comp.get("id") or isinstance(out.get(comp["id"]), dict):
+            continue
+        row = kept_row(Component.from_dict(comp), baseline_rows.get(comp["id"]),
+                       shown.get(comp["id"]))
+        if row is not None:
+            out[comp["id"]] = {"id": comp["id"], "name": comp.get("name", ""),
+                               "selected_alternative": row}
+    return out
+
+
+def _is_kept_default(cid: str, selections: dict) -> bool:
+    alt = (selections.get(cid) or {}).get("selected_alternative")
+    return isinstance(alt, dict) and bool(alt.get("kept_by_user"))
+
+
 def _planned_for(cid: str, selections: dict, baseline_co2e: float | None):
     """(kg, is_baseline). A component nobody chose an alternative for is planned
     as its baseline, and the caller says so in the cell rather than presenting
@@ -241,11 +268,13 @@ def _planned_cost_for(cid: str, selections: dict, baseline_cost: float | None):
     return value if value is not None and value > 0 else None
 
 
-def compute(project, baseline, selections, as_built, overrides=None) -> dict:
+def compute(project, baseline, selections, as_built, overrides=None, alternatives=None) -> dict:
     """One row per project component, plus totals that only count what they can.
 
     Pure: nothing here writes into the state it was handed. Overrides are laid on
     first, so the baseline column is the one the rest of the tool shows.
+    `alternatives` is the sheet's, read only for the keep row of a part that stays
+    (_kept_selections); a follow-up without an analysis behind it has none.
     """
     project = project or {}
     as_built = as_built if isinstance(as_built, dict) else {}
@@ -259,6 +288,7 @@ def compute(project, baseline, selections, as_built, overrides=None) -> dict:
     for row in (baseline.get("components") or []):
         if isinstance(row, dict) and row.get("component_id"):
             base_rows[row["component_id"]] = row
+    selections = _kept_selections(project, base_rows, alternatives, selections)
 
     rows = []
     for comp in (project.get("components") or []):
@@ -292,6 +322,9 @@ def compute(project, baseline, selections, as_built, overrides=None) -> dict:
             "baseline_co2e_override": base.get("co2e_override", ""),
             "planned_co2e_kg": planned_co2e,
             "planned_is_baseline": planned_is_baseline,
+            # Planned as kept because the user said it stays, not because a row
+            # was clicked; the table says so.
+            "planned_kept": _is_kept_default(cid, selections),
             "actual_cost_sek": entry.get("actual_cost"),
             "cost_source": entry.get("cost_source", ""),
             "planned_cost_sek": _planned_cost_for(cid, selections, baseline_cost),

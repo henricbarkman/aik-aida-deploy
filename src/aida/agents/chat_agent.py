@@ -16,9 +16,10 @@ import copy
 import logging
 import time
 
-from aida import knowledge
+from aida import hard_choice, knowledge
+from aida import overrides as overrides_mod
 from aida import sheet as sheet_mod
-from aida.agents.aggregate import _number, article_price
+from aida.agents.aggregate import _number, article_price, baseline_rows
 from aida.api_client import (
     DEFAULT_MODEL,
     EFFORT_HIGH,
@@ -28,6 +29,7 @@ from aida.api_client import (
     get_client,
     remaining_budget,
 )
+from aida.data import bevara
 from aida.data.climate_data import VALID_CATEGORIES
 from aida.errors import UserFacingError
 
@@ -64,6 +66,9 @@ När du anropar update_component och ändringen rör name, category eller unit (
 
 BEFINTLIG DEL SOM BEHÅLLS:
 Säger användaren att en befintlig del sitter kvar, behålls eller återmonteras ("tvättställen och WC-stolarna ska återmonteras"): anropa update_component med existing_condition "behålls" för varje sådan komponent. Ta inte bort komponenten och ändra inte baslinjen: baslinjen visar vad en ny del hade gett, och delen räknas som behållen så länge användaren inte väljer något annat. Verktyget begär själv nya alternativ för komponenten, så anropa inte rerun_alternatives också.
+
+NÄR ANVÄNDAREN STYR HÅRT MOT BYTE:
+Säger användaren att något måste bytas, att allt av en sort ska bytas eller att en mindre åtgärd inte är aktuell: räkna med byte, som användaren säger. Aida lägger själv till en fråga om varför sist i ditt svar, en gång per del, med vad ett mindre ingrepp sparar. Skriv inte den frågan själv, och argumentera inte emot. Svarar användaren med ett skäl (fukt, slitage, ett krav): ta emot det och gå vidare, och anropa update_component med existing_condition "måste bytas" om det inte redan står så. Ändrar användaren sig och vill behålla delen: existing_condition "behålls". Raden som bevarar en del som ska bytas är en jämförelse. Välj den bara när användaren uttryckligen ber om det.
 
 OBLIGATORISKT MÖNSTER NÄR EN KOMPONENT LÄGGS TILL:
 En ny komponent har varken baslinje eller alternativ förrän de körts. Anropa därför i SAMMA tur add_component, sedan rerun_baseline och rerun_alternatives med component_ids=[nya id:t]. Aldrig tom lista: en full omkörning skulle räkna om allt annat i onödan och kräva en extra bekräftelse av användaren. Övriga komponenters val överlever en sådan scopad omkörning, så det finns ingen anledning att börja om.
@@ -386,6 +391,39 @@ def _sek(row: dict) -> str:
 _DESCRIPTION_MAX = 3000
 
 
+def _hard_choice_note(component: dict) -> str:
+    """What the model has to know to leave the question to the code (DECISIONS 33)."""
+    mark = component.get("hard_choice")
+    if mark == hard_choice.ASKED:
+        return " (användaren har sagt att den ska bytas, och Aida har redan frågat varför)"
+    if mark == hard_choice.SAID:
+        return " (användaren har sagt att den ska bytas; Aida lägger till frågan om varför)"
+    return ""
+
+
+def _ask_about_hard_choices(reply, to_ask, project, baseline, overrides, touched) -> str:
+    """The reply with the one question last, and the parts marked as asked.
+
+    Written here and not by the model (see hard_choice.py). Not for a part the
+    turn ended up keeping or removing."""
+    parts = [c for c in (project or {}).get("components") or []
+             if c.get("id") in to_ask and c.get("hard_choice") == hard_choice.SAID
+             and not bevara.is_kept(c.get("existing_condition") or "")]
+    if not parts:
+        return reply
+    rows = None
+    if baseline and baseline.get("components"):
+        rows = baseline_rows(overrides_mod.apply(baseline, None, {}, overrides)[0])
+    text = hard_choice.question(parts, rows)
+    for c in parts:
+        c["hard_choice"] = hard_choice.ASKED
+    if "project" not in touched:
+        # The figures come back with the project: a project alone reads as "the
+        # figures are stale" in the browser (as answer_question).
+        touched.update({"project", "baseline", "alternatives"})
+    return f"{reply.rstrip()}\n\n{text}"
+
+
 def _format_state(project, baseline, alternatives, selections) -> str:
     """Compact, LLM-readable snapshot of current state."""
     lines = []
@@ -409,6 +447,7 @@ def _format_state(project, baseline, alternatives, selections) -> str:
             lines.append(
                 f"  {c.get('id')}: {c.get('name')} — {c.get('quantity')} {c.get('unit')} [{c.get('category', '?')}]"
                 + (f" (befintlig del: {condition})" if condition else "")
+                + _hard_choice_note(c)
             )
     else:
         lines.append("PROJEKT: (inget projekt än)")
@@ -639,6 +678,7 @@ def run_chat_agent(
     epd_resolver=None,
     attachments: list[dict] | None = None,
     sheet: dict | None = None,
+    mode: str | None = None,
 ) -> dict:
     """Run chat with tool-use loop.
 
@@ -650,6 +690,9 @@ def run_chat_agent(
     `sheet` is the open sheet in Chatt (§13.7), None in the other modes. With it
     the agent also gets the block tools and search_knowledge, and a changed
     sheet comes back in state_updates.
+
+    `mode` is the browser's mode. In Uppföljning the work is done, so a hard
+    choice is not questioned there (DECISIONS 33).
 
     Returns dict with:
       - reply: str — assistant's final text reply
@@ -680,6 +723,9 @@ def run_chat_agent(
     touched_bags: set[str] = set()
     tool_calls: list[dict] = []
     pending_actions: list[dict] = []
+
+    asks = bool(project) and mode != "followup"
+    to_ask = hard_choice.mark_from_message(project.get("components"), message) if asks else []
 
     state_block = _format_state(project, baseline, alternatives, selections)
     # Two blocks, the same text as one string: the prompt is the stable head and
@@ -752,6 +798,7 @@ def run_chat_agent(
                 reply = sheet_mod.DONE
             else:
                 reply = final_text(response, "chat_agent", changed=bool(touched_bags))
+            reply = _ask_about_hard_choices(reply, to_ask, project, baseline, overrides, touched_bags)
             return {
                 "reply": reply,
                 "state_updates": _build_state_updates(
@@ -824,6 +871,14 @@ def run_chat_agent(
 
             if ok:
                 touched_bags |= handler_touched
+                # The model heard a hard choice the patterns did not.
+                if (asks and block.name == "update_component"
+                        and tool_input.get("existing_condition") == bevara.MUST_BE_REPLACED
+                        and not hard_choice.gives_reason(message)):
+                    part = _find_component(project, tool_input.get("component_id"))
+                    if part is not None and not part.get("hard_choice"):
+                        part["hard_choice"] = hard_choice.SAID
+                        to_ask.append(part["id"])
 
             tool_calls.append({
                 "name": block.name,

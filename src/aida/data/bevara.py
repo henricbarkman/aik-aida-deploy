@@ -278,10 +278,11 @@ def is_remount(source: str) -> bool:
 
 
 def offered(condition: str) -> bool:
-    """Whether the row is shown. Not when the user said the part must go, or that
-    there is nothing there. An unstated condition is shown with its assumption, so
-    the option is on the table in the phase when it can still be taken."""
-    return (condition or "").strip().lower() not in (MUST_BE_REPLACED, DOES_NOT_EXIST)
+    """Whether the row is shown. Not when there is nothing there. An unstated
+    condition is shown with its assumption, so the option is on the table in the
+    phase when it can still be taken. A part the user said must go has the row too
+    since 2026-12-18 (DECISIONS 33): as a comparison, marked, never a default."""
+    return (condition or "").strip().lower() != DOES_NOT_EXIST
 
 
 def remount_reasoning() -> str:
@@ -463,8 +464,11 @@ def kept_by_user(components: list[dict], description: str) -> list[str]:
     return kept
 
 
-def reasoning(repair: Repair, condition: str, unit: str) -> str:
-    """The row's text: what is done, the arithmetic, and what it assumes."""
+def reasoning(repair: Repair, condition: str, unit: str, told_to_replace: bool = False) -> str:
+    """The row's text: what is done, the arithmetic, and what it assumes.
+
+    `told_to_replace` is the user steering hard (DECISIONS 33): the row then says it
+    is a comparison before it says anything else."""
     parts = "; ".join(
         f"{a.how} × {_sv(a.a1a3)} kg CO2e/kg ({a.record})" for a in repair.added)
     said = (condition or "").strip().lower()
@@ -474,6 +478,9 @@ def reasoning(repair: Repair, condition: str, unit: str) -> str:
               if told else
               f"Förutsätter att delen finns kvar och att {repair.assumes}. Skicket är "
               f"inte angivet, så kontrollera det innan siffran används.")
+    if told_to_replace or said == MUST_BE_REPLACED:
+        assume = (f"Du har sagt att den ska bytas, så raden är en jämförelse: den visar vad ett "
+                  f"mindre ingrepp hade gett. Det förutsätter att {repair.assumes}.")
     return (f"Befintlig del behålls och lagas. Klimatvärdet är det som tillförs: {parts} "
             f"= {_sv(repair.per_unit)} kg CO2e/{unit} (Boverkets klimatdatabas "
             f"{BOVERKET_VERSION}; åtgången är en uppskattning). Arbetet och rivningen av "

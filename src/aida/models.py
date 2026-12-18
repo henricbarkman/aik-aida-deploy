@@ -21,14 +21,17 @@ class Component:
     # rule out unsuitable materials (e.g. förskole-tambur → halksäker,
     # rengörbar, slittålig mot blöt sand och salt).
     usage_context: str = ""
-    # What the user said about the part already there: "går att laga", "måste
-    # bytas", "finns inte", or empty when nothing was said (DECISIONS 20). Decides
-    # whether a keep-and-repair row is offered.
+    # What the user said about the part already there: "går att laga",
+    # "behålls", "måste bytas", "finns inte", or empty when nothing was said
+    # (DECISIONS 20, 29 and 33). Decides how the keep-and-repair row is offered.
     existing_condition: str = ""
     # A layer that came with another part (DECISIONS 21): the part's id, and for a
     # bundle of accessories its recipe, whose figure is the recipe's and no model's.
     recipe_parent: str = ""
     recipe_bundle: str = ""
+    # The user steered hard towards replacing the part, and whether Aida has asked
+    # why (DECISIONS 33; the values are in hard_choice.py). Empty is neither.
+    hard_choice: str = ""
 
     def __post_init__(self):
         # Normalize unknown values to "estimated" — keeps UI logic simple
@@ -52,6 +55,7 @@ class Component:
             existing_condition=data.get("existing_condition", "") or "",
             recipe_parent=data.get("recipe_parent", "") or "",
             recipe_bundle=data.get("recipe_bundle", "") or "",
+            hard_choice=data.get("hard_choice", "") or "",
         )
 
 
@@ -428,6 +432,17 @@ class AggregateResult:
     # usable co2e_kg. Both used to vanish with a line on stderr while the report
     # called the rest "Total klimatpåverkan".
     missing_selection_ids: list[str] = field(default_factory=list)
+    # The part of co2e_savings_kg that comes from keeping what is there
+    # (DECISIONS 32). The rest comes from a better material, so there is one
+    # figure to get wrong and the two cannot count the same kilo.
+    co2e_preserved_kg: float = 0
+    # (total, baseline, preserved) before the rounding to one decimal. A whole kilo
+    # rounded twice can land one off from the browser, which rounds once.
+    exact_kg: tuple = ()
+
+    @property
+    def co2e_better_material_kg(self) -> float:
+        return round(self.co2e_savings_kg - self.co2e_preserved_kg, 1)
 
     @property
     def cost_is_partial(self) -> bool:
@@ -441,6 +456,8 @@ class AggregateResult:
                 "baslinje_total_co2e_kg": self.baseline_total_co2e_kg,
                 "baslinje_total_kostnad_sek": self.baseline_total_cost_sek,
                 "co2e_besparing_kg": self.co2e_savings_kg,
+                "co2e_bevarat_kg": self.co2e_preserved_kg,
+                "co2e_battre_material_kg": self.co2e_better_material_kg,
                 "kostnadsskillnad_sek": self.cost_difference_sek,
                 "komponenter_utan_pris": self.unpriced_components,
                 "jamforbar_kostnad_sek": self.comparable_cost_sek,

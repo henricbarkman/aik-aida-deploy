@@ -19,7 +19,7 @@ from aida.api_client import (
     get_client,
     remaining_budget,
 )
-from aida import riktlinjekrav
+from aida import hard_choice, riktlinjekrav
 from aida.data.byggdelsrecept import expand as expand_recipes
 from aida.data.climate_data import canonical_category
 from aida.llm_json import ModelOutputError, extract_json_object
@@ -45,7 +45,7 @@ Svara ALLTID med giltig JSON i detta format:
   "construction_year": number eller null,
   "name": "projektnamn om nämnt",
   "components": [
-    {"id": "c1", "name": "komponentnamn", "quantity": number, "unit": "m2|st|lm|kg", "category": "kategori", "quantity_source": "user_specified" eller "estimated", "existing_condition": "går att laga", "behålls", "måste bytas", "finns inte" eller ""}
+    {"id": "c1", "name": "komponentnamn", "quantity": number, "unit": "m2|st|lm|kg", "category": "kategori", "quantity_source": "user_specified" eller "estimated", "existing_condition": "går att laga", "behålls", "måste bytas", "finns inte" eller "", "hard_choice": true eller false}
   ],
   "needs_analysis": {
     "from_user": "Parafras av användarens input — bara det användaren faktiskt sagt om byggnaden, användningen, kraven. Ingen agent-tolkning.",
@@ -93,6 +93,8 @@ EXISTING_CONDITION — det användaren sagt om det som redan sitter där, per ko
 - "finns inte": komponenten är ny och ersätter inget, till exempel en ny vägg, en tillbyggnad eller allt i en nybyggnad.
 - "": inget av det är sagt. Gissa inte; då är tomt rätt svar.
 Står det bara att något ska bytas är det tomt, inte "måste bytas": att någon tänkt byta säger inget om skicket.
+
+HARD_CHOICE — true när användaren har bestämt att en befintlig del ska bort, uttryckligen och utan att säga varför: "måste bytas", "all plastmatta ska bytas", "retrofit är inte aktuellt" (gäller då de delar meningen handlar om). Annars false: när ett skäl står (trasig, fuktskadad, uttjänt, asbest, ett krav), när det bara står att något ska bytas, och när delen behålls eller inte finns. Aida ställer själv frågan om varför. Skriv den inte i `would_clarify`, och fråga inte om skicket på de delarna.
 
 GEOMETRI — härled ytor, återanvänd aldrig BTA rakt av:
 `area_bta` är golvytan. En fasad, ett tak eller en yttervägg har en helt annan yta, och att sätta samma siffra på dem är ett av de fel som gör hela analysen fel.
@@ -352,6 +354,9 @@ def _finish(data: dict, description: str) -> dict:
         if (str(component.get("id") or component.get("name")) in kept
                 and component["existing_condition"] in ("", CAN_BE_REPAIRED)):
             component["existing_condition"] = KEPT
+    # The one question back when she steers hard (DECISIONS 33), after the kept
+    # parts are known: a part she keeps is never asked about.
+    hard_choice.apply_to_intake(data, description)
     # Not asked of the model: copying the input back cost a thousand tokens of
     # answer per round on the gruppboende. The browser replaces it with the
     # user's own words (intake_log); this is the fallback for other callers.

@@ -13,6 +13,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from types import SimpleNamespace
 
 import anthropic
 
@@ -37,6 +38,7 @@ from aida.data.climate_data import (
 from aida.data.material_type import material_type
 from aida.data.nordic_supply import availability_label, nordic_supplier
 from aida.errors import UserFacingError
+from aida.hard_choice import told_to_replace
 from aida.llm_json import extract_json_object, extract_json_value
 from aida.models import (
     ASKED_MARK,
@@ -2671,7 +2673,10 @@ def _kept_layer_alternative(proj_comp) -> Alternative | None:
     from aida.data import bevara
     from aida.data.pricing_provider import BASIS_NONE_NEEDED
 
-    if not bevara.offered(getattr(proj_comp, "existing_condition", "") or ""):
+    # A layer goes with the part it came with: where the part must go, "keep the
+    # waterproofing" compares nothing.
+    condition = getattr(proj_comp, "existing_condition", "") or ""
+    if not bevara.offered(condition) or condition == bevara.MUST_BE_REPLACED:
         return None
     return Alternative(
         name="Behåll befintligt lager",
@@ -2708,9 +2713,10 @@ def _preserve_alternative(proj_comp, bl_comp, category: str, baseline_co2e: floa
                           ) -> Alternative | None:
     """The keep-and-repair row for a component, or None (DECISIONS 20).
 
-    None when no repair fits the part, when the user said it must be replaced or
-    is not there, and when the repair is not below the baseline: a row that says
-    keeping costs more than new is a row nobody should be shown as an alternative.
+    None when no repair fits the part, when the user said there is nothing there,
+    and when the repair is not below the baseline: a row that says keeping costs
+    more than new is a row nobody should be shown as an alternative. A part the user
+    said must go has the row as a comparison (DECISIONS 33).
     Its source names the repair, so the life cycle stages can find it again from a
     saved selection.
     """
@@ -2737,10 +2743,23 @@ def _preserve_alternative(proj_comp, bl_comp, category: str, baseline_co2e: floa
         co2e_kg=round(total, 1) if total >= 1 else (round(total, 2) or round(total, 4)),
         cost_sek=0,
         source=f"{bevara.SOURCE_PREFIX} {repair.key}",
-        reasoning=bevara.reasoning(repair, condition, proj_comp.unit),
+        reasoning=bevara.reasoning(repair, condition, proj_comp.unit, told_to_replace(
+            condition, getattr(proj_comp, "hard_choice", "") or "")),
         alternative_type="preserve",
         material_type="Bevara och laga",
     )
+
+
+def preserve_row(proj_comp, baseline_row: dict) -> Alternative | None:
+    """The keep-and-repair row without the alternatives step: the category the
+    router starts from, and the analysis' baseline row as the dict it is saved as.
+    For kept_row (aggregate) and for what the chat may say a smaller intervention
+    would save."""
+    bl = SimpleNamespace(assumed_material=str(baseline_row.get("assumed_material") or ""),
+                         boverket_product=str(baseline_row.get("boverket_product") or ""))
+    return _preserve_alternative(
+        proj_comp, bl, resolve_category(proj_comp.name, proj_comp.category),
+        _number(baseline_row.get("co2e_kg")) or 0)
 
 
 def _sv_num(value: float) -> str:
@@ -4158,6 +4177,8 @@ def _generate_commentary(
     usage_by_id = {
         c.id: getattr(c, "usage_context", "") for c in project.components
     }
+    to_replace = {c.id for c in project.components
+                  if told_to_replace(c.existing_condition, c.hard_choice)}
 
     summary_lines = []
     for comp in result.components:
@@ -4167,6 +4188,9 @@ def _generate_commentary(
         usage = usage_by_id.get(comp.component_id, "")
         if usage:
             summary_lines.append(f"  Användning: {usage}")
+        if comp.component_id in to_replace:
+            summary_lines.append("  Användaren har sagt att delen ska bytas. En rad av typen preserve "
+                                 "är bara en jämförelse: rekommendera den inte.")
         if comp.question:
             summary_lines.append(f"  Inga förslag än. Aida har frågat användaren: {comp.question}")
         for alt in comp.alternatives:

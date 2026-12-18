@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import sys
+from dataclasses import asdict
 
 from aida.models import AggregateResult, Project, Selections
 
@@ -68,6 +69,40 @@ def is_baseline_choice(alt: dict | None) -> bool:
             or str(alt.get("source") or "") == BASELINE_METHOD)
 
 
+def is_preserve_choice(alt: dict | None) -> bool:
+    """True when the part is kept or repaired instead of replaced, whether the
+    user clicked the row or said so. The source is read too, for selections saved
+    before the type travelled with them."""
+    if not isinstance(alt, dict):
+        return False
+    from aida.data.bevara import SOURCE_PREFIX
+
+    return (alt.get("alternative_type") == "preserve"
+            or str(alt.get("source") or "").startswith(SOURCE_PREFIX))
+
+
+def whole(value: float) -> int:
+    """Half up, like the browser's Math.round, so the two never differ by one."""
+    return math.floor(value + 0.5)
+
+
+def saving_split(total: float, baseline: float, preserved: float) -> tuple[int, int, int]:
+    """(saving, preserved, better material) in whole kilos that add up on the page.
+
+    The saving is the difference between the two totals as they are printed, and
+    the kilo that rounding leaves over goes to the larger part. The browser's
+    savingSplit is the twin.
+    """
+    saving = whole(baseline) - whole(total)
+    kept, material = whole(preserved), whole(baseline - total - preserved)
+    left = saving - kept - material
+    if abs(kept) >= abs(material):
+        kept += left
+    else:
+        material += left
+    return saving, kept, material
+
+
 def _real_source(value) -> str:
     text = str(value or "").strip()
     return "" if text in _PLACEHOLDER_SOURCES else text
@@ -97,23 +132,34 @@ def baseline_rows(baseline: dict | None) -> dict:
     return out
 
 
-def _kept_without_repair(pc) -> dict | None:
-    """The keep row for a part the user said stays and that has nothing to
-    repair, the same row the browser defaults to (keptRow, DECISIONS 29). For a
-    component the alternatives never reached: without it the report counted the
-    part as new, the bug the decision fixed. A kept part WITH a repair needs the
-    repair's figure, which comes with the alternatives; it stays on the baseline
-    here, labelled as such."""
+def kept_row(pc, baseline_row: dict | None, shown: dict | None = None) -> dict | None:
+    """The keep row a part the user said stays stands on until something else is
+    chosen (DECISIONS 29), or None.
+
+    The same rule as the browser's keptRow, for the places that do not have the
+    sheet's rows: the report's fallback, and Uppföljning, where the plan counted
+    a kept washbasin as a new one (Daniel's shower room, 2026-12-17). `shown` is
+    the component as the alternatives step left it; its row wins, so the plan is
+    the one on screen. Otherwise the row is worked out again, which needs no
+    model call.
+    """
     from aida.data import bevara
-    from aida.data.climate_data import canonical_category
 
     if not bevara.is_kept(getattr(pc, "existing_condition", "")):
         return None
-    category = canonical_category(getattr(pc, "category", "") or "") or ""
-    if bevara.repair_for(category, pc.name, pc.unit) is not None:
-        return None
-    return {"name": "Behåll och återmontera befintlig", "co2e_kg": 0, "cost_sek": 0,
-            "source": f"{bevara.SOURCE_PREFIX} {bevara.REMOUNT}",
+    row = next((a for a in (shown or {}).get("alternatives") or []
+                if isinstance(a, dict) and a.get("alternative_type") == "preserve"
+                and _number(a.get("co2e_kg")) is not None), None)
+    if row is None:
+        from aida.agents.alternatives import preserve_row
+
+        made = preserve_row(pc, baseline_row or {})
+        if made is None:
+            return None
+        row = asdict(made)
+    return {"name": row.get("name", ""), "co2e_kg": row.get("co2e_kg"),
+            "cost_sek": _number(row.get("cost_sek")) or 0, "source": row.get("source", ""),
+            "price_basis": row.get("price_basis") or "",
             "alternative_type": "preserve", "kept_by_user": True}
 
 
@@ -139,7 +185,7 @@ def fill_default_selections(payload: dict | None, project: Project,
         if pc.id in chosen or b is None or _number(b.get("co2e_kg")) is None:
             continue
         cost = _number(b.get("cost_sek")) or 0
-        chosen = _kept_without_repair(pc) or {
+        chosen = kept_row(pc, b) or {
             "name": "Baslinje", "co2e_kg": b["co2e_kg"], "cost_sek": cost,
             "source": baseline_source(None, b), "alternative_type": "baseline",
             "by_default": True,
@@ -177,6 +223,7 @@ def compute_aggregate(project: Project, selections: Selections,
     baseline_unpriced: list[str] = []
     comparable_cost = 0.0
     comparable_baseline_cost = 0.0
+    preserved_co2e = 0.0
 
     by_id = {c.id: c for c in project.components}
     bl_rows = baseline_rows(baseline)
@@ -221,6 +268,9 @@ def compute_aggregate(project: Project, selections: Selections,
         total_cost += alt_cost
         baseline_co2e += bl_co2e
         baseline_cost += bl_cost
+        preserved = is_preserve_choice(alt)
+        if preserved:
+            preserved_co2e += bl_co2e - alt_co2e
         if has_price and baseline_has_price:
             comparable_cost += alt_cost
             comparable_baseline_cost += bl_cost
@@ -279,6 +329,9 @@ def compute_aggregate(project: Project, selections: Selections,
             # True when the component stands on its keep row because the user
             # said it stays (DECISIONS 29), not because a row was clicked.
             "behalls_enligt_anvandaren": bool(alt.get("kept_by_user")),
+            # Kept or repaired, however it was chosen: its saving is the
+            # preserved part of the split (DECISIONS 32).
+            "bevarad": preserved,
         })
 
     # Project order, so the report lists the gaps the way the table shows them.
@@ -299,6 +352,8 @@ def compute_aggregate(project: Project, selections: Selections,
         comparable_baseline_cost_sek=round(comparable_baseline_cost),
         baseline_unpriced_components=baseline_unpriced,
         missing_selection_ids=missing,
+        co2e_preserved_kg=round(preserved_co2e, 1),
+        exact_kg=(total_co2e, baseline_co2e, preserved_co2e),
     )
 
 
